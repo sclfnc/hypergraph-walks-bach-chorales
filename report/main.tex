@@ -1,0 +1,57 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{cite}
+\usepackage{xcolor}
+\usepackage[noend]{algpseudocode}
+\usepackage{graphicx}
+\usepackage{stfloats}
+\graphicspath{{../images/}}
+\usepackage[caption=false,font=footnotesize]{subfig}
+\usepackage{colortbl}
+\usepackage{amssymb}
+\usepackage{tabularx}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{R}{>{\raggedleft\arraybackslash}X}
+\definecolor{nordshade}{HTML}{F1F3F7}
+\definecolor{nordgreen}{HTML}{A3BE8C}
+\definecolor{nordred}{HTML}{BF616A}
+\newcommand{\shade}{\rowcolor{nordshade}}
+\newcommand{\closer}{\,\textcolor{nordgreen}{\raisebox{0.15ex}{\scalebox{1.15}{$\scriptstyle\bullet$}}}}
+\newcommand{\farther}{\,\textcolor{nordred}{\raisebox{0.2ex}{\scalebox{0.85}{$\scriptstyle\blacklozenge$}}}}
+\usepackage{fontawesome5}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}\setlength{\dbltextfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}\setlength{\dblfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\textheight}{684pt}
+\def\IEEEtitletopspace{-0.2in}
+\makeatletter
+\def\@IEEEauthorblockAinterlinespace{2.2ex}
+\def\@IEEENORMtitlevspace{0.5\baselineskip}\def\@IEEEMINtitlevspace{0pt}
+\makeatother
+\begin{document}
+\bstctlcite{BSTcontrol}
+\title{Higher-Order Interactions in Bach's Chorales\\[2pt] \LARGE A Hypergraph Model of Harmonisation}
+\author{\IEEEauthorblockN{Francesco Secoli}
+\IEEEauthorblockA{Advanced Laboratory of Complex Network Analysis, University of Pisa\\
+\faGithub\ \url{github.com/sclfnc/hypergraph-walks-bach-chorales}}}
+\maketitle
+
+\begin{abstract}
+\input{./abstract.tex}
+\end{abstract}
+
+\input{./sections/1_intro.tex}
+\input{./sections/2_dataset.tex}
+\input{./sections/3_representation.tex}
+\input{./sections/4_hypotheses_and_methodology.tex}
+\input{./sections/4b_validation.tex}
+\input{./sections/5_comparison.tex}
+\input{./sections/5b_other.tex}
+\input{./sections/6_ablation.tex}
+\input{./sections/7_conclusion.tex}
+\bibliographystyle{IEEEtran}
+\begingroup\let\footnotesize\scriptsize
+\bibliography{bstctl,references}
+\endgroup
+\end{document}

@@ -1,0 +1,28 @@
+\subsection{Other Results}
+\label{sec:other}
+\begin{table}[t]
+\centering
+\renewcommand{\arraystretch}{1.25}
+\setlength{\tabcolsep}{3pt}
+\scriptsize
+\caption{Basic errors of each system.}
+\label{tab:errors}
+\begin{tabularx}{\columnwidth}{lCCCCC}
+ & \bfseries\boldmath Bach & \bfseries\boldmath Walk & \bfseries\boldmath HMM & \bfseries\boldmath DB & \bfseries\boldmath Proj.  \\
+\hline
+\shade Beats outside a chord (\%) & 9.0 & \textbf{5.15} & \textbf{3.0}\closer{} & \textbf{11.3} & \textbf{24.8}\closer{} \\
+Beats with a clash (\%) & 21.3 & \textbf{15.2} & \textbf{10.7}\closer{} & \textbf{25.3} & \textbf{44.8}\closer{} \\
+\shade Odd leaps per 100 moves & 0.38 & 0.27 & \textbf{0.70} & 0.53\closer{} & 0.48\closer{} \\
+\end{tabularx}
+\par\smallskip
+\parbox{\columnwidth}{\scriptsize Bold: mean different from Bach (Holm, three per system). \closer{} Walk closer to Bach (typical run; Holm, nine).}
+\end{table}
+
+Four more results describe the walk; no claim rests on them.
+\begin{itemize}
+\item \emph{Chords} are a weak point. At the 8,047 beats where Bach has a chord, the walk matches its root and quality 47\% of the time: just above a guess that gives each beat the most common chord of the development chorales for the pitch class of the soprano (45\%), well below the hidden Markov model (58\%), and above DeepBach (32.5\%) and the projection (37.3\%). Each difference is significant (Holm over four tests).
+\item \emph{Basic errors} (Table~\ref{tab:errors}): the beats outside any chord, whose voices fit no triad or seventh chord; the beats with a clash, where two voices, one of them attacking, are a second or a seventh apart; and the odd leaps, a tritone or more than an octave in alto and tenor. The first two are shares of the beats with at least three voices sounding. Bach makes all three, as his beats hold passing notes and suspensions, so fewer errors than his are a distance from him, not better music. No system is significantly closer to Bach than the walk, although some means are.
+\item \emph{Copying.} The walk writes the lower voices of Bach's own harmonisation in 12\% of the cells; DeepBach in 6\% and the hidden Markov model, which never saw the melody's chorale, in 20.5\%. Nothing in the walk limits copying. Part of this agreement is coincidence, as the soprano fixes much of the harmony; we have no chance level.
+\item \emph{Parallels.} A move of two voices runs from one cell to the next, both voices sounding in both cells and at least one attacking. Bach writes 0.07 parallel fifths and octaves per 100 moves; the walk writes 0.002 with its ban and 0.49 without it. The rule works, which does not show that the scores alone avoid parallels.
+\end{itemize}
+

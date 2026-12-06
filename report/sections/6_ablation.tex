@@ -1,0 +1,33 @@
+\section{Ablation}
+\label{sec:ablation}
+
+Each variant runs thirty times, as the walk does, so we take the distance of the mean of the runs: Equation~(\ref{eq:typical}) with the runs averaged on each melody first. We test ten outcomes: the eight measures, the parallels and the cadence share, on which Bach has no spread, so the distance on a melody is one minus the share, in points of 100. The eight measures decide Necessity, with Holm's correction over 112 tests (eight measures for each of 14 removals: ten of rules, and four of the hypergraph, namely the scores, the windows of three voices, the octave in the class and the back-off to the class without it) and 2,000,000 sign flips; the parallels and the cadence share, a family apart, decide nothing.
+
+\subsection{Rules of the Walk}
+We remove rules 3 to 8 one at a time, with two steps of the admission, the two levels of rule~6 and the two halves of rule~8 apart: ten removals in all (left half of Figure~\ref{fig:parts}). Necessity holds for five of them. The admission matters most: without it the walk lies up to 1.65 spreads farther from Bach, on the tenor over a tenth, and also farther on off-beat dissonance and attacks per cell, although closer on the direction after a step. The re-check of the admission after each group, the register memory, the lowest-entropy order and the most probable value at the cadences matter by under half a spread, mostly on the tenor over a tenth, a measure that 4 of Bach's 136 chorales show, although we motivate the register memory by the turn after a leap. With five runs instead of thirty, not all appear.
+
+\begin{figure*}[t]
+\centering
+\includegraphics{13_rules}
+\caption{Added to the counts, the rules overlap; removed from the walk, one rule rarely shows. Each mark: the effect of removing a rule from the walk or adding it to the counts alone on the distance of the mean of the runs from Bach, in his spreads; significant effects only (Holm, 5\%). Bold: the rules found needed; the two steps of the admission are not added to the counts. $^\ddagger$Removes the ban too. The ban is added with the admission.}
+\label{fig:parts}
+\end{figure*}
+
+Without the re-check of the admission, the candidates are admitted once per beat or span and not checked again after each group is written; without its level over any lowest note, the admission in a span falls from the pitches without the octave to every candidate. Without the lowest-entropy order the group is drawn with probability proportional to $H_{\max}/H$. Without the fermata level the flags enter the class at every level, without the bar-position level the context has none, and without the windows that hold the soprano the other windows vote too. Rules~1, 2 and~9 stay: without either pass or the holding, the walk leaves cells unwritten, and we did not vary the size of the groups.
+
+\emph{The rules together.} The counts alone, the walk without any rule, lie farther from Bach than the full walk on eight of the ten outcomes, by up to 7.99 spreads on spacing, and closer on one, the direction after a step (Figure~\ref{fig:layers}). On the eight measures this costs far more than removing any single rule, because the rules overlap: added one at a time to the counts alone (right half of Figure~\ref{fig:parts}), six of the eight that we add bring crossing, spacing and the cadences closer to Bach, although removed from the walk none shows on crossing or spacing. The admission alone, in its basic form, recovers most of the distance on spacing, crossing and the tenor: 7.23 of 7.99 spreads on spacing.
+
+\emph{Parallels and cadences.} Without the ban the walk lies 2.33 spreads farther from Bach on the parallels, and without the admission, which carries the ban, 7.43, almost as much as without any rule (7.47): in the walk, the admission keeps out most parallels even without the ban. On the cadence share, removing the most probable value at the cadences puts the walk 9.90 points farther from Bach, the lowest-entropy order 2.38 and the windows that hold the soprano 2.10, while removing the fermata level, the admission or its re-check brings it slightly closer. The counts alone have Bach's type at 23.3\% of the fermatas, below the constant guess, and of the 30.28 points that separate them from the full walk, melody by melody, the most probable value alone recovers 30.16.
+
+\subsection{The Hypergraph}
+\label{sec:layers}
+Two variants change the hypergraph instead of the rules. Without the scores of the windows, a value is drawn uniformly among the admitted candidates; the register memory and the most probable value, which read the scores, go too, and the first group is always taken. The walk then lies farther from Bach on seven of the eight measures, by up to 17.8 spreads on spacing, on the parallels by 0.09 spreads and on the cadence share by 48.04 points.
+
+\begin{figure}[t]
+\centering
+\includegraphics{13_layers}
+\caption{With the rules the walk lies within one spread of Bach on eight of these nine outcomes. On each melody, a walk's value minus Bach's, averaged over the melodies, in his spreads (dot, positive above him), with its 95\% bootstrap interval (line); band: within one spread.}
+\label{fig:layers}
+\end{figure}
+
+We add to the walk windows of one cell, at cells 1 to 4 of the span, and of two consecutive cells, for every set of voices, and keep, in both passes, only those that bind at most two notes, with the admission unchanged. This two-note walk lies closer to Bach than the pairwise projection on five of the eight measures, by 0.12 to 0.76 spreads, and farther on none (typical run; Holm over eight). The full walk is in turn closer than the two-note walk on six of the ten outcomes, most on the direction after a step, by 0.76 spreads, and on the cadence share, by 16.05 points, and farther on none, in the distance of the mean of the runs; the mean difference of Figure~\ref{fig:layers} puts the two-note walk nearer Bach on four measures. The comparison changes two things at once, since short windows come in as long ones leave. On the cadences, the two-note walk has Bach's type at 37.0\% of the fermatas, the pairwise projection at 55\%.

@@ -1,0 +1,63 @@
+\section{Comparison with Other Models}
+\label{sec:comparison}
+\subsection{Imitation}
+\label{sec:imitation}
+\begin{table}[t]
+\centering
+\renewcommand{\arraystretch}{1.25}
+\setlength{\tabcolsep}{2pt}
+\scriptsize
+\caption{Distance of a typical run from Bach.}
+\label{tab:closeness}
+\begin{tabularx}{\columnwidth}{lCCCCC}
+ & \bfseries\boldmath Walk & \bfseries\boldmath HMM & \bfseries\boldmath DB & \bfseries\boldmath Proj. & \bfseries\boldmath Const. \\
+\hline
+\shade Off-beat dissonance & 0.97\phantom{\closer{}} & 1.50\closer{} & 0.87\farther{} & 1.05\phantom{\closer{}} & 0.79\farther{} \\
+Attacks per cell & 0.56\phantom{\closer{}} & 0.71\closer{} & 1.16\closer{} & 1.47\closer{} & 0.71\closer{} \\
+\shade Direction after a step & 1.56\phantom{\closer{}} & 1.08\farther{} & 0.99\farther{} & 3.00\closer{} & 0.76\farther{} \\
+Direction after a leap & 1.03\phantom{\closer{}} & 1.13\phantom{\closer{}} & 1.15\closer{} & 0.92\farther{} & 0.83\farther{} \\
+\shade Tenor over a tenth & 0.59\phantom{\closer{}} & 0.78\phantom{\closer{}} & 1.68\closer{} & 1.09\closer{} & 0.17\farther{} \\
+Voice crossing & 0.71\phantom{\closer{}} & 0.68\phantom{\closer{}} & 1.10\closer{} & 0.81\phantom{\closer{}} & 0.67\farther{} \\
+\shade Wide spacing & 0.73\phantom{\closer{}} & 0.70\phantom{\closer{}} & 1.81\closer{} & 1.07\closer{} & 0.65\farther{} \\
+Eighth notes & 0.82\phantom{\closer{}} & 1.17\closer{} & 1.03\closer{} & 2.18\closer{} & 0.79\phantom{\closer{}} \\
+\hline
+\shade Average & 0.87\phantom{\closer{}} & 0.97\phantom{\closer{}} & 1.22\phantom{\closer{}} & 1.45\phantom{\closer{}} & 0.67\phantom{\closer{}} \\
+Walk closer, farther & --\phantom{\closer{}} & 3, 1\phantom{\closer{}} & 6, 2\phantom{\closer{}} & 5, 1\phantom{\closer{}} & 1, 6\phantom{\closer{}} \\
+\end{tabularx}
+\par\smallskip
+\parbox{\columnwidth}{\scriptsize On each melody, how far one run lies from Bach's value, averaged over the runs and the melodies, in his spreads. \closer{} Walk closer than this column, \farther{} farther (Holm, 5\%). HMM: hidden Markov model. DB: DeepBach. Proj.: pairwise projection. Const.: Bach's median over the 109 development chorales, the same for every melody; its marks with Holm over its own eight tests.}
+\end{table}
+
+Imitation is only partly supported: of its two conditions (Section~\ref{sec:validation}), the first holds and the second fails. On a typical run (Table~\ref{tab:closeness}), it comes closer than the hidden Markov model on three of the eight measures and than DeepBach on six. It falls farther than both on the direction after a step, and than DeepBach on off-beat dissonance. Against DeepBach the ranking partly follows the variability: on every measure, the system that comes closer is the one whose values vary less across melodies, DeepBach on these two measures and the walk on the other six.
+
+A constant comes closer to Bach than every system: his median over the 109 development chorales, written for every melody, lies 0.67 spreads from him on average (Table~\ref{tab:closeness}). The walk is closer than this constant only on attacks per cell and farther on six measures; the hidden Markov model is farther on five, DeepBach and the projection on all eight. The distance of a typical run thus favours a system that varies little, as a constant does by construction, and says little about how a system follows each melody. Bach's own other settings point the same way: for 39 test melodies the corpus holds 110 other settings (Section~\ref{sec:cadences}), which lie 0.835 spreads on average from the test harmonisation, against 0.836 for the walk. The walk is closer than these settings on the eighth notes and farther on the direction after a step.
+
+\begin{figure}[t]
+\centering
+\includegraphics{09_against_bach}
+\caption{At half the margin the walk stays equivalent to Bach on more measures than either model or the projection. On each melody, a system's value minus Bach's, averaged over the melodies, in his spreads (dot, positive above him), with the 90\% bootstrap interval of the equivalence test (line). Grey band: one spread, the margin of the test, passed by an interval inside it; dashed lines: half of it.}
+\label{fig:margins}
+\end{figure}
+
+The mean of the walk is equivalent to Bach's on every measure but the direction after a step, where it lies 1.3 spreads below his (Figure~\ref{fig:margins}). The test is weak where Bach's events are rare: a system that never put the tenor over a tenth, crossed two voices or spaced them widely would still pass, on the tenor even at half the margin, though DeepBach fails on two of these three. On the five measures where the test can fail, the walk is equivalent on four, like the two models, and at half the margin on five of the seven where that test can fail, more than any other system.
+
+Equivalence within one spread still leaves differences: the $z$-score separates the walk from Bach on four of nine measures; for wide spacing the adjusted $p$ of the walk is 0.030 in the mean, near the threshold. Its chorales vary less than Bach's across melodies on five of the eight, by the test of the variability, which we read as indicative, and their distribution differs from his on five, against six for the hidden Markov model, seven for DeepBach and eight for the projection.
+
+\emph{Tune groups.} The 136 melodies form 102 tune groups. With one sign per group, 17 of the 24 tests between the walk and the other systems reject instead of 18; with the groups resampled, the equivalences of Figure~\ref{fig:margins} hold.
+
+\subsection{Pairs}
+\label{sec:pairs}
+The walk is closer to Bach than its projection on five of the eight measures and farther on one, the direction after a leap (Figure~\ref{fig:pairs}). It gains most on the direction after a step and on the eighth notes, by 1.4 spreads each (Table~\ref{tab:closeness}). Off-beat dissonance and crossing fall just short of the threshold (adjusted $p = 0.0744$ and 0.0785).
+
+\begin{figure}[t]
+\centering
+\includegraphics{14_projection_difference}
+\caption{The walk is closer to Bach than its pairwise projection on five of eight measures, and farther on one. Distribution of each measure over the melodies, one share per melody and run (smoothed; each panel has its own scale); for the tenor, the share of melodies that have it. Verdicts from Table~\ref{tab:closeness}.}
+\label{fig:pairs}
+\end{figure}
+
+\subsection{Cadences}
+\label{sec:cadences}
+The cadences are a weak point, which the cadence TV does not fully show. The cadence share is how often a system's type matches Bach's at the same fermata, over 922 fermatas, set against a constant guess of Bach's most common type. We test each system against the guess on all the fermatas and on the last of each melody (Holm over the two), and the walk against the other three systems (Holm over six). Over all the fermatas the walk matches Bach about as often as the guess, 53\% against 51\% (adjusted $p = 0.24$), and at the last fermata less often, 71\% against 84\% ($p = 0.0001$). The hidden Markov model (56\% and 81\%) and the projection (55\% and 79\%) beat the walk at the last fermata (adjusted $p = 0.0003$), not over all the fermatas. DeepBach (28\% and 37\%) does worse than the walk on both and lies below the guess, perhaps because of the iterations and temperature, which we took from its code since its paper does not give them.
+
+\emph{How far Bach agrees with himself.} For 39 test melodies, the corpus holds 110 other settings with as many fermatas, the same soprano under them up to one transposition, a length within 4 cells and lower voices that differ from the test harmonisation's on more than 40\% of the cells; they are not a random draw. At their 226 fermatas they have the type of the test harmonisation 69\% of the time (95\% interval 63 to 75\%), against 59\% for the walk. By two-tailed paired sign flips over the melodies (Holm over ten tests), the guess (58\%), the walk and DeepBach (31\%) lie below this reference, while the hidden Markov model (62\%) and the projection (61\%) do not differ significantly from it; we did not compare the systems with one another.

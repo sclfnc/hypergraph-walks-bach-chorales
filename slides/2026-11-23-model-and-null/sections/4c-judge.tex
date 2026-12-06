@@ -1,0 +1,31 @@
+% !TeX root = ../talk.tex
+
+% The claims before the results (Model Comparison onwards) and, with the same rows, the verdicts (Three Verdicts, 7-null.tex): a dark slide with one row per claim of the report (Section IV-A):
+% Imitation (the walk against the HMM and DeepBach), Hypergraph (the claim Pairs, against its pairwise projection), Ablation (which of its 14 parts the music needs). Here a row says the question and what the walk is set against; in Three Verdicts, the answer.
+% The line under the rows is what the three share: the distance from Bach on the nine measures, read on the scale of Bach against himself, and the paired sign flips with Holm.
+% "Validated" is not used: the report keeps it for the statistical approach, and the projection is a comparator, not a check.
+% Two macros are global, so that Three Verdicts has the same geometry. \claimrow[#1 height]{#2 name}{#3 icon}{#4 colour of the bar at the left edge}{#5 verdict, empty for none}{#6 text}:
+% the bar says the verdict at a glance (green supported, yellow partly, blue exploratory; blue for all three on Three Claims). \claimstrip[#1 height]{#2 background}{#3 text colour}{#4 icon}{#5 text}: the strip under the rows.
+\newcommand\claimrow[6][1.6cm]{\begin{tcolorbox}[enhanced,colback=nord3,colframe=#4,boxrule=0pt,leftrule=4pt,arc=3pt,left=10pt,right=10pt,top=0pt,bottom=0pt,boxsep=0pt,
+        width=\linewidth,height=#1,valign=center,before skip=0pt,after skip=5pt,
+        underlay={\fill[nord1] ([xshift=4pt]frame.north west) rectangle ([xshift={\dimexpr3.6cm+20pt\relax}]frame.south west);}]
+    \parbox[c]{3.6cm}{\raggedright\ifx\relax#5\relax\rule[-0.5cm]{0pt}{1.0cm}\fi\tikz[baseline=-0.5ex]\node[circle,fill=nord0,text=white,minimum size=0.6cm,inner sep=0pt,font=\small]{#3};\enspace{\fsLead\bfseries\color{nord6}#2}%
+        \ifx\relax#5\relax\else\par\vspace{3pt}{\fsBody\bfseries\color{#4}#5}\fi}%
+    \hspace{16pt}%
+    \parbox[c]{\dimexpr\linewidth-3.6cm-16pt\relax}{\raggedright\fsBody\color{nord6}#6}
+    \end{tcolorbox}}
+\newcommand\claimstrip[5][0.95cm]{\begin{tcolorbox}[enhanced,colback=#2,colframe=#2,boxrule=0pt,frame hidden,arc=3pt,left=10pt,right=10pt,top=0pt,bottom=0pt,boxsep=0pt,
+        width=\linewidth,height=#1,valign=center,before skip=0pt,after skip=0pt]
+    \color{#3}\parbox[c]{0.7cm}{#4}\parbox[c]{\dimexpr\linewidth-0.7cm\relax}{\raggedright\fsBody #5}
+    \end{tcolorbox}}
+\begin{frame}[t]
+    \darkslide
+    \source{HMM: Allan and Williams \cite{allan2004}; DeepBach \cite{hadjeres2017}}
+    \vspace*{-4pt}
+    {\centering\LARGE\bfseries Three Claims\par}
+    \vspace{14pt}
+    \claimrow[1.8cm]{Imitation}{\faMusic}{accent}{}{{\fsLead Does the walk write like Bach?}\par\color{nord4}\fsCard closer than the HMM and DeepBach on some\\measures, within Bach's variation on all}
+    \claimrow[1.8cm]{Hypergraph}{\faLink}{accent}{}{{\fsLead Are pairs of notes enough?}\par\color{nord4}\fsCard pairs fall short if the walk is closer\\than its pairwise projection on one measure}
+    \claimrow[1.8cm]{Ablation}{\faLayerGroup}{accent}{}{{\fsLead Which parts does the music need?}\par\color{nord4}\fsCard 14 parts removed one at a time: what moves?}
+    \claimstrip[1.1cm]{nord1}{nord4}{\faBalanceScale}{Compared with: a hidden Markov model (HMM) and DeepBach, a neural network\\In all three: 9 measures, and paired sign flips melody by melody}
+\end{frame}

@@ -1,0 +1,2 @@
+# pdfLaTeX, as IEEE builds it: the system's latexmk defaults to LuaLaTeX ($pdf_mode = 4 in /etc/LatexMk), which cannot load Times
+$pdf_mode = 1;

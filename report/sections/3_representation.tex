@@ -1,0 +1,61 @@
+\section{The Model}
+\label{sec:representation}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{04_hyperedges}
+\caption{Four hyperedges in bar~9 of a chorale, transposed, labelled voices $\times$ cells; aligned bands are one hyperedge. The $3\times5$ one is read at the beats only, marked by filled~dots.}
+\label{fig:shapes}
+\end{figure}
+
+\subsection{The Hypergraph}
+\label{sec:hypergraph}
+In the model, a node is a voice with a value: a transposed pitch or a rest; there are 131. The voice stays in the node because the rules of counterpoint govern pairs of voices \cite{fux1725}. A hyperedge joins the nodes that one to three voices take over a few consecutive beats or cells (Figure~\ref{fig:shapes}). We keep these nodes in time order, since in a set a held note would shrink to a single node. Each occurrence of a hyperedge in a chorale is a window.
+
+
+We write each window as a class: its voices, the lowest note with its octave and the intervals above it. This form keeps the exact pitches. A class can add two flags: where a note is attacked \cite{allan2004} and where a fermata falls. The count of a class is the number of its windows, each with the weight of its file. A level is a coarser class, without the octave, the flags or the bar position. With exact pitches and no flags, many hyperedges over 5 cells occur in one window only: 37.6\% with one voice, 58.6\% with two and 71.3\% with three, so the walk backs off to coarser classes (Figure~\ref{fig:walk}).
+
+\begin{figure*}[t]
+\scriptsize
+\hrule\smallskip
+\algrenewcommand\alglinenumber[1]{\scriptsize #1:}\algrenewcommand\algorithmicrequire{\textbf{Input:}}\algrenewcommand\algorithmicensure{\textbf{Output:}}
+\begin{algorithmic}[1]
+\Require the soprano, with its fermata flags and bar positions; the counts of the windows
+\Ensure alto, tenor and bass in every cell
+\For{pass~1 over the beats, then pass~2 over the spans} \Comment{(1)~\emph{passes}}
+ \For{each beat or span $x$, \textbf{while} a lower voice is unwritten at $x$}
+  \For{each group $g$ of one or two unwritten voices} \Comment{(2)~\emph{groups}}
+   \State $C \gets$ the candidates of $g$ whose moves with the written notes occur in the counts, at the first level that keeps any: \Comment{(3)~\emph{admission}}
+   \Statex \hspace{\algorithmicindent}\hspace{\algorithmicindent}\hspace{\algorithmicindent} the exact pitches; without the octave; in a span, over any lowest note; failing all, every candidate
+   \State in a span, the levels keep only the $c$ that make no parallel fifth or octave; if every candidate makes one, all stay \Comment{(4)~\emph{ban on parallels} \cite{fux1725}}
+   \State $W \gets$ the windows at $x$ made of $g$ and written notes; at a beat, only those with the soprano \Comment{(5)~\emph{windows that hold the soprano}}
+   \State $p_w \gets$ method C over the levels of $w$: in a span, one; at a beat, every bar position, this one, these fermata flags \Comment{(6)~\emph{bar-position and fermata levels}}
+   \State $P_g(c) \propto \prod_{w \in W} p_w(c)^{a_w}$, with $a_w \propto H_{\max}/H(p_w)$ and $\sum_w a_w = 1$ \Comment{geometric mean \cite{pearce2005}}
+   \State \textbf{if} $x$ is a beat joined to the previous one, outside a cadence, \textbf{then} reweight $P_g$ by each voice's last move and the room it has left \Comment{(7)~\emph{register memory} \cite{vonhippel2000}}
+  \EndFor
+  \State $g^* \gets \arg\min_g H(P_g)/H_{\max}$; write $\arg\max_c P_{g^*}(c)$ at a cadence beat, a draw from $P_{g^*}$ elsewhere \Comment{(8)~\emph{lowest-entropy order, most probable value}}
+ \EndFor
+\EndFor
+\State \textbf{for each} beat not joined to the next \textbf{do} hold its notes \Comment{(9)~\emph{holding}}
+\end{algorithmic}
+\smallskip\hrule\smallskip
+\parbox{\textwidth}{\scriptsize \emph{Method C} \cite{moffat1990}: from $p$ uniform on $C$, at each level $p(c) \gets (n_c + r\,p(c))/(t + r)$, $n_c$ the count of $w$ with $c$, $t = \sum_c n_c$, $r = |\{c : n_c > 0\}|$. $H$: entropy, $H_{\max} = \log |C|$.}
+\caption{The walk. In italics, its nine rules, numbered in the order they act.}
+\label{fig:walk}
+\end{figure*}
+
+\subsection{The Walk}
+\label{sec:walk}
+Given the soprano, the walk writes the lower voices in two passes (Figure~\ref{fig:walk}): pass~1 at the beats, pass~2 in the spans. A span is the five cells from a beat to the next, both included, when the two beats are joined, i.e., consecutive in one segment. Unlike a random walk on a hypergraph, which jumps from node to node \cite{carletti2020}, it adds one or two voices at a time to the notes already written. Two of its nine rules, the ban on parallels (4) and the register memory (7), come from sources on the style; the others are ours. A move is the notes of one voice, or of two, over two consecutive beats or cells.
+
+\emph{Candidates.} In pass~1, the candidates of a voice are the pitches it sings, and a rest. In pass~2, a candidate is a pattern of the span: the three inner pitches of the voice and its attacks on cells 1 to 4. It takes those the counts show for the three lower voices with the same move between the beats and the same state at the left beat, and keeps those the voice can sing, with attacks on pitches only; failing that, such patterns of the whole corpus, then the left pitch held. The candidates of a pair are the product of its two voices' admitted candidates, and its admission tests only the move between its voices.
+
+\emph{Ban on parallels.} In a parallel, from one cell to the next, both voices change pitch in the same direction, one attacks, and their interval modulo an octave stays a fifth or an octave. Pass~2 tests a candidate against the soprano, the voices already written in the span and the other voice of its pair; a held or repeated note makes none.
+
+\emph{Windows.} A window kind is a set of voices with a shape. There are 13 sets of one to three voices besides the soprano alone, which is given. Pass~1 reads the 6 that hold the soprano, with pitches only and the fermata flags as a separate level, in three shapes: the beat being written, alone, with the beat before, or with the next, whose lower voices are unknown. Pass~2 reads all 13, with pitches, attacks and fermata flags, over a span and over the three cells at each end: 57 kinds.
+
+\emph{Fermatas and cadences.} Both passes mark the chorale's last fermata separately. The counts take the flags from all voices of the notated chorales; a melody to harmonise from the phrase marks of its file. The two cadence beats end on the arrival beat of a fermata, the last beat at or before its first cell. The fermata level of pass~1 pools all bar positions, so a window without a fermata uses its position only through the small share of probability that this level leaves to it.
+
+\emph{Scores.} We combine the windows of a group by Pearce's geometric mean \cite{pearce2005}, weighting each by $H_{\max}/H$, as in his worked examples. A window whose counts hold no candidate drops the octave from its class, then is left out.
+
+\emph{Register memory.} Melodies tend to turn back after a leap, which \cite{vonhippel2000} explains by the range: a leap tends to end near an edge of it, from where the line has to come back. That study uses vocal melodies, and we do not test its account on the lower voices. The memory multiplies each candidate's probability by a ratio: the probability of the voice's next move given its last move and the room it has left, over that of the move given the voice alone; method C (Figure~\ref{fig:walk}) counts both over nested contexts. The last move has eight classes, by direction and size, plus one for no move yet, and is not reset at a segment break. The room is the distance from the last pitch to the highest and the lowest pitch the voice has sung so far, in six bins each. It also skips a voice that rested at the previous beat and a group with one candidate.

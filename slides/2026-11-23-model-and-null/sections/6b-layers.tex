@@ -1,0 +1,57 @@
+% !TeX root = ../talk.tex
+
+% The ablation in layers (notebook 13, exploratory, apart from the 112 tests of the report): the distance from Bach of four walks on nine measures, signed, as a size in spreads of Bach (the end of the 95% interval of the mean over the melodies of
+% walk - Bach that lies farther from Bach; the grey band is within one spread). Two structures, two settings of the rules: the graph (windows that bind at most two notes) and the hypergraph (the windows of the model), each without the rules and with them;
+% one colour and one shape per walk: graph without the rules an orange triangle, hypergraph without them a light blue square, graph with them an orange diamond, hypergraph with them (the full walk) a blue circle, its colour on Model Comparison.
+% The variants are ord2_norules, counts_only, ord2 and the full walk (thirty seeds); the values come from notebook 13 (section Layers with an interval, 2,000 bootstrap resamples, from data/interim/13_*.npz). The cadences like Bach's are pooled over the fermatas of the thirty runs.
+\begin{frame}{Layers}
+    \source{notebook 13, exploratory; a point is the far end of the 95\% interval; the tests use the distance per melody}
+    \centering
+    \vspace{-4pt}
+    \begin{tcolorbox}[enhanced,colback=white,colframe=white,boxrule=0pt,frame hidden,arc=2pt,soft shadow,left=10pt,right=10pt,top=4pt,bottom=4pt,boxsep=0pt,width=\linewidth,height=1.3cm,valign=center,before skip=0pt,after skip=5pt]
+        \parbox[c]{0.8cm}{\tikz[baseline=-0.5ex]\node[circle,fill=nord3,text=white,minimum size=0.55cm,inner sep=0pt,font=\small]{\faLayerGroup};}\parbox[c]{\dimexpr\linewidth-0.8cm\relax}{\centering\fsCard
+            \only<1>{Four walks: short windows or hypergraph, with or without the rules\par\color{nord3}Each mark: gap from Bach on a measure, in SD of Bach\par}%
+            \only<2>{\textbf{Without the rules}, the hypergraph is closer on 7 of 10\par\color{nord3}cadences 11 to 23\%; not on dissonance, leap, tenor\par}%
+            \only<3>{\textbf{With the rules}, the hypergraph is closer on 6 of 10\par\color{nord3}cadences 37 to 53\%; not on dissonance, leap, crossing, spacing\par}}
+    \end{tcolorbox}
+    \only<1>{\def\opHollow{1}\def\opFilled{1}}\only<2>{\def\opHollow{1}\def\opFilled{0.12}}\only<3>{\def\opHollow{0.12}\def\opFilled{1}}
+    \tikzset{shn/.style={opacity=\opHollow,diamond,fill=white,draw=nord12,line width=0.9pt,inner sep=0pt,minimum width=6pt,minimum height=6pt},
+             shr/.style={opacity=\opFilled,diamond,fill=nord12,draw=white,line width=0.4pt,inner sep=0pt,minimum width=6.5pt,minimum height=6.5pt},
+             hyn/.style={opacity=\opHollow,circle,fill=white,draw=nord10,line width=0.9pt,inner sep=0pt,minimum size=5pt},
+             hyr/.style={opacity=\opFilled,circle,fill=nord10,draw=white,line width=0.4pt,inner sep=0pt,minimum size=5pt}}
+    \begin{tcolorbox}[enhanced,colback=white,colframe=white,boxrule=0pt,frame hidden,arc=2pt,soft shadow,left=0pt,right=0pt,top=5pt,bottom=5pt,boxsep=0pt,width=\linewidth,halign=center,before skip=0pt,after skip=4pt]
+    \begin{tikzpicture}[x=0.6cm,y=0.36cm]
+        \foreach \i in {1,3,5,7} \fill[nord6!35] (-9.3,-\i+0.5) rectangle (11.3,-\i-0.5);
+        \fill[nord3,opacity=0.12,rounded corners=3pt] (-1,0.5) rectangle (1,-8.5);
+        \foreach \e in {-1,1} \draw[nord3!70!nord6,line width=0.6pt,dash pattern=on 2pt off 2pt] (\e,0.5) -- (\e,-8.5);
+        \foreach \t in {-2,2,4,6,8,10} \draw[nord4!55!nord6,line width=0.3pt] (\t,0.5) -- (\t,-8.5);
+        \draw[nord3!55!nord6,line width=0.5pt] (0,0.5) -- (0,-8.5);
+        \foreach \t/\l in {-2/$-2$,-1/$-1$,0/0,1/$+1$,2/$+2$,4/$+4$,6/$+6$,8/$+8$,10/$+10$} \node[font=\tiny,text=nord3,below] at (\t,-8.5) {\l};
+        \node[font=\scriptsize,text=nord3,above] at (0,0.5) {Bach};
+        \node[font=\scriptsize,text=nord3,above] at (-2,0.5) {below};
+        \node[font=\scriptsize,text=nord3,above] at (5,0.5) {above};
+        \foreach \i/\m/\a/\b/\c/\d in {0/Off-beat dissonance/1.08/1.25/-0.18/0.40,
+                                       1/Attacks per cell/3.05/1.64/1.21/0.18,
+                                       2/Eighth notes/2.18/0.45/1.56/0.49,
+                                       3/Direction after a step/-1.99/-1.12/-2.34/-1.51,
+                                       4/Direction after a leap/0.86/1.06/0.17/-0.28,
+                                       5/Tenor over a tenth/5.78/5.81/1.13/0.47,
+                                       6/Voice crossing/6.02/5.21/0.19/-0.62,
+                                       7/Wide spacing/10.23/9.21/0.35/-0.52,
+                                       8/Parallel fifths and octaves/9.73/8.19/-0.60/-0.61} {
+            \node[anchor=east,font=\small,text=nord0] at (-2.9,-\i) {\m};
+            \node[shn] at (\a,-\i+0.36) {};
+            \node[hyn] at (\b,-\i+0.12) {};
+            \node[shr] at (\c,-\i-0.12) {};
+            \node[hyr] at (\d,-\i-0.36) {};}
+        \node[font=\scriptsize,text=nord3,below,align=center] at (4,-9.4) {gap from Bach in SD (how much Bach's values vary); grey band: within 1 SD};
+    \end{tikzpicture}
+    \end{tcolorbox}
+    \begin{tcolorbox}[enhanced,colback=white,colframe=white,boxrule=0pt,frame hidden,arc=2pt,soft shadow,left=0pt,right=0pt,top=2pt,bottom=2pt,boxsep=0pt,width=\linewidth,halign=center,before skip=0pt,after skip=5pt]
+        \fsNote\renewcommand\arraystretch{1.1}\setlength\tabcolsep{4pt}%
+        \begin{tabular}{@{}cccc@{}}
+            \tikz\node[shn] {};\ short windows, no rules & \tikz\node[hyn] {};\ hypergraph, no rules & \tikz\node[shr] {};\ short windows + rules & \tikz\node[hyr] {};\ hypergraph + rules \\
+            \multicolumn{4}{c}{\color{nord3}short windows: hyperedges of at most two notes, not the pairwise projection} \\
+        \end{tabular}
+    \end{tcolorbox}
+\end{frame}

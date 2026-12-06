@@ -1,0 +1,50 @@
+% !TeX root = ../talk.tex
+
+% Macros shared by the slides of this section: the shadow style and the gaps under a lead sentence. The slide The Context below is out of the build since 2026-11-29, replaced by The Question (1c-question.tex).
+\newcommand\halfheading[1]{{\Large\bfseries #1\par}\vspace{8pt}}
+\newlength\afterlead\setlength\afterlead{12pt}
+\newlength\familygap\setlength\familygap{24pt}
+\tcbset{soft shadow/.style={fuzzy shadow={0mm}{-0.5mm}{0mm}{0.45mm}{nord3!32!nord6}}}
+\section{Model}
+\iffalse
+\begin{frame}{The Context}
+    \source{music21 corpus \cite{cuthbert2010}}
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.48\textwidth}
+            \centering
+            \halfheading{The task}
+            {\large Given the {\bfseries\color{accent}soprano}, write\\the alto, the tenor and the bass\par}
+            \vspace{\afterlead}
+            \sbox0{\includegraphics[width=\dimexpr\linewidth-1.6cm-12pt\relax]{hyperedge_shapes_a}}%
+            \tcbox[enhanced,colback=white,colframe=white,boxrule=0pt,frame hidden,arc=2pt,soft shadow,left=6pt,right=6pt,top=6pt,bottom=6pt,boxsep=0pt,nobeforeafter]{%
+            \begin{tikzpicture}[font=\footnotesize]
+                \node[anchor=south west,inner sep=0pt] (score) at (0,0) {\usebox0};
+                \node[anchor=east,font=\footnotesize\bfseries,text=accent,inner sep=0pt] (soprano) at ($(score.north west)!0.193!(score.south west)+(-0.15,0)$) {Soprano};
+                \coordinate (band top) at ($(score.north west)!0.085!(score.south west)$);
+                \coordinate (band bottom) at ($(score.north west)!0.30!(score.south west)$);
+                \fill[accent,opacity=0.10,rounded corners=1.5pt] ([xshift=-3pt]soprano.west |- band top) rectangle ([xshift=2pt]score.east |- band bottom);
+                \foreach \voice/\f in {Alto/0.421,Tenor/0.651,Bass/0.879}
+                    \node[anchor=east,text=nord3,inner sep=0pt] at ($(score.north west)!\f!(score.south west)+(-0.15,0)$) {\voice};
+                \node[anchor=north east,text=nord3,inner sep=0pt,font=\fontsize{4.5}{5}\selectfont\itshape] at ([yshift=-3pt]score.south east) {BWV 316, bar 9, transposed};
+            \end{tikzpicture}}\par
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \centering
+            \halfheading{The literature}
+            {\large Bach's chorales are a common\\test of style imitation\par}
+            \vspace{\afterlead}
+            % two rows, one per family of models, in one TikZ picture: each text is anchored at the centre of its disc
+            % the symbol is drawn over the disc, because inside the box its nodes take the box's settings and come out too large
+            \newcommand\disc{\tcbox[enhanced,size=minimal,boxrule=0pt,frame hidden,colback=nord3,arc=0.56cm,outer arc=0.56cm,soft shadow,nobeforeafter]{\hbox to 1.12cm{\vrule width 0pt height 1.12cm depth 0pt\hfil}}}
+            \newcommand\familytext[4]{{\renewcommand\arraystretch{0.95}\begin{tabular}{@{}l@{}}\textbf{#1} {\color{nord3}#3}\\#2\\{\color{nord3}baseline:} \textbf{#4}\end{tabular}}}
+            {\large
+            \begin{tikzpicture}
+                \node[inner sep=0pt] (d1) at (0,0) {\disc}; \begin{scope}[shift={(d1.center)}]\symmarkov{0}{0}{0.66}\end{scope}
+                \node[anchor=west,inner sep=0pt] (t1) at ([xshift=0.8em]d1.east) {\familytext{Markov Models}{count configurations}{\cite{allan2004, whorley2016, zhu2021}}{HMM}};
+                \node[inner sep=0pt,anchor=north] (d2) at ([yshift=-\familygap]d1.south) {\disc}; \begin{scope}[shift={(d2.center)}]\symnn{0}{0}{0.66}\end{scope}
+                \node[anchor=west,inner sep=0pt] (t2) at ([xshift=0.8em]d2.east) {\familytext{Neural Networks}{learn representations}{\cite{hild1991, hadjeres2017, liang2017, huang2017}}{DeepBach}};
+            \end{tikzpicture}\par}
+        \end{column}
+    \end{columns}
+\end{frame}
+\fi
