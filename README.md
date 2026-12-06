@@ -18,7 +18,7 @@ Code flows one way: the notebooks read the corpus and write tables and figures; 
 | [report/](report/) | the project report, in the IEEE conference format | [report/README.md](report/README.md) |
 | [slides/](slides/) | the theme and one folder per presentation | [slides/README.md](slides/README.md) |
 
-Next to these, `environment.yml` is the conda environment of the notebooks (`alcna`); `LICENSE` is the GPL-3.0 of the code and `LICENSE-CC-BY-4.0` the licence of the report and the slides. The data are not in the repository: `00_download` and `01_filter` download them into `data/`.
+Next to these, `report.pdf` is the built report; `environment.yml` is the conda environment of the notebooks (`alcna`); `LICENSE` is the GPL-3.0 of the code and `LICENSE-CC-BY-4.0` the licence of the report and the slides. The data are not in the repository: `00_download` and `01_filter` download them into `data/`.
 
 ## Start here
 

@@ -7,6 +7,7 @@
 !images/13_layers.pdf
 !images/13_rules.pdf
 !images/14_projection_difference.pdf
+!/report.pdf
 
 # ── LaTeX build artifacts ──
 *.aux

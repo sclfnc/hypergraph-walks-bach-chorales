@@ -10,7 +10,7 @@ From this folder, with pdfLaTeX, as IEEE builds it:
 latexmk -pdf main.tex
 ```
 
-`latexmkrc` pins pdfLaTeX, because the system's latexmk defaults to LuaLaTeX, which cannot load the Times fonts of the template. The figures are read from [../images/](../images/README.md); the bibliography is `references.bib`, the one shared with the [slides](../slides/README.md).
+`latexmkrc` pins pdfLaTeX, because the system's latexmk defaults to LuaLaTeX, which cannot load the Times fonts of the template, and after a successful build copies `main.pdf` to `report.pdf` at the root of the repository, the committed copy; `main.pdf` stays uncommitted. The figures are read from [../images/](../images/README.md); the bibliography is `references.bib`, the one shared with the [slides](../slides/README.md).
 
 ## What is in it
 
