@@ -1,0 +1,123 @@
+% Final presentation.
+% Compile from this folder: lualatex talk.tex, bibtex talk, lualatex talk.tex (twice).
+% The theme is in ../theme/; the symbols of the methods are read from the talk of 2026-10-19.
+\makeatletter\def\input@path{{../theme/}}\makeatother
+\documentclass[t,aspectratio=1610,xcolor=dvipsnames]{beamer}  % t: every body starts under the title, at the same height
+\usetheme{SimplePlusNord}
+% The theme clears the sources at the start of each overlay slide, which loses them on all but the last; they are cleared after each page is shipped out instead.
+\RemoveFromHook{env/beamer@frameslide/begin}[beamerinnerthemeSimplePlusNord]
+\makeatletter\AddToHook{shipout/after}{\gdef\splusnord@source{}\global\splusnord@nsrc=0\relax}\makeatother
+
+\usepackage{graphicx}
+\usepackage{fontawesome5}
+\usepackage{simpleicons}
+\usepackage{qrcode}
+\usepackage[numbers,sort&compress]{natbib}
+\graphicspath{{figures/}{../2026-10-19-research-question/figures/}{../../images/}}  % own figures, credits logo, figures of the notebooks
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric}
+\colorlet{accent}{nord10}   % the accent of the deck: the soprano, the step in focus, the open questions
+
+\input{info}
+\institute{Advanced Laboratory of Complex Network Analysis}
+\titlegraphic{}
+\input{../2026-10-19-research-question/sections/symbols}
+
+\setbeamercolor{footnote}{fg=nord3!75!nord6}
+\setbeamercolor{footnote mark}{fg=nord3!75!nord6}
+\makeatletter
+\renewcommand\footnoterule{\kern-3\p@{\color{nord3!35!nord6}\hrule\@width .35\columnwidth\@height 0.5\p@}\kern 2.5\p@}
+\makeatother
+
+% The theme leaves the footline out of dark slides; here they carry the page number and the progress strip, as the other slides do, except the title page (frame number 0).
+\makeatletter
+\newcommand\talk@footline{%
+    \vbox{%
+        \hbox to\paperwidth{\hskip\beamer@leftmargin
+            \hbox to\dimexpr\paperwidth-2\beamer@leftmargin-6em\relax{%
+                \usebeamerfont{source}\usebeamercolor[fg]{source}\ifsplusnord@dark\color{nord4!60!nord0}\fi%
+                \ifnum\splusnord@nsrc>0
+                    \ifnum\splusnord@nsrc>1 Sources\else Source\fi: \splusnord@source
+                \fi\hfill}\hfill
+            {\usebeamerfont{page number current}\usebeamercolor[fg]{page number current}\insertframenumber}%
+            {\usebeamerfont{page number current}\usebeamercolor[fg]{page number total}\thinspace/\thinspace}%
+            {\usebeamerfont{page number total}\usebeamercolor[fg]{page number total}\inserttotalframenumber}%
+            \kern0.4cm}%
+        \nointerlineskip\vskip3pt
+        \hbox to\paperwidth{%
+            {\ifsplusnord@dark\color{nord3}\else\color{nord4}\fi\vrule width\paperwidth height 3pt}%
+            \hskip-\paperwidth
+            {\color{nord10}\vrule height 3pt
+                width \dimexpr\paperwidth*\insertframenumber/%
+                    \ifnum\inserttotalframenumber>0 \inserttotalframenumber\else 1\fi\relax}%
+            \hss}}}
+\setbeamerfont{title}{size=\fontsize{27pt}{36pt}}
+\setbeamerfont{subtitle}{size=\Large,series=\mdseries}
+% Type scale by role, not by room: a slide that does not fit loses content, its type does not shrink; nothing the audience reads goes under 8 pt (the page is 16 cm wide).
+\newcommand\fsLead{\Large}               % the sentence that carries the message of the slide: 14.4 pt
+\newcommand\fsHead{\large\bfseries}      % the title of a card or of a row: 12 pt
+\newcommand\fsBody{\small}               % the text of a card or of a row, the labels of a figure: 10 pt
+\newcommand\fsNote{\scriptsize}          % a note, a caption: 8 pt, the smallest size
+\newcommand\fsCard{\large}               % the text of a card of a few words per line (The Task, The Data): 12 pt regular, the size of a card title without its weight
+% The title page: the title on nord0, who and when on a band of nord1 at the bottom, with a QR code of the repository.
+% All in points from the bottom left of the page: margins of 45 pt; the title block centred between the mark and the band;
+% the QR code as tall as the author block, both centred on the band. remember picture needs a second pass.
+\setbeamertemplate{title page}{%
+    \global\splusnord@darktrue
+    \nointerlineskip\vbox to0pt{\hbox{\begin{tikzpicture}[remember picture,overlay,x=1pt,y=1pt]
+        \coordinate (O) at (current page.south west);
+        \fill[nord1] (O) rectangle ++(\paperwidth,100);
+        \node[anchor=north west,inner sep=0] at ($(O)+(45,259.5)$) {\includegraphics[height=30pt]{unipi_mark_orizz_white}};
+        \node[anchor=west,inner sep=0] at ($(O)+(45,164.65)$) {\begin{minipage}{363.5pt}\raggedright
+            {\fontsize{10pt}{12pt}\selectfont\color{nord10!55!nord6}\addfontfeature{LetterSpace=10}\MakeUppercase{\insertsubtitle}\par}\vskip12pt
+            {\fontsize{30pt}{36pt}\selectfont\bfseries\color{nord6}\inserttitle\par}\end{minipage}};
+        \node[anchor=west,inner sep=0] at ($(O)+(45,50)$) {\begin{minipage}{300pt}\raggedright
+            {\fontsize{18pt}{22pt}\selectfont\color{nord6}\insertauthor\par}\vskip9pt
+            {\fontsize{11.5pt}{16.5pt}\selectfont\color{nord4}\insertinstitute\par\insertdate\par}\end{minipage}};
+        \node[anchor=east,fill=nord6,rounded corners=5pt,inner sep=4pt] (qr) at ($(O)+(408.5,50)$) {\color{nord0}\qrcode[level=H,height=47pt]{https://github.com/sclfnc/hypergraph-walks-bach-chorales}};
+        \node[fill=nord6,rounded corners=2.5pt,inner sep=1.6pt] at (qr.center) {\fontsize{12pt}{12pt}\selectfont\color{nord0}\faGithub};
+    \end{tikzpicture}}\vss}}
+% The title of every light slide: centred, a hairline under it and fixed distances, so that every body starts at the same height.
+\newlength\titletop\setlength\titletop{16pt}
+\newlength\titlerule\setlength\titlerule{5pt}
+\newlength\titlebody\setlength\titlebody{2pt}
+\setbeamercolor{frametitle}{fg=nord0,bg=}
+\setbeamertemplate{frametitle}{%
+    \ifsplusnord@dark\else
+    \nointerlineskip
+    \begin{beamercolorbox}[wd=\paperwidth]{frametitle}
+        \vbox{\offinterlineskip
+            \kern\titletop
+            \hbox to\paperwidth{\hfil\vrule height 0pt depth 5pt width 0pt{\usebeamerfont{frametitle}\fontsize{20pt}{24pt}\selectfont\insertframetitle}\hfil}%
+            \kern\titlerule
+            \hbox to\paperwidth{\hskip\beamer@leftmargin{\color{nord3!30!nord6}\vrule width\dimexpr\paperwidth-\beamer@leftmargin-\beamer@rightmargin\relax height 0.4pt}\hfil}%
+            \kern\titlebody}%
+    \end{beamercolorbox}%
+    \fi}
+\setbeamertemplate{footline}{%
+    \ifnum\insertframenumber=0 \ifsplusnord@dark\else\talk@footline\fi\else\talk@footline\fi}
+\makeatother
+
+\begin{document}
+
+\begin{frame}[noframenumbering]
+    \titlepage
+\end{frame}
+
+\input{sections/1-task}
+\input{sections/1a-task}
+\input{sections/1c-question}
+\input{sections/1b-data}
+\input{sections/2-hypergraph}
+\input{sections/2b-structure}
+\input{sections/3-walk}
+\input{sections/4-rules}
+\input{sections/4b-measures}
+\input{sections/4c-judge}
+\input{sections/5-comparison}
+\input{sections/5b-pairs}
+\input{sections/6b-layers}
+\input{sections/6-parts}
+\input{sections/7-null}
+\input{sections/9-references}
+
+\end{document}

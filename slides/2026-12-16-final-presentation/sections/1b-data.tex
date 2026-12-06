@@ -1,0 +1,29 @@
+% !TeX root = ../talk.tex
+
+% The data, from the files to the folds: four cards, each with an icon on its top edge, and the operation between two cards over each arrow.
+% Every number is in Sections II and IV of the report.
+\begin{frame}{The Data}
+    \source{music21 \cite{cuthbert2010}; When in Rome \cite{gotham2023}}
+    \centering
+    {\fsLead From the files to one format and ten folds\par}
+    \vspace{20pt}
+    \newcommand\card[3]{\tcbox[enhanced,colback=white,colframe=white,boxrule=0pt,frame hidden,arc=2pt,soft shadow,
+        left=6pt,right=6pt,top=16pt,bottom=8pt,boxsep=0pt,nobeforeafter]{\parbox[t][2.75cm][t]{0.158\textwidth}{\centering
+        {\huge\bfseries #1\par}\vspace{3pt}{\large #2\par}\vspace{5pt}{\color{nord3}#3\par}}}}
+    \begin{tikzpicture}[arr/.style={-{Stealth[length=6pt]},draw=nord10,line width=1.2pt},
+        op/.style={above=3pt,font=\normalsize,text=nord3,inner sep=0pt},
+        badge/.style={circle,fill=nord3,text=nord6,minimum size=0.75cm,inner sep=0pt,font=\normalsize}]
+        \node[inner sep=0pt] (a) at (0,0) {\card{413}{files}{by Bach, in music21}};
+        \node[inner sep=0pt,anchor=west] (b) at ([xshift=1.1cm]a.east) {\card{352}{chorales}{4/4, four voices, regular bars}};
+        \node[inner sep=0pt,anchor=west] (c) at ([xshift=1.1cm]b.east) {\card{\mbox{C/Am}}{one key}{one grid of sixteenths}};
+        \node[inner sep=0pt,anchor=west] (d) at ([xshift=1.1cm]c.east) {\card{10}{folds}{each tune, with its variants, in one fold}};
+        \foreach \n/\icon in {a/\faFile,b/\faMusic,c/\faTh,d/\faLayerGroup}
+            \node[badge] at (\n.north) {\icon};
+        \draw[arr] ([xshift=3pt]a.east) -- node[op] {filter} ([xshift=-3pt]b.west);
+        \draw[arr] ([xshift=3pt]b.east) -- node[op] {align} ([xshift=-3pt]c.west);
+        \draw[arr] ([xshift=3pt]c.east) -- node[op] {split} ([xshift=-3pt]d.west);
+    \end{tikzpicture}\par
+    \vspace{10pt}
+    {\fsBody A test melody is harmonised from the folds that do not hold its tune\par}\vspace{4pt}
+    {\fsNote\color{nord3}Removed: 51 not in 4/4, 6 with an irregular bar, 2 identical copies, 1 not a chorale, 1 with five voices; 17 pairs of near copies stay at half weight\par}
+\end{frame}

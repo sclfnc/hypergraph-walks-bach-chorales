@@ -1,0 +1,42 @@
+% !TeX root = ../talk.tex
+
+% The hypergraph in four steps on one frame (one page number): the nodes on the score as written, the same bar on the grid of sixteenths, the hyperedges, their annotations and the weight.
+% Left the figure of the step; right white cards, the step's own in the accent colour, the earlier ones grey, the later ones hidden (\uncover keeps every position).
+% The notes of steps 1 and 2 are drawn by figures/make_a_nodes.py; the grid panel of step 2 is trimmed under its lowest beam.
+\newlength\figw\newlength\figcardh\newsavebox\figbox
+\begin{frame}
+    \frametitle{The Hypergraph (\only<1>{1}\only<2>{2}\only<3>{3}\only<4>{4}/4)}
+    \setlength\figw{0.46\textwidth}
+    \newcommand\fig[2]{\tcbox[enhanced,colback=white,colframe=white,boxrule=0pt,frame hidden,arc=2pt,soft shadow,
+        left=4pt,right=4pt,top=12pt,bottom=12pt,boxsep=0pt,nobeforeafter]{%
+        \begin{tikzpicture}
+            \node[anchor=north west,inner sep=0pt] at (0,0) {\includegraphics[width=\figw,trim=0 #2pt 0 0,clip]{#1}};
+        \end{tikzpicture}}}
+    \sbox\figbox{\fig{hyperedge_shapes_b}{0}}\setlength\figcardh{\dimexpr\ht\figbox+\dp\figbox\relax}
+    \newcommand\card[4]{\begin{tcolorbox}[enhanced,colback=white,colframe=white,boxrule=0pt,frame hidden,arc=2pt,soft shadow,
+        left=1.05cm,right=6pt,top=3pt,bottom=3pt,boxsep=0pt,width=\linewidth,before skip=0pt,after skip=0pt,
+        overlay={\node[circle,fill=#1,text=white,minimum size=0.7cm,inner sep=0pt,font=\normalsize] at ([xshift=0.5cm]frame.west) {#2};}]
+        {\fsHead\color{#1}#3\par}\raggedright\fsBody #4\end{tcolorbox}}
+    \newcommand\entry[4]{\uncover<#1->{\alt<#1>{\card{accent}{#2}{#3}{#4}}{\card{nord3}{#2}{#3}{\color{nord3}#4}}}}
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.48\textwidth}
+            \centering
+            \only<1>{\fig{hyperedge_shapes_a_nodes}{0}}%
+            \only<1>{\par\vspace{7pt}%
+                \newcommand\nodecard[2]{\tcbox[enhanced,colback=white,colframe=white,boxrule=0pt,frame hidden,arc=2pt,soft shadow,
+                    left=4pt,right=4pt,top=4pt,bottom=4pt,boxsep=0pt,nobeforeafter]{\parbox{\dimexpr(\figw+7pt-0.45cm)/4-8pt\relax}{\centering{\color{accent}\faMusic}\\[1pt]{\scriptsize\bfseries ##1}\\{\scriptsize ##2}}}}%
+                \nodecard{Soprano}{G5}\hspace{0.15cm}\nodecard{Alto}{F4}\hspace{0.15cm}\nodecard{Tenor}{E4}\hspace{0.15cm}\nodecard{Bass}{D3}}%
+            \only<2>{\fig{hyperedge_shapes_b_nodes}{88.6}}%
+            \only<3->{\fig{hyperedge_shapes_b}{0}}%
+        \end{column}
+        \begin{column}{0.5\textwidth}
+            \raggedright
+            \vbox to \figcardh{%
+            \entry{1}{\faDotCircle}{Node}{a voice with a pitch, or a rest}
+            \vfill\entry{2}{\faTh}{Grid}{one cell per sixteenth; a note fills every cell it lasts}
+            \vfill\entry{3}{\faProjectDiagram}{Hyperedge}{the nodes of 1--3 voices over 3 or 5 cells. A pair of notes is an edge; a hyperedge holds three or more}
+            \vfill\entry{4}{\faSitemap}{Hypergraph}{all hyperedges of the corpus, with weight (how often Bach wrote it) and flags: attack, fermata (phrase end)}%
+            }
+        \end{column}
+    \end{columns}
+\end{frame}

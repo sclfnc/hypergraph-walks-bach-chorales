@@ -1,0 +1,41 @@
+% !TeX root = ../talk.tex
+
+% The task in three steps: what is given, what is written and how it is judged (by the distance from Bach's own harmonisation, measured in Nine Measures and Model Comparison).
+% Above, the score of hyperedge_shapes_a.pdf without its beat ruler, the soprano in the accent colour and a bracket on the three lower voices (Bach's own, the reference); below, the three steps in one card.
+% The fermata marks the end of a phrase, where the cadence falls (report, Section II-D).
+\begin{frame}{The Task}
+    \source{music21 corpus \cite{cuthbert2010}}
+    \centering
+    \vspace{2pt}
+    \sbox0{\includegraphics[width=0.54\textwidth,trim=0 0 0 8pt,clip]{hyperedge_shapes_a}}%
+    \tcbset{widecard/.style={enhanced,colback=white,colframe=white,boxrule=0pt,frame hidden,arc=2pt,soft shadow,left=10pt,right=10pt,top=8pt,bottom=8pt,boxsep=0pt,width=\linewidth,before skip=0pt,after skip=0pt,halign=center}}
+    \begin{tcolorbox}[widecard]
+    \begin{tikzpicture}[font=\fsBody]
+        \node[anchor=south west,inner sep=0pt] (score) at (0,0) {\usebox0};
+        \node[anchor=east,font=\fsBody\bfseries,text=accent,inner sep=0pt] (soprano) at ($(score.north west)!0.1437!(score.south west)+(-0.2,0)$) {Soprano};
+        \coordinate (band top) at ($(score.north west)!0.029!(score.south west)$);
+        \coordinate (band bottom) at ($(score.north west)!0.2573!(score.south west)$);
+        \fill[accent,opacity=0.10,rounded corners=2pt] ([xshift=-4pt]soprano.west |- band top) rectangle ([xshift=3pt]score.east |- band bottom);
+        \foreach \voice/\f in {Alto/0.3857,Tenor/0.6296,Bass/0.8716}
+            \node[anchor=east,text=nord3,inner sep=0pt] at ($(score.north west)!\f!(score.south west)+(-0.2,0)$) {\voice};
+        \coordinate (bracket top) at ($(score.north east)!0.31!(score.south east)$);
+        \coordinate (bracket bottom) at ($(score.north east)!0.95!(score.south east)$);
+        \draw[nord3,line width=0.7pt] ([xshift=4pt]bracket top) -- ([xshift=9pt]bracket top) -- ([xshift=9pt]bracket bottom) -- ([xshift=4pt]bracket bottom);
+        \node[rotate=-90,font=\fsBody,text=nord3,inner sep=0pt,anchor=south] at ($([xshift=9pt]bracket top)!0.5!([xshift=9pt]bracket bottom)$) {Bach's own};
+        \node[anchor=north east,text=nord3,inner sep=0pt,font=\fsNote\itshape] at ([yshift=-4pt]score.south east) {BWV 316, bar 9, transposed};
+    \end{tikzpicture}
+    \end{tcolorbox}\par
+    \vspace{12pt}
+    \begin{tcolorbox}[widecard]
+    \begin{tikzpicture}[disc/.style={circle,fill=nord3,text=nord6,minimum size=0.62cm,inner sep=0pt,font=\normalsize},
+        stepttl/.style={anchor=base west,font=\fsLead\bfseries,text=nord0},steptxt/.style={anchor=north west,font=\fsCard,text=nord3,inner sep=0pt},
+        chev/.style={font=\small,text=nord10}]
+        % Input in the accent colour of the soprano, Test in the grey of the bracket, Output outlined: the voices the model writes.
+        \node[disc,fill=accent] at (0.31cm,0) {\faMusic};                       \node[stepttl] at (0.78cm,-0.1cm) {Input};   \node[steptxt] at (0,-0.5cm) {the soprano};
+        \node[disc,fill=white,draw=nord3,line width=0.8pt,text=nord3] at (5.25cm,0) {\faPen};   \node[stepttl] at (5.72cm,-0.1cm) {Output};  \node[steptxt] at (4.94cm,-0.5cm) {alto, tenor, bass};
+        \node[disc] at (10.18cm,0) {\faBalanceScale};                          \node[stepttl] at (10.65cm,-0.1cm) {Test};    \node[steptxt] at (9.87cm,-0.5cm) {distance from Bach};
+        \node[chev] at (3.55cm,-0.3cm) {\faChevronRight}; \node[chev] at (8.78cm,-0.3cm) {\faChevronRight};
+        \path (0,0.35cm) rectangle (13.2cm,-1.0cm);
+    \end{tikzpicture}
+    \end{tcolorbox}\par
+\end{frame}

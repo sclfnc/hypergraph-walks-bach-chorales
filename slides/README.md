@@ -7,6 +7,7 @@ The presentations of the project: the Beamer theme in `theme/` and one folder fo
 | `theme/` | the SimplePlusNord Beamer theme, shared by the talks (its own `LICENSE`) |
 | `2026-10-19-research-question/` | the path to the research question, 15 minutes; delivered. It keeps its Palestrina excerpt on purpose |
 | `2026-11-23-model-and-null/` | the model, its rules, the comparisons and the question of the null model, 10 minutes and 10 of discussion; delivered. `HGBach_20261130_final.pdf` is the file presented, `talk.pdf` its build |
+| `2026-12-16-final-presentation/` | the final presentation, with the title of the report |
 
 ## Build a talk
 
