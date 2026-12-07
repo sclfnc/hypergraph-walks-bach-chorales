@@ -1,54 +1,161 @@
 % !TeX root = ../talk.tex
 
-% Section V of the report: the two distances and their tests, the calibration, the decision rule of each claim.
+% Section IV of the report (Tests and Claims): against Bach, more than the mean, between systems, the calibration, and the dark closing
+% slide with the decision rule of each claim.
 \section{Tests and Claims}
 
+% IV-A of the report, against Bach: the distance of the means and its z-score. The curve is a schematic normal density, not data:
+% the differences between two resamples of Bach's values, with the difference of a system marked.
 \begin{frame}{Against Bach}
-    \lead{Distances are in spreads of Bach, $\sigma$: the standard deviation of his values over the melodies}
-    \begin{points}
-        \item The distance of the means, $(\bar{x} - \bar{b})/\sigma$: $\bar{x}$ the mean of a system over runs and melodies, $\bar{b}$ that of Bach
-        \item A $z$-score places a system against Bach compared with himself, in 1,000 pairs of resamples of his values, each as large as the system's sample
-        \item The test of the mean is two-tailed, with Holm's correction \cite{holm1979} over the nine measures: its smallest adjusted $p$ is 0.009
-    \end{points}
+    \lead{Is a system as far from Bach as Bach is from himself?}
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.45\textwidth}
+            \centering
+            \begin{tikzpicture}[x=1cm,y=1cm]
+                \fill[nord4!70] plot[domain=-2.4:2.4,samples=60] (\x*0.75,{2.2*exp(-\x*\x/2)}) -- (1.8,0) -- (-1.8,0) -- cycle;
+                \draw[nord3,line width=0.8pt] plot[domain=-2.4:2.4,samples=60] (\x*0.75,{2.2*exp(-\x*\x/2)});
+                \draw[nord3] (-2.1,0) -- (2.9,0);
+                \draw[nord3,dashed] (0,0) -- (0,2.35);
+                \node[anchor=south,font=\fsBody,text=nord3,inner sep=2pt] at (0,2.35) {Bach against Bach};
+                \draw[accent,line width=1.6pt] (2.4,0) -- (2.4,1.3);
+                \node[anchor=south,font=\fsBody,text=accent,inner sep=2pt] at (2.4,1.3) {a system};
+                \draw[{Stealth}-{Stealth},nord0] (0,-0.25) -- (2.4,-0.25);
+                \node[anchor=north,font=\fsBody,text=nord0,inner sep=3pt] at (1.2,-0.25) {$z$ standard deviations};
+            \end{tikzpicture}\par\vspace{4pt}
+            {\fsBody\color{nord3}\raggedright 1,000 pairs of resamples of Bach's values, as large as the system's sample\par}
+        \end{column}
+        \begin{column}{0.52\textwidth}
+            \defn{Distance}{$(\bar{x} - \bar{b})/\sigma$: the system's mean minus Bach's, in spreads $\sigma$, Bach's standard deviation}
+            \defn{$z$-score}{The same difference over its standard deviation when Bach is compared with himself}
+            \defn{Test}{Two-tailed (one-tailed for the cadence TV), with Holm over the nine measures \cite{holm1979}}
+        \end{column}
+    \end{columns}
+    \vspace{8pt}
+    {\fsBody\raggedright The smallest adjusted $p$ is 0.009, and past it the $p$-values tie: the $z$-score ranks the systems, and is not read as a tail probability\par}
 \end{frame}
 
-\begin{frame}{Variability and Equivalence}
-    \lead{The same comparison tests more than the mean}
-    \begin{points}
-        \item {\bfseries Variability}: the standard deviation over the melodies
-        \item {\bfseries Distribution}: the Kolmogorov--Smirnov distance
-        \item Both with Holm's correction over the eight measures
-        \item A test that does not reject is no evidence of likeness
-        \item {\bfseries Equivalence} \cite{schuirmann1987}: a 90\% bootstrap interval over the melodies, with a margin of one spread, arbitrary and loose on rare events
-    \end{points}
+% IV-A of the report: variability and distribution, then the equivalence test. The drawing is schematic: the band of one spread
+% around Bach's mean, an interval inside it and one that crosses its edge.
+\begin{frame}{More Than the Mean}
+    \lead{Beyond the mean: variability, distribution, equivalence}
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.45\textwidth}
+            \defn{Variability}{The standard deviation over the melodies, two-tailed}
+            \defn{Distribution}{The Kolmogorov--Smirnov distance, one-tailed}
+            \defn{Both}{With Holm over the eight measures, one run at a time: the mean of thirty runs varies less than one run}
+        \end{column}
+        \begin{column}{0.51\textwidth}
+            \defn{Equivalence \cite{schuirmann1987}}{A test that does not reject is no evidence of likeness. The mean is equivalent to Bach's if the 90\% bootstrap interval of the difference lies within one spread}
+            \vspace{2pt}
+            \begin{tikzpicture}[x=1cm,y=1cm]
+                \fill[nord4!70] (0.6,0) rectangle (4.0,1.1);
+                \draw[nord3,dashed] (0.6,-0.1) -- (0.6,1.2);  \draw[nord3,dashed] (4.0,-0.1) -- (4.0,1.2);
+                \draw[nord3] (2.3,-0.1) -- (2.3,1.2);
+                \node[anchor=north,font=\fsBody,text=nord3,inner sep=2pt] at (0.6,-0.1) {\textminus 1 spread};
+                \node[anchor=north,font=\fsBody,text=nord3,inner sep=2pt] at (2.3,-0.1) {Bach};
+                \node[anchor=north,font=\fsBody,text=nord3,inner sep=2pt] at (4.0,-0.1) {+1 spread};
+                \draw[nord14!80!nord0,line width=1.6pt] (1.6,0.8) -- (3.0,0.8);  \node[anchor=west,font=\fsBody,text=nord14!80!nord0,inner sep=3pt] at (4.0,0.8) {equivalent};
+                \draw[nord3,line width=1.6pt] (2.9,0.35) -- (4.4,0.35); \node[anchor=west,font=\fsBody,text=nord3,inner sep=3pt] at (4.4,0.35) {not shown};
+            \end{tikzpicture}\par\vspace{4pt}
+            {\fsBody\color{nord3}\raggedright No correction across the eight measures; the margin is arbitrary, and loose on rare events\par}
+        \end{column}
+    \end{columns}
 \end{frame}
 
+% IV-A of the report, between systems: the distance of a typical run and the paired sign flips. The drawing is schematic: one melody,
+% Bach's value, thirty runs of one system and the single run of another, and the mean of the thirty.
 \begin{frame}{Between Systems}
-    \lead{Between systems, the distance of a typical run}
-    \[d_{\mathrm{typ}} = \frac{1}{MR\,\sigma}\sum_{m=1}^{M}\sum_{r=1}^{R} |x_{rm} - b_m|\]
-    \vspace{-4pt}
-    \begin{points}
-        \item $b_m$ is Bach's value on melody $m$ and $x_{rm}$ a system's in run $r$, over $M$ melodies with a value and $R$ runs
-        \item The mean of the runs would favour the system with more runs
-        \item Two-tailed paired sign flips alone, at the 5\% level, with Holm's correction in each family: the tests of one question, the measures times the systems compared
-    \end{points}
+    \lead{Which system comes closer to Bach, melody by melody?}
+    {\centering\fsLead $\displaystyle d_{\text{typ}} = \frac{1}{M R\,\sigma}\sum_{m=1}^{M}\sum_{r=1}^{R} |x_{rm} - b_m|$\par}
+    \vspace{2pt}
+    {\centering\fsBody $b_m$: Bach on melody $m$; $x_{rm}$: a system in run $r$; $M$ melodies, $R$ runs\par}
+    \vspace{6pt}
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.45\textwidth}
+            \centering
+            \begin{tikzpicture}[x=1cm,y=1cm]
+                \draw[nord3] (0,0) -- (5,0);
+                \draw[nord0,line width=1.2pt] (2.5,-0.15) -- (2.5,1.45);
+                \node[anchor=north,font=\fsBody,text=nord0,inner sep=2pt] at (2.5,-0.15) {Bach, on one melody};
+                \foreach \x in {1.1,1.5,1.7,2.0,2.2,2.6,2.9,3.1,3.4,3.8,4.1} \fill[accent] (\x,1.05) circle (0.07);
+                \draw[accent,line width=1pt] (2.58,1.05) circle (0.13);
+                \node[anchor=east,font=\fsBody,text=accent,inner sep=3pt] at (1.0,1.05) {many runs};
+                \fill[nord3] (3.5,0.45) circle (0.07);
+                \node[anchor=east,font=\fsBody,text=nord3,inner sep=3pt] at (1.0,0.45) {one run};
+            \end{tikzpicture}\par\vspace{4pt}
+            {\fsBody\color{nord3}\raggedright The mean of many runs (circled) sits closer to Bach than a typical run; one run has no such mean\par}
+        \end{column}
+        \begin{column}{0.51\textwidth}
+            \defn{A typical run}{The distance of the mean of the runs would favour the system with more runs}
+            \defn{Test}{Two-tailed paired sign flips over the melodies, at 5\%, with Holm over one family of 24 tests: 8 measures, 3 systems}
+        \end{column}
+    \end{columns}
 \end{frame}
 
+% IV-B of the report: the largest rejection rate of each test against Bach in 200 random halves of his values, against 5% and 10%.
 \begin{frame}{Calibration}
-    \lead{In random halves of Bach's values, no test should reject}
-    \begin{points}
-        \item In 200 random splits, the test of the mean rejects in up to 6.5\% of the splits, that of the distribution in up to 9.5\% and that of the variability in up to 14.5\%; the average over the 24 tests is 6.5\%
-        \item A test is kept if this average and its own largest rate stay below 10\%: the test of the variability is read as indicative
-        \item The $z$-scores and the sign flips between systems assume exchangeable melodies, which does not hold exactly
-        \item Only the $z$-scores were calibrated; for the sign flips, the tests are repeated with one sign per tune group
-    \end{points}
+    \lead{On Bach alone, a test at 5\% should reject 5\% of the time}
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.46\textwidth}
+            \centering
+            \begin{tikzpicture}[x=1cm,y=1cm]
+                \draw[nord3,dashed] (0,0.85) -- (5.0,0.85) node[anchor=west,font=\fsBody,text=nord3,inner sep=2pt] {5\%};
+                \draw[nord0,dashed] (0,1.7) -- (5.0,1.7) node[anchor=west,font=\fsBody,text=nord0,inner sep=2pt] {10\%};
+                \foreach \i/\v/\n/\c in {0/6.5/mean/nord10,1/9.5/distribution/nord10,2/14.5/variability/nord3} {
+                    \fill[\c] (\i*1.75+0.35,0) rectangle ++(0.8,\v*0.17);
+                    \node[anchor=south,font=\fsBody,inner sep=2pt,fill=nord6,fill opacity=0.8,text opacity=1] at (\i*1.75+0.75,\v*0.17) {\v\%};
+                    \node[anchor=north,font=\fsBody,inner sep=3pt] at (\i*1.75+0.75,0) {\n};}
+                \draw[nord3] (0,0) -- (5.0,0);
+            \end{tikzpicture}\par\vspace{4pt}
+            {\fsBody\color{nord3}\raggedright The largest rate of each test over the eight measures, in 200 random splits of Bach into halves\par}
+        \end{column}
+        \begin{column}{0.50\textwidth}
+            \defn{Rule}{A test is kept if its largest rate stays below 10\%, and so does the average over all 24 tests, three per measure: 6.5\%}
+            \defn{Variability}{Above 10\%: read as indicative}
+            \defn{Assumption}{Exchangeable melodies, which does not hold exactly. Only the tests against Bach were calibrated; the sign flips are repeated with one sign per tune group}
+        \end{column}
+    \end{columns}
 \end{frame}
 
+% IV-C of the report: the decision rule of each claim, on a dark slide built as Three Questions (same squares, colours and rows),
+% so that each question of the introduction meets the rule that decides it.
 \begin{frame}{Three Claims}
-    \lead{Three claims are decided; every other result is only reported}
-    \vspace{4pt}
-    \row{Imitation}{The walk comes closer to Bach than each of the two models on at least one measure, and its mean is equivalent to his on all eight.\\{\color{nord3}If only the first condition holds, the claim is partly supported}}
-    \row{Pairs}{The walk comes closer to Bach than its projection on at least one measure.\\{\color{nord3}For this projection only}}
-    \row{Necessity}{Removing a rule moves the chorales farther from Bach on at least one measure}
-    \tablenote{One measure is enough in Imitation and Pairs, which asks little: each of the other systems is also closer to Bach than the walk on some measure, so both directions are reported.}
+    \darkground
+    \colorlet{qa}{nord13}\colorlet{qb}{nord12}\colorlet{qc}{nord7}  % Pairs in the orange that marks the pairs in every figure
+    \vspace*{-3.5pt}  % the block centred between the head and the foot
+    \begin{tikzpicture}[x=1cm,y=1cm,fkey/.style={anchor=base west,font=\fsLead\bfseries,inner sep=0pt},
+        fq/.style={anchor=base west,font=\fsLead,text=nord6,inner sep=0pt},fa/.style={anchor=north west,font=\fsBody,text=nord4,inner sep=0pt,yshift=-5pt,align=left}]
+        \path (0,0) (12.98,0);
+        \fill[nord1] (0.000,-0.300) rectangle ++(1.6,-1.6);
+        \begin{scope}[shift={(0.800,-0.300)},scale=0.8889]
+            \foreach \dx in {-0.6,-0.3} \foreach \y in {-0.45,-0.75,-1.05,-1.35} \fill[nord6] (\dx,\y) circle (0.07);
+            \foreach \dx in {0.3,0.6} \foreach \y in {-0.45,-0.75,-1.05,-1.35} \fill[nord4!60!nord1] (\dx,\y) circle (0.07);
+            \node[text=qa,font=\fontsize{14}{14}\selectfont\bfseries,inner sep=0pt] at (0,-0.9) {$\approx$};
+        \end{scope}
+        \node[fkey,text=qa] at (2.100,-0.600) {Imitation};
+        \node[fq] at (2.100,-1.300) {Closer than each model, equivalent on all eight};
+        \node[fa] at (2.100,-1.300) {closer on at least one measure; if not equivalent, partly supported};
+        \fill[nord1] (0.000,-2.350) rectangle ++(1.6,-1.6);
+        \begin{scope}[shift={(0.800,-2.350)},scale=0.8889]
+            \draw[draw=nord6,line width=0.8pt,fill=nord6,fill opacity=0.15,rounded corners=3.5pt] (-0.8,-0.54) rectangle (-0.28,-1.26);
+            \foreach \x/\y in {-0.68/-0.66,-0.4/-0.66,-0.68/-1.14,-0.4/-1.14} \fill[nord6] (\x,\y) circle (0.07);
+            \draw[-{Stealth[length=3.5pt]},nord4,line width=0.7pt] (-0.18,-0.9) -- (0.18,-0.9);
+            \foreach \a/\b in {0.4/-0.66,0.68/-0.66,0.4/-1.14,0.68/-1.14} \foreach \c/\d in {0.4/-0.66,0.68/-0.66,0.4/-1.14,0.68/-1.14} \draw[qb,line width=0.7pt] (\a,\b) -- (\c,\d);
+            \foreach \x/\y in {0.4/-0.66,0.68/-0.66,0.4/-1.14,0.68/-1.14} \fill[nord6] (\x,\y) circle (0.07);
+        \end{scope}
+        \node[fkey,text=qb] at (2.100,-2.650) {Pairs};
+        \node[fq] at (2.100,-3.350) {Closer than its pairwise projection};
+        \node[fa] at (2.100,-3.350) {on at least one measure; for this projection only};
+        \fill[nord1] (0.000,-4.400) rectangle ++(1.6,-1.6);
+        \begin{scope}[shift={(0.800,-4.400)},scale=0.8889]
+            \foreach \i in {0,1,2} \foreach \j in {0,1,2} {\ifnum\i\j=12 \else \fill[nord6,rounded corners=1pt] ({-0.38*(1-\j)-0.13},{-0.52-0.38*\i+0.13}) rectangle ++(0.26,-0.26);\fi}
+            \draw[qc,line width=0.8pt,rounded corners=1pt] ({0.38-0.13},{-0.52-0.38+0.13}) rectangle ++(0.26,-0.26);
+        \end{scope}
+        \node[fkey,text=qc] at (2.100,-4.700) {Necessity};
+        \node[fq] at (2.100,-5.400) {Farther from Bach without the rule};
+        \node[fa] at (2.100,-5.400) {on at least one measure, for each rule removed in turn};
+    \end{tikzpicture}\par
+    \vspace{6pt}
+    {\fsBody\color{nord4}\raggedright A two-tailed test at 5\% decides each difference; its sign gives the direction.\par
+    Closer on one measure is weak, met against the walk too: both directions are reported\par}
 \end{frame}
