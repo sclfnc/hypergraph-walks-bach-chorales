@@ -1,130 +1,190 @@
 % !TeX root = ../talk.tex
 
-% Section III of the report: the hypergraph (Figure 1), the classes and their counts, the walk and its nine rules (Figure 2),
-% then the paragraphs of III-B: candidates, ban on parallels, windows, scores, fermatas and cadences, register memory.
+% Section III of the report, in the order of one decision of the walk: the hypergraph (Figure 1, with the grid), the counts, the two passes,
+% the candidates (rules 3, 4), method C (rule 6), the vote (rule 5), the register memory (rule 7); the section closes on the nine rules (Figure 2).
 \section{The Model}
 
-% From Section II of the report: the grid on which the hyperedges are defined.
-\begin{frame}{The Grid}
-    \lead{Time runs on a grid whose cells last a quarter of a beat}
-    \begin{points}
-        \item A note fills every cell it lasts: attacked in the first, held in the rest. A beat is a cell whose position in the bar is a multiple of 4
-        \item The sixteenth is the coarsest note value that leaves at most 0.1\% of the notes off a grid line: at the eighth, 1.4\% would be off, in 72\% of the files; at the sixteenth, nine notes (0.01\%), in 5 of the 352 files
-        \item The 26 repeats written out in full and exact in all four voices, in 25 chorales, are skipped; the 33 that differ in some note are kept: 80,092 notes
-        \item The instrumental interludes of ten chorales, where all four voices are silent, are cut
-        \item Both cuts split a chorale into segments, and no window crosses from one to the next
-    \end{points}
-\end{frame}
-
+% The grid is shown by the figure itself: its columns are the cells, four to a beat.
+\newcommand\defn[2]{{\fsHead\color{accent}#1\par}\vspace{1pt}{\fsBody\raggedright #2\par}\vspace{8pt}}
 \begin{frame}{The Hypergraph}
-    \lead{The notes of one to three voices over a few beats or cells are a hyperedge}
+    \lead{A hyperedge is a few voices over a few beats or cells}
     \begin{columns}[T,onlytextwidth]
-        \begin{column}{0.53\textwidth}
-            \includegraphics[width=\linewidth]{04_hyperedges}
+        \begin{column}{0.56\textwidth}
+            \includegraphics[width=\linewidth]{04_hyperedges}\par\vspace{3pt}
+            {\fsNote\color{nord3}\raggedright Bar 9 of a chorale, transposed. A column is a cell, a quarter of a beat. Labels: voices $\times$ cells; aligned bands are one hyperedge\par}
         \end{column}
-        \begin{column}{0.43\textwidth}
-            \begin{points}
-                \item Four hyperedges in bar 9 of a chorale, transposed
-                \item Labels: voices $\times$ cells
-                \item Aligned bands are one hyperedge
-                \item The $3\times5$ one is read at the beats only, marked by filled dots
-            \end{points}
+        \begin{column}{0.40\textwidth}
+            \defn{Node}{A voice with a pitch or a rest, 131 in all; the voice is kept, as counterpoint rules pairs of voices \cite{fux1725}}
+            \defn{Hyperedge}{The nodes of one to three voices over consecutive beats or cells, in time order}
+            \defn{Window}{Each occurrence of a hyperedge in a chorale}
         \end{column}
     \end{columns}
 \end{frame}
 
-\begin{frame}{Nodes, Hyperedges, Windows}
-    \lead{The hypergraph has 131 nodes}
-    \vspace{6pt}
-    \row{Node}{A voice with a value: a transposed pitch or a rest}
-    \row{Hyperedge}{The nodes that one to three voices take over a few consecutive beats or cells, kept in time order}
-    \row{Window}{Each occurrence of a hyperedge in a chorale}
+\begin{frame}{Counting Windows}
+    \lead{Each window is counted as a class, at several levels}
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.52\textwidth}
+            \defn{Class}{The voices, the lowest note with its octave and the intervals above it: the exact pitches}
+            \defn{Flags}{Where a note is attacked \cite{allan2004}, where a fermata falls; at a beat, its bar position}
+            \defn{Count}{Its windows, each with the weight of its file}
+            \defn{Level}{A coarser class, without the octave, the flags or the bar position}
+        \end{column}
+        \begin{column}{0.42\textwidth}
+            \centering
+            \begin{tikzpicture}[x=1cm,y=1cm]
+                \foreach \i/\v/\n in {1/37.6/1 voice,2/58.6/2 voices,3/71.3/3 voices} {
+                    \fill[nord10] (\i*1.5-0.45,0) rectangle ++(0.9,\v*0.04);
+                    \node[anchor=south,font=\fsBody,inner sep=2pt] at (\i*1.5,\v*0.04) {\v\%};
+                    \node[anchor=north,font=\fsBody,inner sep=3pt] at (\i*1.5,0) {\n};}
+                \draw[nord3] (0.6,0) -- (5.4,0);
+            \end{tikzpicture}\par\vspace{4pt}
+            {\fsBody\raggedright Hyperedges over 5 cells seen in one window only, with exact pitches and no flags: so the walk backs off to coarser levels\par}
+        \end{column}
+    \end{columns}
 \end{frame}
 
-\begin{frame}{Classes and Counts}
-    \lead{A window is counted as a class, at several levels}
-    \begin{points}
-        \item {\bfseries Class}: the voices of the window, the lowest note with its octave and the intervals above it; this form keeps the exact pitches
-        \item A class can add two flags: where a note is attacked \cite{allan2004} and where a fermata falls
-        \item {\bfseries Count}: the number of windows of the class, each with the weight of its file
-        \item {\bfseries Level}: a coarser class, without the octave, the flags or the bar position
-        \item With exact pitches and no flags, many hyperedges over 5 cells occur in one window only: 37.6\% with one voice, 58.6\% with two and 71.3\% with three, so the walk backs off to coarser classes
-    \end{points}
-\end{frame}
-
+% One bar of the grid and the next downbeat, four voices by 17 cells: the soprano is given; pass 1 writes the beats, pass 2 the spans between them.
 \begin{frame}{The Walk}
-    \lead{Two passes add one or two voices at a time to the notes already written}
+    \lead{Given the soprano, two passes write the lower voices}
+    \vspace{2pt}
+    \begin{tikzpicture}[x=1cm,y=1cm,
+        given/.style={fill=accent},new/.style={fill=nord0},old/.style={fill=nord3!45},none/.style={fill=nord4}]
+        \path (0,0) (12.98,0);
+        \foreach \v/\n in {0/Soprano,1/Alto,2/Tenor,3/Bass} \node[anchor=east,font=\fsBody,text=nord3,inner sep=0pt] at (1.2,-\v*0.37) {\n};
+        \foreach \x/\p in {1.5/1,8.1/2} {
+            \foreach \c in {0,...,16} {
+                \fill[accent] (\x+\c*0.3,0) circle (0.065);
+                \foreach \v in {1,2,3} {
+                    \pgfmathtruncatemacro\beat{mod(\c,4)==0}
+                    \ifnum\p=1
+                        \ifnum\beat=1 \fill[nord0] (\x+\c*0.3,-\v*0.37) circle (0.065);
+                        \else \fill[nord4] (\x+\c*0.3,-\v*0.37) circle (0.03); \fi
+                    \else
+                        \ifnum\beat=1 \fill[nord3!45] (\x+\c*0.3,-\v*0.37) circle (0.065);
+                        \else \fill[nord0] (\x+\c*0.3,-\v*0.37) circle (0.065); \fi
+                    \fi}}}
+        \node[anchor=north,font=\fsBody,inner sep=0pt] at (1.5+2.4,-1.4) {Pass 1: the beats};
+        \node[anchor=north,font=\fsBody,inner sep=0pt] at (8.1+2.4,-1.4) {Pass 2: the spans, beat to beat};
+        \draw[nord3,line width=0.6pt] (8.1+1.2,0.2) -- ++(0,0.08) -- ++(1.2,0) node[midway,above,font=\fsBody,text=nord3,inner sep=2pt] {a span} -- ++(0,-0.08);
+    \end{tikzpicture}\par
+    \vspace{10pt}
     \begin{points}
-        \item Pass 1 writes the beats, pass 2 the spans. A span is the five cells from a beat to the next, both included, when the two beats are consecutive in one segment
-        \item At each beat or span, for each group of one or two unwritten voices: the candidates are admitted, then scored by the windows; the group with the lowest entropy is written
-        \item A move is the notes of one voice, or of two, over two consecutive beats or cells; a random walk on a hypergraph jumps from node to node \cite{carletti2020}
+        \item At each beat or span, every group of one or two unwritten voices is scored; the group with the lowest entropy is written first
+        \item At the two cadence beats, the arrival beat of a fermata and the beat before, the walk writes the most probable value; elsewhere, a draw
+        \item A random walk on a hypergraph jumps from node to node \cite{carletti2020}; this one adds one or two voices at a time to the notes already written
     \end{points}
 \end{frame}
 
-% The nine rules in the order they act, as numbered in Figure 2 of the report.
-\newcommand\ruleitem[3]{\noindent\makebox[11pt][l]{\bfseries\color{accent}#1}\parbox[t]{\dimexpr\linewidth-11pt\relax}{\raggedright{\bfseries #2.} #3}\par\vspace{5pt}}
-\begin{frame}{Nine Rules}
+% Rules 3 and 4 of Figure 2 of the report, where they act: on the candidates of a group.
+\begin{frame}{Candidates}
+    \lead{Each voice proposes candidates; two rules filter them}
     \begin{columns}[T,onlytextwidth]
-        \begin{column}{0.48\textwidth}\fsNote
-            \ruleitem{1}{Passes}{The beats, then the spans}
-            \ruleitem{2}{Groups}{One or two unwritten voices at a time}
-            \ruleitem{3}{Admission}{Only the candidates whose moves with the written notes occur in the counts, at the first level that keeps any: the exact pitches; without the octave; in a span, over any lowest note; failing all, every candidate}
-            \ruleitem{4}{Ban on parallels}{In a span, no candidate that makes a parallel fifth or octave; if every candidate makes one, all stay \cite{fux1725}}
-            \ruleitem{5}{Windows that hold the soprano}{At a beat, only these windows vote}
+        \begin{column}{0.47\textwidth}
+            \defn{Pass 1}{The pitches the voice sings, and a rest}
+            \defn{Pass 2}{A pattern of the span: the three inner pitches and the attacks on cells 1 to 4. From the counts: same move and left state $\to$ any the voice can sing $\to$ the left pitch held}
+            \defn{Pair}{Each combination of its voices' admitted candidates; admission tests only the move between them}
         \end{column}
-        \begin{column}{0.48\textwidth}\fsNote
-            \ruleitem{6}{Bar-position and fermata levels}{At a beat, the counts of a window back off over three levels: every bar position, this one, these fermata flags}
-            \ruleitem{7}{Register memory}{At a beat joined to the previous one, outside a cadence, the scores are reweighted by each voice's last move and the room it has left \cite{vonhippel2000}}
-            \ruleitem{8}{Lowest-entropy order, most probable value}{The group with the lowest entropy is written: the most probable value at a cadence beat, a draw elsewhere}
-            \ruleitem{9}{Holding}{A beat not joined to the next holds its notes}
+        \begin{column}{0.47\textwidth}
+            \defn{(3) Admission}{Only the candidates whose moves with the written notes occur in the counts, at the first level that keeps any: exact pitches $\to$ no octave $\to$ in a span, any lowest note $\to$ every candidate}
+            \defn{(4) Ban on parallels}{In a span, no candidate that makes a parallel fifth or octave; if every candidate makes one, all stay \cite{fux1725}}
         \end{column}
     \end{columns}
 \end{frame}
 
-\begin{frame}{Candidates}
-    \lead{What a voice may write, before the admission}
-    \begin{points}
-        \item {\bfseries Pass 1}: the candidates of a voice are the pitches it sings, and a rest
-        \item {\bfseries Pass 2}: a candidate is a pattern of the span, the three inner pitches of the voice and its attacks on cells 1 to 4. The patterns are those the counts show for the three lower voices with the same move between the beats and the same state at the left beat; failing that, such patterns of the whole corpus, then the left pitch held
-        \item {\bfseries Pair}: the product of its two voices' admitted candidates; its admission tests only the move between its voices
-        \item {\bfseries Parallel}: from one cell to the next, both voices change pitch in the same direction, one attacks, and their interval modulo an octave stays a fifth or an octave; a held or repeated note makes none
-    \end{points}
+% Method C (Moffat 1990) as the code computes it (probs in harmoniser.py): from the uniform, one level at a time, the coarsest first;
+% pass 1 nests every bar position, this one and the fermata flags (rule 6), pass 2 has one level. The example is an illustration.
+\begin{frame}{Method C}
+    \lead{Method C turns the counts of a window into probabilities \cite{moffat1990}}
+    \vspace{2pt}
+    {\centering\fsLead $\displaystyle p(c) \;\gets\; \frac{n_c + r\,p(c)}{t + r}$\par}
+    \vspace{4pt}
+    {\centering\fsBody $n_c$: the count of candidate $c$ at this level; $t$: their sum; $r$: the candidates with a count\par}
+    \vspace{12pt}
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.46\textwidth}
+            {\fsHead\color{accent}Pass 2: one level\par}\vspace{4pt}
+            \begin{tikzpicture}[x=1cm,y=1cm]
+                \foreach \i/\n/\p in {0/6/0.67,1/2/0.27,2/0/0.07} {\pgfmathsetmacro\xx{\i*1.5}
+                    \fill[accent] (\xx,0) rectangle ++(0.8,\p*1.6);
+                    \node[anchor=south,font=\fsBody,inner sep=2pt] at (\xx+0.4,\p*1.6) {\p};
+                    \node[anchor=north,font=\fsBody,inner sep=3pt] at (\xx+0.4,0) {count \n};}
+                \draw[nord3] (-0.2,0) -- (4,0);
+            \end{tikzpicture}\par\vspace{2pt}
+            {\fsBody\raggedright From the uniform, with $t=8$ and $r=2$: the unseen candidate keeps 0.07\par}
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            {\fsHead\color{accent}(6) Levels at a beat, in pass 1\par}\vspace{4pt}
+            {\fsBody\raggedright The uniform $\to$ every bar position $\to$ this bar position $\to$ these fermata flags\par\vspace{6pt}
+            The fermata level pools all bar positions: a window without a fermata uses its bar position only through the share $r/(t+r)$ that this level leaves\par}
+        \end{column}
+    \end{columns}
 \end{frame}
 
-\begin{frame}{Windows}
-    \lead{Which windows vote on a group}
-    \begin{points}
-        \item There are 13 sets of one to three voices besides the soprano alone, which is given
-        \item Pass 1 reads the 6 that hold the soprano, in three shapes: the beat being written, alone, with the beat before, or with the next
-        \item Pass 2 reads all 13, with pitches, attacks and fermata flags, over a span and over the three cells at each end: 57 kinds of window
-    \end{points}
+% Rule 5 and the vote of Figure 2 of the report: Pearce's geometric mean, each window weighted by H_max / H (pearce in harmoniser.py).
+\begin{frame}{The Vote}
+    \lead{The windows vote, each weighted by how certain it is}
+    \vspace{2pt}
+    {\centering\fsLead $\displaystyle P_g(c) \;\propto\; \prod_{w} p_w(c)^{a_w}, \qquad a_w \propto \frac{H_{\text{max}}}{H(p_w)}, \qquad \sum_w a_w = 1$\par}
+    \vspace{4pt}
+    {\centering\fsBody $p_w$: method C on window $w$; $H$: its entropy; $H_{\text{max}}$: the log of the number of candidates\par}
+    \vspace{12pt}
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.47\textwidth}
+            \defn{(5) Pass 1, at a beat}{Only the 6 sets of voices that hold the soprano: at the beat alone, with the beat before or with the next; 18 kinds}
+            \defn{Pass 2}{All 13 sets, over the span and the three cells at each end: 39 kinds}
+        \end{column}
+        \begin{column}{0.47\textwidth}
+            \defn{A geometric mean \cite{pearce2005}}{A certain window, of low entropy, weighs more; one that gives a candidate almost nothing lowers it for the group}
+            \defn{Abstention}{A window whose counts hold no candidate drops the octave, then abstains}
+        \end{column}
+    \end{columns}
 \end{frame}
 
-\begin{frame}{Scores}
-    \lead{The windows of a group vote, each weighted by how certain it is}
-    \begin{points}
-        \item Each window $w$ gives the candidates a distribution $p_w$ by method C \cite{moffat1990} over its levels
-        \item The group's score is their geometric mean \cite{pearce2005},
-            \[P_g(c) \propto \prod_{w} p_w(c)^{a_w}, \qquad a_w \propto H_{\max}/H(p_w), \qquad \textstyle\sum_w a_w = 1\]
-        \item A window whose counts hold no candidate drops the octave from its class, then is left out
-    \end{points}
-\end{frame}
-
-\begin{frame}{Fermatas and Cadences}
-    \lead{Fermatas mark the cadences}
-    \begin{points}
-        \item Both passes mark the chorale's last fermata separately
-        \item The counts take the flags from all voices of the notated chorales; a melody to harmonise from the phrase marks of its file
-        \item The two cadence beats end on the arrival beat of a fermata, the last beat at or before its first cell
-    \end{points}
-\end{frame}
-
+% Rule 7 of Figure 2 of the report (item 16 of harmoniser.py): the ratio, its contexts, where it acts, and the limit the report declares.
 \begin{frame}{Register Memory}
-    \lead{The register memory follows each voice's range}
-    \begin{points}
-        \item Melodies tend to turn back after a leap, which \cite{vonhippel2000} explains by the range
-        \item It multiplies each candidate's probability by a ratio: the probability of the voice's next move given its last move and the room it has left, over that of the move given the voice alone
-        \item The last move has eight classes, by direction and size, plus one for no move yet; the room is the distance from the last pitch to the highest and the lowest pitch sung so far, in six bins each
-        \item That study uses vocal melodies, and its account is not tested here on the lower voices
-    \end{points}
+    \lead{(7) After a leap, each voice tends to turn back \cite{vonhippel2000}}
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.40\textwidth}
+            \centering
+            \begin{tikzpicture}[x=1cm,y=1cm]
+                \fill[nord4!60] (0,0) rectangle (4.4,2.6);
+                \draw[nord3,dashed] (0,2.6) -- (4.4,2.6) node[pos=0,anchor=south west,font=\fsBody,text=nord3,inner sep=2pt] {highest so far};
+                \draw[nord3,dashed] (0,0) -- (4.4,0) node[pos=1,anchor=north east,font=\fsBody,text=nord3,inner sep=2pt] {lowest so far};
+                \draw[nord0,line width=0.8pt] (0.3,2.6) -- (0.9,1.3) -- (1.5,0) -- (2.1,2.1);
+                \foreach \x/\y in {0.3/2.6,0.9/1.3,1.5/0,2.1/2.1} \fill[nord0] (\x,\y) circle (0.08);
+                \draw[-{Stealth},accent,line width=1.6pt] (2.2,2.0) -- (3.3,1.1);
+                \draw[-{Stealth},nord3!60,line width=0.6pt] (2.2,2.15) -- (3.3,2.45);
+                \draw[nord3,{Stealth}-{Stealth}] (3.7,2.1) -- (3.7,2.6);
+                \node[anchor=west,font=\fsBody,text=nord3,inner sep=2pt] at (3.75,2.35) {room};
+            \end{tikzpicture}\par\vspace{16pt}
+            {\fsBody\color{nord3}\raggedright The study uses vocal melodies; its account is not tested here on the lower voices\par}
+        \end{column}
+        \begin{column}{0.56\textwidth}
+            \defn{A ratio}{Each candidate's probability is multiplied by $P(\text{move}\mid\text{last move, room})\,/\,P(\text{move}\mid\text{voice})$, both by method C}
+            \defn{Contexts}{The last move: 8 classes by direction and size, plus one for no move yet. The room above and below the last pitch: 6 bins each}
+            \defn{Where}{At a beat joined to the previous one, outside the cadence beats; not for a voice that rested at the previous beat, nor for a group with one candidate}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% The closing slide of the section: the nine rules of Figure 2 of the report, in the order they act; in accent the two taken from sources.
+\begin{frame}{The Model in Short}
+    \darkground\centering
+    \vspace*{3.5pt}  % the block centred between the head and the foot
+    \begin{tikzpicture}[x=1cm,y=1cm,num/.style={font=\fontsize{20pt}{22pt}\selectfont\bfseries,text=nord6,inner sep=0pt},
+        nm/.style={anchor=west,font=\fsBody,text=nord6,text width=2.6cm,align=left,inner sep=0pt}]
+        \path (0,0) (12.98,0);
+        \foreach \i/\n/\src in {1/Passes/0,2/Groups/0,3/Admission/0,4/Ban on parallels \cite{fux1725}/1,5/Windows that hold the soprano/0,
+                6/Bar-position and fermata levels/0,7/Register memory \cite{vonhippel2000}/1,8/{Lowest-entropy\\order, most\\probable value}/0,9/Holding/0} {
+            \pgfmathsetmacro\cx{mod(\i-1,3)*4.4}
+            \pgfmathsetmacro\cy{-floor((\i-1)/3)*1.75}
+            \ifnum\src=1 \fill[accent] (\cx,\cy) rectangle ++(1.3,-1.3); \else \fill[nord1] (\cx,\cy) rectangle ++(1.3,-1.3); \fi
+            \node[num] at (\cx+0.65,\cy-0.65) {\i};
+            \node[nm] at (\cx+1.55,\cy-0.65) {\n};}
+    \end{tikzpicture}\par
+    \vspace{18pt}
+    {\fsLead Rules 4 and 7 come from sources on the style;\par}
+    \vspace{2pt}
+    {\fsLead every probability comes from the counts\par}
 \end{frame}
