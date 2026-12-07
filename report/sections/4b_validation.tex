@@ -3,26 +3,25 @@
 \subsection{Distances and Tests}
 On a measure, $b_m$ is Bach's value on melody $m$ and $x_{rm}$ a system's in run $r$ ($M$ melodies with a value, $R$ runs); distances are in spreads of Bach, $\sigma$, the standard deviation of the $b_m$.
 
-Against Bach we take the distance of the means, $(\bar{x} - \bar{b})/\sigma$, with $\bar{x}$ the mean of the $x_{rm}$ and $\bar{b}$ that of the $b_m$. A $z$-score places a system against Bach compared with himself, in 1,000 pairs of resamples of his values, each as large as the system's sample. The test of the mean is two-tailed (one-tailed for the cadence TV), with Holm's correction \cite{holm1979} over the nine measures, so its smallest adjusted $p$ is 0.009; beyond it the $z$-score ranks the systems and is no tail probability. The same comparison tests the variability, by the standard deviation over the melodies (two-tailed), and the distribution, by the Kolmogorov--Smirnov distance (one-tailed), with Holm's correction over the eight measures. Both take one run at a time, since the mean of thirty runs varies less than one run.
+Against Bach we take the distance of the means, $(\bar{x} - \bar{b})/\sigma$, with $\bar{x}$ the mean of the $x_{rm}$ and $\bar{b}$ that of the $b_m$. A $z$-score standardises this difference by its standard deviation over 1,000 pairs of resamples of Bach's values, each as large as the system's sample: Bach compared with himself. The test of the mean is two-tailed (one-tailed for the cadence TV), with Holm's correction \cite{holm1979} over the nine measures, so its smallest adjusted $p$ is 0.009; past that floor the $p$-values tie. The $z$-score therefore ranks the systems, and we do not read it as a tail probability. The same comparison tests the variability, by the standard deviation over the melodies (two-tailed), and the distribution, by the Kolmogorov--Smirnov distance (one-tailed), with Holm's correction over the eight measures. Both take one run at a time, since the mean of thirty runs varies less than one run.
 
 A test that does not reject is no evidence of likeness, so we add the equivalence test \cite{schuirmann1987}, with a 90\% bootstrap interval over the melodies, no correction across the eight measures and a margin of one spread, arbitrary and loose on rare events.
 
 Between systems we take the distance of a typical run,
-\begin{equation}
-\label{eq:typical}
-d_{\mathrm{typ}} = \frac{1}{MR\,\sigma}\sum_{m=1}^{M}\sum_{r=1}^{R} |x_{rm} - b_m|,
-\end{equation}
-since the distance of the mean of the runs would favour the system with more runs. Systems are compared with one another by two-tailed paired sign flips alone, at the 5\% level, with Holm's correction in each family, the tests of one question: the measures times the systems compared.
+\[
+\textstyle d_{\mathrm{typ}} = \frac{1}{M \cdot R \cdot \sigma} \sum_{m=1}^{M} \sum_{r=1}^{R} |x_{rm} - b_m|,
+\]
+since the distance of the mean of the runs would favour the system with more runs. Systems are compared with one another by two-tailed paired sign flips alone, at the 5\% level, with Holm's correction over one family of 24 tests, the eight measures times the three systems compared.
 
 \subsection{Calibration}
-The $z$-scores and the sign flips between systems assume exchangeable melodies, which does not hold exactly, and we calibrated only the $z$-scores; for the sign flips, Section~\ref{sec:comparison} repeats the tests with one sign per tune group. In 200 random splits of Bach's values into two halves, where no test should reject, the test of the mean rejects in up to 6.5\% of the splits, that of the distribution in up to 9.5\% and that of the variability in up to 14.5\%, with an average of 6.5\% over the 24 tests. A test is kept if this average and its own largest rate stay below 10\%, so we read the test of the variability as indicative.
+The tests against Bach and the sign flips between systems assume exchangeable melodies, which does not hold exactly; for the sign flips, Section~\ref{sec:comparison} repeats the tests with one sign per tune group. We calibrated only the tests against Bach: in 200 random splits of Bach's values into two halves, where a test at 5\% should reject in about 5\% of the splits, the test of the mean rejects in up to 6.5\% of the splits, that of the distribution in up to 9.5\% and that of the variability in up to 14.5\%, with an average of 6.5\% over the 24 tests, three on each of the eight measures. A test is kept if this average and its own largest rate stay below 10\%; the test of the variability does not, so we read it as indicative.
 
 \subsection{Claims}
-We decide three claims and only report every other result. In each claim, a two-tailed test at the 5\% level decides whether two distances from Bach differ, and the sign of the difference gives the direction; in Imitation, the equivalence test decides whether the mean is equivalent.
+We decide three claims and only report the other results. In each claim, a two-tailed test at the 5\% level decides whether two distances from Bach differ, and the sign of the difference gives the direction; in Imitation, the equivalence test decides whether the mean is equivalent.
 \begin{itemize}
 \item \emph{Imitation}: the walk imitates Bach better than the two models if two conditions hold, that it comes closer to him than each of them on at least one measure and that its mean is equivalent to his on all eight. If only the first holds, the claim is partly supported.
 \item \emph{Pairs}: windows add something to pairs, for this projection only, if the walk comes closer to Bach than its projection on at least one measure.
-\item \emph{Necessity}: a rule is needed if removing it moves the chorales farther from Bach on at least one measure.
+\item \emph{Necessity}: a rule is needed if removing it moves the walk's chorales farther from Bach on at least one measure.
 \end{itemize}
 
-One measure is enough in Imitation and Pairs, which asks little: each of the other systems is also closer to Bach than the walk on some measure, so we report both directions.
+Closer on one measure is a weak condition, which each of the other systems also meets against the walk; we therefore report both directions.
