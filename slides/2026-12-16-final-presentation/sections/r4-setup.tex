@@ -1,88 +1,165 @@
 % !TeX root = ../talk.tex
 
-% Section IV of the report: training by folds of tunes, validation, test; the systems compared; the eight measures (Table II) and the cadences.
+% Section IV of the report: folds by tune, development chorales and test melodies; the four systems and the projection; the eight measures
+% (Table I) and the cadence types.
 \section{Experimental Setup}
 
-\begin{frame}{Training}
-    \lead{Ten folds by tune, nine to harmonise each melody \cite{kohavi1995}}
-    \begin{points}
-        \item A tune is an entry of Zahn's catalogue \cite{zahn1889}, with numbers from When in Rome and from \cite{dahn2021}. Two chorales are related if their Zahn numbers agree once the letter of a variant is dropped, or if their files hold one piece: 178 tune groups
-        \item The folds are balanced by notes and by mode, with no randomness: the tune groups are placed one at a time, from the largest down, in the fold that is least full
-        \item A small leak: two lists of candidates are read over the held-out fold too
-        \begin{itemize}\fsBody
-            \item in 24 of the 217,800 lower-voice cells (0.011\%), the voice sings a pitch that no other fold holds for it
-            \item of the 114 patterns of a voice in a span, between 0 and 13 per fold occur only in the held-out fold
-        \end{itemize}
-    \end{points}
+% IV-A of the report: folds by tune, development chorales, test melodies, and the leak it declares.
+\begin{frame}{Training and Test}
+    \lead{Each melody is harmonised without the fold of its tune \cite{kohavi1995}}
+    \vspace{2pt}
+    {\centering
+    \begin{tikzpicture}[x=1cm,y=1cm]
+        \path (0,0) (12.98,0);
+        \foreach \i in {0,...,9} {
+            \ifnum\i=3 \fill[accent] (0.9+\i*1.15,0) rectangle ++(0.95,0.6);
+            \else \fill[nord3!45] (0.9+\i*1.15,0) rectangle ++(0.95,0.6); \fi}
+        \node[anchor=south,font=\fsBody,text=accent,inner sep=3pt] at (0.9+3*1.15+0.475,0.6) {the fold of its tune};
+        \node[anchor=north,font=\fsBody,text=nord3,inner sep=4pt] at (6.49,0) {ten folds: the other nine give the counts};
+    \end{tikzpicture}\par}
+    \vspace{4pt}
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.51\textwidth}
+            \defn{Tune}{An entry of Zahn's catalogue \cite{zahn1889, dahn2021}; shared tunes or pieces make 178 groups}
+            \defn{Folds}{Balanced by notes and mode, filled from the largest group, with no randomness}
+        \end{column}
+        \begin{column}{0.45\textwidth}
+            \defn{Development}{109 chorales with no tune of the test: the model's choices were set on them}
+            \defn{Test}{136 of the 153 melodies of \cite{allan2004}: in 4/4, with no development tune}
+        \end{column}
+    \end{columns}
+    {\fsNote\color{nord3}\raggedright A small leak: two lists of candidates read the held-out fold too; in 24 of 217,800 lower-voice cells (0.011\%) the voice sings a pitch that no other fold holds for it\par}
 \end{frame}
 
-\begin{frame}{Validation and Test}
-    \lead{109 development chorales, 136 test melodies}
-    \begin{points}
-        \item {\bfseries Validation}: the 109 development chorales share no tune with the test melodies. On them were set, among other things, the most probable value at the cadences, the windows that hold the soprano at the beats, the ban on parallels, the octave in the class and the register memory
-        \item {\bfseries Test}: of the 153 melodies of the test set of Allan and Williams \cite{allan2004, allan2005code}, 137 are in 4/4, the only meter of the corpus; one shares its tune with four development chorales, which leaves 136
-        \item The tune of 134 is found in the corpus, and each is harmonised without the fold of its tune; the other 2 are harmonised without fold 0, so that they too use nine folds
-        \item Bach's harmonisation of each melody is the one in the files of the test set, which can differ from the corpus
-    \end{points}
+% IV-B of the report: the four systems as the four columns of The Literature, each on a square of nord1, 1.6 cm: the walk as in The Proposal,
+% the symbols of the hidden Markov model and of the networks, the projection as the clique of Three Questions in the orange of the pairs.
+\begin{frame}{Four Systems}
+    \centering
+    {\fsLead The walk against two models and its pairwise projection\par}
+    \vspace{16pt}
+    \begin{tikzpicture}[x=1cm,y=1cm,fname/.style={anchor=north,align=center,font=\fsHead,text=nord0,inner sep=0pt},
+        ftext/.style={anchor=north,align=center,font=\fsBody,text=nord3,inner sep=0pt},link/.style={draw=nord6,line width=0.8pt}]
+        \path (0,0) (12.98,0);
+        \foreach \x in {1.5,4.827,8.154,11.481} \fill[nord1] (\x-0.8,0) rectangle ++(1.6,-1.6);
+        \begin{scope}[shift={(1.5,0)},scale=0.8889]
+            \foreach \dx in {-0.45,0,0.45} {\fill[accent!70!nord6] (\dx,-0.45) circle (0.075); \foreach \y in {-0.75,-1.05,-1.35} \fill[nord3] (\dx,\y) circle (0.055);}
+            \foreach \dx in {-0.45,0} \foreach \y in {-0.75,-1.05,-1.35} \fill[nord6] (\dx,\y) circle (0.075);
+            \draw[-{Stealth[length=4pt]},link] (-0.5,-1.6) -- (0.5,-1.6);
+        \end{scope}
+        \symmarkov{4.827}{-0.8}{0.656}
+        \symnn{8.154}{-0.8}{0.656}
+        \begin{scope}[shift={(11.481,0)},scale=0.8889]
+            \foreach \a/\b in {-0.3/-0.6,0.3/-0.6,-0.3/-1.2,0.3/-1.2} \foreach \c/\d in {-0.3/-0.6,0.3/-0.6,-0.3/-1.2,0.3/-1.2} \draw[nord12,line width=0.8pt] (\a,\b) -- (\c,\d);
+            \foreach \x/\y in {-0.3/-0.6,0.3/-0.6,-0.3/-1.2,0.3/-1.2} \fill[nord6] (\x,\y) circle (0.085);
+        \end{scope}
+        \node[fname] at (1.5,-1.9) {Walk\\[-1pt]\phantom{g}};
+        \node[fname] at (4.827,-1.9) {Hidden Markov\\model \cite{allan2004}};
+        \node[fname] at (8.154,-1.9) {DeepBach \cite{hadjeres2017}\\[-1pt]\phantom{g}};
+        \node[fname] at (11.481,-1.9) {Pairwise\\projection};
+        \node[ftext] at (1.5,-2.95) {the model, with\\its nine rules\\[3pt]{\color{nord0}30 runs}};
+        \node[ftext] at (4.827,-2.95) {its authors' code \cite{allan2005code},\\most probable output\\[3pt]{\color{nord0}1 run}};
+        \node[ftext] at (8.154,-2.95) {pretrained, from\\random lower voices\\[3pt]{\color{nord0}5 runs}};
+        \node[ftext] at (11.481,-2.95) {each window\\replaced by its pairs\\[3pt]{\color{nord0}30 runs}};
+    \end{tikzpicture}\par
+    \vspace{12pt}
+    {\fsBody\color{nord3} The hidden Markov model's code does not reproduce its paper's cross-entropies;\par
+    \vspace{2pt}DeepBach probably trained on nearly every tune of the corpus, which may help it\par}
 \end{frame}
 
-\begin{frame}{Systems}
-    \lead{The walk against two existing models and its own pairwise projection}
-    {\fsBody\renewcommand\arraystretch{1.3}\setlength\tabcolsep{5pt}
-    \begin{tabular}{@{}>{\bfseries}p{84pt}>{\raggedright\arraybackslash}p{222pt}r@{}}
-        & & \bfseries Runs \\
-        \midrule
-        Walk & the model, with its nine rules & 30 \\
-        Hidden Markov model \cite{allan2004} & the code of its authors \cite{allan2005code}; the most probable harmonisation, by Viterbi decoding in both stages (chords, then ornaments) & 1 \\
-        DeepBach \cite{hadjeres2017} & pretrained, as released; from random lower voices with the soprano fixed & 5 \\
-        Pairwise projection & the walk with every window replaced by the pairs of its notes & 30 \\
-    \end{tabular}}
-\end{frame}
-
-\begin{frame}{The Two Models}
-    \lead{Two existing models, each run from its released code}
-    \begin{points}
-        \item {\bfseries Hidden Markov model} \cite{allan2004}: two stages, the chords and then the ornaments. The most probable harmonisation of each melody, by the Viterbi decoding of the authors' code \cite{allan2005code} in both stages, which is deterministic
-        \item {\bfseries DeepBach} \cite{hadjeres2017}: pretrained, from random lower voices with the soprano fixed, at the rate of its code, 500 iterations for 64 cells, and its default temperature
-        \item From the default split of its code, DeepBach probably trained on nearly every tune of the corpus, which may help it
-    \end{points}
-\end{frame}
-
+% IV-B of the report, the third system: a window and the clique of its pairs, on two squares of nord1 as in Three Questions, the pairs in
+% the orange that marks them in every figure; then how a pair votes, admits and is counted.
 \begin{frame}{The Pairwise Projection}
     \lead{The walk with every window replaced by the pairs of its notes}
-    \begin{points}
-        \item A pair votes when one of its notes is being decided and the other is known
-        \item A candidate is admitted when each pair that it sets occurs in the counts
-        \item It keeps the rules and choices of the walk
-        \item In pass 2, 162 kinds of pair vote, against 39 kinds of window in the walk
-    \end{points}
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.36\textwidth}
+            \centering
+            \begin{tikzpicture}[x=1cm,y=1cm]
+                \fill[nord1] (0,0) rectangle ++(1.6,-1.6);
+                \fill[nord1] (2.4,0) rectangle ++(1.6,-1.6);
+                \draw[draw=nord6,line width=0.8pt,fill=nord6,fill opacity=0.15,rounded corners=3.5pt] (0.38,-0.38) rectangle (1.22,-1.22);
+                \foreach \x/\y in {0.55/-0.55,1.05/-0.55,0.55/-1.05,1.05/-1.05} \fill[nord6] (\x,\y) circle (0.075);
+                \draw[-{Stealth[length=5pt]},nord3,line width=0.9pt] (1.75,-0.8) -- (2.25,-0.8);
+                \foreach \a/\b in {2.95/-0.55,3.45/-0.55,2.95/-1.05,3.45/-1.05} \foreach \c/\d in {2.95/-0.55,3.45/-0.55,2.95/-1.05,3.45/-1.05} \draw[nord12,line width=0.8pt] (\a,\b) -- (\c,\d);
+                \foreach \x/\y in {2.95/-0.55,3.45/-0.55,2.95/-1.05,3.45/-1.05} \fill[nord6] (\x,\y) circle (0.075);
+                \node[anchor=north,font=\fsBody,text=nord3,inner sep=0pt] at (0.8,-1.8) {a window};
+                \node[anchor=north,font=\fsBody,text=nord3,inner sep=0pt] at (3.2,-1.8) {its six pairs};
+            \end{tikzpicture}\par\vspace{14pt}
+            {\fsBody\raggedright It keeps the rules and choices of the walk. In pass 2, 162 kinds of pair vote, against 39 kinds of window\par}
+        \end{column}
+        \begin{column}{0.58\textwidth}
+            \defn{Vote}{A pair scores the candidates as a window does, when at least one of its notes is being decided and the other is known or decided with it}
+            \defn{Admission}{A candidate is admitted when each pair that it sets occurs in the counts}
+            \defn{Class}{The two voices with their cells or beats, the lower pitch with its octave and the interval; in pass 2 also the attacks and the fermata flags. In pass 1 the flags and the bar position are levels, as in the walk}
+        \end{column}
+    \end{columns}
 \end{frame}
 
+% IV-C of the report, Table I: the eight measures, at the size of body text; the note keeps what none of them reads.
 \begin{frame}{Eight Measures}
-    \lead{Only the music that each system writes is compared: voice leading, rhythm, texture}
-    {\fsNote\renewcommand\arraystretch{1.3}\setlength\tabcolsep{5pt}
-    \begin{tabular}{@{}>{\bfseries}ll@{}}
-        Measure & \bfseries Share of \\
+    \lead{Eight shares of voice leading, rhythm and texture}
+    \vspace{2pt}
+    {\fsBody\renewcommand\arraystretch{1.25}\setlength\tabcolsep{6pt}
+    \begin{tabular}{@{}>{\color{accent}\bfseries}l>{\raggedright\arraybackslash}p{250pt}@{}}
+        \color{nord0}Measure & \bfseries Share of \\
         \midrule
         Off-beat dissonance & off-beat intervals that are seconds or sevenths \\
         Attacks per cell & cells of a lower voice that hold an attack \\
         Direction after a step & steps (1--2 semitones) with the next move the same way \\
-        Direction after a leap & leaps ($\geq 7$ semitones) with the next move the same way \\
+        Direction after a leap & leaps ($\geq$\,7 semitones) with the next move the same way \\
         Tenor over a tenth & tenors spanning over 16 semitones (0 or 1) \\
         Voice crossing & cells with a voice above its upper neighbour \\
-        Wide spacing & beats with soprano--alto or alto--tenor over 12 semitones apart \\
+        Wide spacing & beats with soprano--alto or alto--tenor over 12 semitones \\
         Eighth notes & notes of the lower voices that are eighths \\
-    \end{tabular}}
-    \tablenote{Each a share on one melody. None reads the chords, and none counts the parallels, which the ban fixes.}
+    \end{tabular}\par}
+    \vspace{8pt}
+    {\fsBody\color{nord3}\raggedright Only the music each system writes is compared, each measure as a share on one melody. None reads the chords, and none counts the parallels, on which the ban acts directly\par}
 \end{frame}
 
-\begin{frame}{The Ninth Measure}
-    \lead{Cadence TV: Bach's mix of cadence types against a system's}
-    \begin{points}
-        \item A template labeller \cite{pardo2002} reads the chord of each beat: a triad, a seventh chord or none
-        \item A cadence is typed by how the root of its final chord, on the arrival beat, is reached from the last other root within four beats: down a fifth (authentic), up a fifth (plagal), up a whole tone (deceptive), otherwise, or no other root
-        \item The type adds the quality of the final chord (major, minor or diminished) and whether the bass has its root: 30 types, and no chord a 31st
-        \item The type ignores the scale degree, so a close on the tonic and one on the dominant can share it
-        \item The cadence TV is the total variation distance between the two mixes at the same fermatas, pooled over all the melodies
-    \end{points}
+% IV-C of the report, the ninth measure: the cadence type as 5 root moves x 3 qualities x 2 basses, plus a final chord without a label,
+% then the cadence TV. The chord names are examples in C major.
+\begin{frame}{Cadence Types}
+    \lead{The ninth measure: Bach's cadence types against a system's}
+    \vspace{2pt}
+    {\centering
+    \begin{tikzpicture}[x=1cm,y=1cm,fnum/.style={anchor=base,font=\fontsize{22pt}{24pt}\selectfont\bfseries,text=nord0,inner sep=0pt},
+        flab/.style={anchor=north,font=\fsBody,text=nord3,inner sep=0pt,align=center},fop/.style={anchor=base,font=\fontsize{18pt}{20pt}\selectfont,text=nord3,inner sep=0pt}]
+        \path (0,0) (12.98,0);
+        \node[fnum] at (1.6,0) {5};    \node[flab] at (1.6,-0.3) {root moves};
+        \node[fop] at (3.25,0) {$\times$};
+        \node[fnum] at (4.9,0) {3};    \node[flab] at (4.9,-0.3) {final chord major,\\minor or diminished};
+        \node[fop] at (6.55,0) {$\times$};
+        \node[fnum] at (8.2,0) {2};    \node[flab] at (8.2,-0.3) {bass on\\the root or not};
+        \node[fop] at (9.75,0) {$=$};
+        \node[fnum,text=accent] at (11.3,0) {30};  \node[flab] at (11.3,-0.3) {types, and a 31st\\with no chord label};
+    \end{tikzpicture}\par}
+    \vspace{8pt}
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.47\textwidth}
+            \defn{Root moves}{To the final chord, on the arrival beat, from the last other root within four beats: down a fifth (authentic, G--C), up a fifth (plagal, F--C), up a whole tone (deceptive, G--A), any other move, or no other root}
+        \end{column}
+        \begin{column}{0.47\textwidth}
+            \defn{Cadence TV}{The total variation distance between the two mixes at the same fermatas, over all melodies; chords by a template labeller \cite{pardo2002}}
+            \defn{A limit}{The type ignores the scale degree: tonic and dominant closes can share it}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% The closing slide of the section, as The Dataset in Short: three icon squares over the test melodies, the systems and the measures.
+\begin{frame}{The Setup in Short}
+    \darkground\centering
+    \vspace*{14.5pt}  % the block centred between the head and the foot
+    \begin{tikzpicture}[x=1cm,y=1cm,fnum/.style={anchor=base,font=\fontsize{28pt}{30pt}\selectfont\bfseries,text=nord6,inner sep=0pt},
+        flab/.style={anchor=base,font=\fsLead,text=nord4,inner sep=0pt}]
+        \path (0,0) (12.98,0);
+        \foreach \x/\icon in {2/\faMusic,6.49/\faCogs,10.98/\faRuler} {
+            \fill[nord1] (\x-0.8,2.65) rectangle ++(1.6,-1.6);
+            \node[text=nord6,inner sep=0pt,font=\fontsize{22}{22}\selectfont] at (\x,1.85) {\icon};}
+        \node[fnum] at (2,0) {136};     \node[flab] at (2,-0.85) {test melodies};
+        \node[fnum] at (6.49,0) {4};    \node[flab] at (6.49,-0.85) {systems};
+        \node[fnum] at (10.98,0) {9};   \node[flab] at (10.98,-0.85) {measures};
+    \end{tikzpicture}\par
+    \vspace{30pt}
+    {\fsLead Each melody harmonised without the fold of its tune,\par}
+    \vspace{2pt}
+    {\fsLead every system judged on the music it writes\par}
 \end{frame}
