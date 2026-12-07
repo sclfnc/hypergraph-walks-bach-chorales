@@ -1,0 +1,186 @@
+% !TeX root = ../talk.tex
+
+% Section VI of the report: Imitation (Table III, Figure 3), Pairs (Figure 4), the cadences, the other results (Table IV).
+\section{Comparison with Other Models}
+
+\begin{frame}{Imitation}
+    \lead{Partly supported: the first condition holds, the second fails}
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.62\textwidth}
+            {\fsNote\renewcommand\arraystretch{1.05}\setlength\tabcolsep{2.5pt}
+            \begin{tabular}{@{}l*{5}{l}@{}}
+                & \bfseries Walk & \bfseries HMM & \bfseries DB & \bfseries Proj. & \bfseries Const. \\
+                \midrule
+                Off-beat dissonance & 0.97 & 1.50\closer & 0.87\farther & 1.05 & 0.79\farther \\
+                Attacks per cell & 0.56 & 0.71\closer & 1.16\closer & 1.47\closer & 0.71\closer \\
+                Direction after a step & 1.56 & 1.08\farther & 0.99\farther & 3.00\closer & 0.76\farther \\
+                Direction after a leap & 1.03 & 1.13 & 1.15\closer & 0.92\farther & 0.83\farther \\
+                Tenor over a tenth & 0.59 & 0.78 & 1.68\closer & 1.09\closer & 0.17\farther \\
+                Voice crossing & 0.71 & 0.68 & 1.10\closer & 0.81 & 0.67\farther \\
+                Wide spacing & 0.73 & 0.70 & 1.81\closer & 1.07\closer & 0.65\farther \\
+                Eighth notes & 0.82 & 1.17\closer & 1.03\closer & 2.18\closer & 0.79 \\
+                \midrule
+                Average & 0.87 & 0.97 & 1.22 & 1.45 & 0.67 \\
+                Walk closer, farther & -- & 3, 1 & 6, 2 & 5, 1 & 1, 6 \\
+            \end{tabular}}
+        \end{column}
+        \begin{column}{0.35\textwidth}
+            \begin{points}
+                \item Closer than the hidden Markov model on three of the eight measures, than DeepBach on six
+                \item Farther than both on the direction after a step, and than DeepBach on off-beat dissonance
+            \end{points}
+        \end{column}
+    \end{columns}
+    \tablenote{Distance of a typical run from Bach, in his spreads. \closer{} Walk closer than this column, \farther{} farther (Holm, 5\%). DB: DeepBach. Proj.: pairwise projection. Const.: a constant, Bach's median.}
+\end{frame}
+
+\begin{frame}{A Constant Comes Closer}
+    \lead{Bach's median, written for every melody, lies 0.67 spreads from him on average}
+    \begin{points}
+        \item The constant is his median over the 109 development chorales; it comes closer to Bach than every system
+        \item The walk is closer than this constant only on attacks per cell and farther on six measures
+        \item The hidden Markov model is farther on five, DeepBach and the projection on all eight
+    \end{points}
+\end{frame}
+
+\begin{frame}{What the Distance Favours}
+    \lead{The distance of a typical run favours a system that varies little}
+    \begin{points}
+        \item It says little about how a system follows each melody
+        \item Against DeepBach the ranking partly follows the variability: on every measure, the system that comes closer is the one whose values vary less across melodies
+        \item Bach's own other settings point the same way: 110 other settings of 39 test melodies lie 0.835 spreads on average from the test harmonisation, against 0.836 for the walk
+    \end{points}
+\end{frame}
+
+\begin{frame}{Equivalence}
+    \lead{The mean of the walk is equivalent to Bach's on every measure but one}
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.52\textwidth}
+            \includegraphics[width=\linewidth]{09_against_bach}
+        \end{column}
+        \begin{column}{0.44\textwidth}
+            \begin{points}
+                \item On the direction after a step it lies 1.3 spreads below his
+            \end{points}
+            \tablenote{A system's value minus Bach's, averaged over the melodies, in his spreads, with the 90\% bootstrap interval. Grey band: one spread, the margin; dashed lines: half of it.}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Where the Test Can Fail}
+    \lead{The test is weak where Bach's events are rare}
+    \begin{points}
+        \item Rare in Bach: the tenor over a tenth, the crossing, the wide spacing
+        \item Where the test can fail, the walk is equivalent on four of five measures, like the two models
+        \item At half the margin, on five of seven: more than any other system
+    \end{points}
+\end{frame}
+
+\begin{frame}{What Still Differs}
+    \lead{Equivalence within one spread still leaves differences}
+    \begin{points}
+        \item The $z$-score separates the walk from Bach on four of nine measures; for wide spacing the adjusted $p$ is 0.030 in the mean, near the threshold
+        \item Its chorales vary less than Bach's across melodies on five of the eight measures, by the test of the variability, read as indicative
+        \item Their distribution differs from his on five, against six for the hidden Markov model, seven for DeepBach and eight for the projection
+        \item {\bfseries Tune groups}: the 136 melodies form 102 tune groups. With one sign per group, 17 of the 24 tests between the walk and the other systems reject instead of 18; with the groups resampled, the equivalences hold
+    \end{points}
+\end{frame}
+
+\begin{frame}{Pairs}
+    \lead{Supported, for this projection only}
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.42\textwidth}
+            \includegraphics[height=146pt]{14_projection_difference}
+        \end{column}
+        \begin{column}{0.55\textwidth}
+            \begin{points}
+                \item The walk is closer to Bach than its pairwise projection on five of the eight measures, and farther on one, the direction after a leap
+                \item It gains most on the direction after a step and on the eighth notes, by 1.4 spreads each
+            \end{points}
+            \tablenote{Distribution of each measure over the melodies, one share per melody and run (smoothed; each panel has its own scale); for the tenor, the share of melodies that have it.}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Short of the Threshold}
+    \lead{Two more measures fall just short}
+    \begin{points}
+        \item Off-beat dissonance: adjusted $p = 0.0744$
+        \item Voice crossing: adjusted $p = 0.0785$
+    \end{points}
+\end{frame}
+
+\begin{frame}{Cadences}
+    \lead{The cadences are a weak point, which the cadence TV does not fully show}
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.46\textwidth}
+            {\fsBody\renewcommand\arraystretch{1.2}\setlength\tabcolsep{6pt}
+            \begin{tabular}{@{}lrr@{}}
+                & \bfseries All & \bfseries Last \\
+                \midrule
+                Constant guess & 51\% & 84\% \\
+                \bfseries Walk & \bfseries 53\% & \bfseries 71\% \\
+                Hidden Markov model & 56\% & 81\% \\
+                Pairwise projection & 55\% & 79\% \\
+                DeepBach & 28\% & 37\% \\
+            \end{tabular}}
+        \end{column}
+        \begin{column}{0.50\textwidth}
+            \tablenote{Cadence share: how often a system's type matches Bach's at the same fermata, over 922 fermatas and at the last of each melody. Guess: Bach's most common type.}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Cadence Share}
+    \lead{At the last fermata, the walk matches Bach less often than a guess}
+    \begin{points}
+        \item Over all the fermatas the walk matches Bach about as often as the guess (adjusted $p = 0.24$), and at the last fermata less often ($p = 0.0001$)
+        \item The hidden Markov model and the projection beat the walk at the last fermata (adjusted $p = 0.0003$), not over all
+        \item DeepBach lies below the guess, perhaps because of the iterations and temperature, taken from its code
+    \end{points}
+\end{frame}
+
+\begin{frame}{Bach against Himself}
+    \lead{How far Bach agrees with himself at the cadences}
+    \begin{points}
+        \item For 39 test melodies, the corpus holds 110 other settings: as many fermatas, the same soprano up to one transposition, a length within 4 cells, lower voices that differ on more than 40\% of the cells. They are not a random draw
+        \item At their 226 fermatas they have the type of the test harmonisation 69\% of the time (95\% interval 63 to 75\%), against 59\% for the walk
+        \item The guess (58\%), the walk and DeepBach (31\%) lie below this reference
+        \item The hidden Markov model (62\%) and the projection (61\%) do not differ significantly from it
+    \end{points}
+    \tablenote{Two-tailed paired sign flips over the melodies, Holm over ten tests. The systems are not compared with one another here.}
+\end{frame}
+
+\begin{frame}{Other Results}
+    \lead{More results describe the walk; no claim rests on them}
+    \begin{points}
+        \item {\bfseries Chords} are a weak point. At the 8,047 beats where Bach has a chord, the walk matches its root and quality 47\% of the time: just above a guess from the soprano (45\%), well below the hidden Markov model (58\%), above DeepBach (32.5\%) and the projection (37.3\%)
+        \item {\bfseries Copying.} The walk writes the lower voices of Bach's own harmonisation in 12\% of the cells; DeepBach in 6\% and the hidden Markov model, which never saw the melody's chorale, in 20.5\%. Nothing in the walk limits copying, and there is no chance level
+        \item {\bfseries Parallels.} Bach writes 0.07 parallel fifths and octaves per 100 moves; the walk writes 0.002 with its ban and 0.49 without it. The rule works, which does not show that the scores alone avoid parallels
+    \end{points}
+\end{frame}
+
+\begin{frame}{Three Basic Errors}
+    \lead{Bach makes all three, as his beats hold passing notes and suspensions}
+    \vspace{6pt}
+    \row{Outside}{A beat outside a chord: the voices fit no triad or seventh chord}
+    \row{Clash}{Two voices, one of them attacking, a second or a seventh apart}
+    \row{Odd leap}{A tritone or more than an octave in alto and tenor}
+\end{frame}
+
+\begin{frame}{Fewer Errors than Bach}
+    \lead{Fewer errors than Bach's are a distance from him, not better music}
+    {\fsBody\renewcommand\arraystretch{1.3}\setlength\tabcolsep{7pt}
+    \begin{tabular}{@{}l*{5}{l}@{}}
+        & \bfseries Bach & \bfseries Walk & \bfseries HMM & \bfseries DB & \bfseries Proj. \\
+        \midrule
+        Beats outside a chord (\%) & 9.0 & {\bfseries 5.15} & {\bfseries 3.0}\closer & {\bfseries 11.3} & {\bfseries 24.8}\closer \\
+        Beats with a clash (\%) & 21.3 & {\bfseries 15.2} & {\bfseries 10.7}\closer & {\bfseries 25.3} & {\bfseries 44.8}\closer \\
+        Odd leaps per 100 moves & 0.38 & 0.27 & {\bfseries 0.70} & 0.53\closer & 0.48\closer \\
+    \end{tabular}}
+    \tablenote{Bold: mean different from Bach (Holm, three per system). \closer{} Walk closer to Bach (typical run; Holm, nine).}
+    \vspace{6pt}
+    \begin{points}
+        \item No system is significantly closer to Bach than the walk, although some means are
+    \end{points}
+\end{frame}

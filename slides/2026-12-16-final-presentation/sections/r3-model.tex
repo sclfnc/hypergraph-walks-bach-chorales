@@ -1,0 +1,130 @@
+% !TeX root = ../talk.tex
+
+% Section III of the report: the hypergraph (Figure 1), the classes and their counts, the walk and its nine rules (Figure 2),
+% then the paragraphs of III-B: candidates, ban on parallels, windows, scores, fermatas and cadences, register memory.
+\section{The Model}
+
+% From Section II of the report: the grid on which the hyperedges are defined.
+\begin{frame}{The Grid}
+    \lead{Time runs on a grid whose cells last a quarter of a beat}
+    \begin{points}
+        \item A note fills every cell it lasts: attacked in the first, held in the rest. A beat is a cell whose position in the bar is a multiple of 4
+        \item The sixteenth is the coarsest note value that leaves at most 0.1\% of the notes off a grid line: at the eighth, 1.4\% would be off, in 72\% of the files; at the sixteenth, nine notes (0.01\%), in 5 of the 352 files
+        \item The 26 repeats written out in full and exact in all four voices, in 25 chorales, are skipped; the 33 that differ in some note are kept: 80,092 notes
+        \item The instrumental interludes of ten chorales, where all four voices are silent, are cut
+        \item Both cuts split a chorale into segments, and no window crosses from one to the next
+    \end{points}
+\end{frame}
+
+\begin{frame}{The Hypergraph}
+    \lead{The notes of one to three voices over a few beats or cells are a hyperedge}
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.53\textwidth}
+            \includegraphics[width=\linewidth]{04_hyperedges}
+        \end{column}
+        \begin{column}{0.43\textwidth}
+            \begin{points}
+                \item Four hyperedges in bar 9 of a chorale, transposed
+                \item Labels: voices $\times$ cells
+                \item Aligned bands are one hyperedge
+                \item The $3\times5$ one is read at the beats only, marked by filled dots
+            \end{points}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Nodes, Hyperedges, Windows}
+    \lead{The hypergraph has 131 nodes}
+    \vspace{6pt}
+    \row{Node}{A voice with a value: a transposed pitch or a rest}
+    \row{Hyperedge}{The nodes that one to three voices take over a few consecutive beats or cells, kept in time order}
+    \row{Window}{Each occurrence of a hyperedge in a chorale}
+\end{frame}
+
+\begin{frame}{Classes and Counts}
+    \lead{A window is counted as a class, at several levels}
+    \begin{points}
+        \item {\bfseries Class}: the voices of the window, the lowest note with its octave and the intervals above it; this form keeps the exact pitches
+        \item A class can add two flags: where a note is attacked \cite{allan2004} and where a fermata falls
+        \item {\bfseries Count}: the number of windows of the class, each with the weight of its file
+        \item {\bfseries Level}: a coarser class, without the octave, the flags or the bar position
+        \item With exact pitches and no flags, many hyperedges over 5 cells occur in one window only: 37.6\% with one voice, 58.6\% with two and 71.3\% with three, so the walk backs off to coarser classes
+    \end{points}
+\end{frame}
+
+\begin{frame}{The Walk}
+    \lead{Two passes add one or two voices at a time to the notes already written}
+    \begin{points}
+        \item Pass 1 writes the beats, pass 2 the spans. A span is the five cells from a beat to the next, both included, when the two beats are consecutive in one segment
+        \item At each beat or span, for each group of one or two unwritten voices: the candidates are admitted, then scored by the windows; the group with the lowest entropy is written
+        \item A move is the notes of one voice, or of two, over two consecutive beats or cells; a random walk on a hypergraph jumps from node to node \cite{carletti2020}
+    \end{points}
+\end{frame}
+
+% The nine rules in the order they act, as numbered in Figure 2 of the report.
+\newcommand\ruleitem[3]{\noindent\makebox[11pt][l]{\bfseries\color{accent}#1}\parbox[t]{\dimexpr\linewidth-11pt\relax}{\raggedright{\bfseries #2.} #3}\par\vspace{5pt}}
+\begin{frame}{Nine Rules}
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.48\textwidth}\fsNote
+            \ruleitem{1}{Passes}{The beats, then the spans}
+            \ruleitem{2}{Groups}{One or two unwritten voices at a time}
+            \ruleitem{3}{Admission}{Only the candidates whose moves with the written notes occur in the counts, at the first level that keeps any: the exact pitches; without the octave; in a span, over any lowest note; failing all, every candidate}
+            \ruleitem{4}{Ban on parallels}{In a span, no candidate that makes a parallel fifth or octave; if every candidate makes one, all stay \cite{fux1725}}
+            \ruleitem{5}{Windows that hold the soprano}{At a beat, only these windows vote}
+        \end{column}
+        \begin{column}{0.48\textwidth}\fsNote
+            \ruleitem{6}{Bar-position and fermata levels}{At a beat, the counts of a window back off over three levels: every bar position, this one, these fermata flags}
+            \ruleitem{7}{Register memory}{At a beat joined to the previous one, outside a cadence, the scores are reweighted by each voice's last move and the room it has left \cite{vonhippel2000}}
+            \ruleitem{8}{Lowest-entropy order, most probable value}{The group with the lowest entropy is written: the most probable value at a cadence beat, a draw elsewhere}
+            \ruleitem{9}{Holding}{A beat not joined to the next holds its notes}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Candidates}
+    \lead{What a voice may write, before the admission}
+    \begin{points}
+        \item {\bfseries Pass 1}: the candidates of a voice are the pitches it sings, and a rest
+        \item {\bfseries Pass 2}: a candidate is a pattern of the span, the three inner pitches of the voice and its attacks on cells 1 to 4. The patterns are those the counts show for the three lower voices with the same move between the beats and the same state at the left beat; failing that, such patterns of the whole corpus, then the left pitch held
+        \item {\bfseries Pair}: the product of its two voices' admitted candidates; its admission tests only the move between its voices
+        \item {\bfseries Parallel}: from one cell to the next, both voices change pitch in the same direction, one attacks, and their interval modulo an octave stays a fifth or an octave; a held or repeated note makes none
+    \end{points}
+\end{frame}
+
+\begin{frame}{Windows}
+    \lead{Which windows vote on a group}
+    \begin{points}
+        \item There are 13 sets of one to three voices besides the soprano alone, which is given
+        \item Pass 1 reads the 6 that hold the soprano, in three shapes: the beat being written, alone, with the beat before, or with the next
+        \item Pass 2 reads all 13, with pitches, attacks and fermata flags, over a span and over the three cells at each end: 57 kinds of window
+    \end{points}
+\end{frame}
+
+\begin{frame}{Scores}
+    \lead{The windows of a group vote, each weighted by how certain it is}
+    \begin{points}
+        \item Each window $w$ gives the candidates a distribution $p_w$ by method C \cite{moffat1990} over its levels
+        \item The group's score is their geometric mean \cite{pearce2005},
+            \[P_g(c) \propto \prod_{w} p_w(c)^{a_w}, \qquad a_w \propto H_{\max}/H(p_w), \qquad \textstyle\sum_w a_w = 1\]
+        \item A window whose counts hold no candidate drops the octave from its class, then is left out
+    \end{points}
+\end{frame}
+
+\begin{frame}{Fermatas and Cadences}
+    \lead{Fermatas mark the cadences}
+    \begin{points}
+        \item Both passes mark the chorale's last fermata separately
+        \item The counts take the flags from all voices of the notated chorales; a melody to harmonise from the phrase marks of its file
+        \item The two cadence beats end on the arrival beat of a fermata, the last beat at or before its first cell
+    \end{points}
+\end{frame}
+
+\begin{frame}{Register Memory}
+    \lead{The register memory follows each voice's range}
+    \begin{points}
+        \item Melodies tend to turn back after a leap, which \cite{vonhippel2000} explains by the range
+        \item It multiplies each candidate's probability by a ratio: the probability of the voice's next move given its last move and the room it has left, over that of the move given the voice alone
+        \item The last move has eight classes, by direction and size, plus one for no move yet; the room is the distance from the last pitch to the highest and the lowest pitch sung so far, in six bins each
+        \item That study uses vocal melodies, and its account is not tested here on the lower voices
+    \end{points}
+\end{frame}

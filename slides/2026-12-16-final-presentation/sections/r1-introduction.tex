@@ -1,0 +1,187 @@
+% !TeX root = ../talk.tex
+
+% Section I of the report, paragraph by paragraph: the task, the branches that attempted it, what the statistical models count and
+% what is missing, the proposal, the three questions.
+\section{Introduction}
+
+% The first phrase of BWV 316 as written (figures/make_task_score.py): the soprano on a band of the accent colour, the lower three voices
+% under a bracket, Bach's own. The positions of the staves are fractions of the height of the figure, printed by the script.
+\begin{frame}{The Task}
+    \relax  % a group right after the title would be read as the subtitle
+    {\fsLead\raggedright Given the {\bfseries\color{accent}soprano}, write the alto, the tenor and the bass\par}
+    \vspace{2pt}
+    {\fsLead\raggedright This is four-part {\bfseries harmonisation}, as in Bach's chorales\par}
+    \vspace{20pt}
+    \begin{tikzpicture}[font=\fsBody]  % flush left: the longest name starts on the margin of the text
+        % the place of the score first, for the coordinates; the score itself is drawn after the band, over it
+        \node[anchor=south west,inner sep=0pt] (score) at (46pt,0) {\phantom{\includegraphics[width=272pt]{task_score}}};
+        \coordinate (sop top) at ($(score.north west)!0.0724!(score.south west)$);
+        \coordinate (sop bottom) at ($(score.north west)!0.1776!(score.south west)$);
+        % the band of the soprano, opaque on the light ground (nord6). It fades into the ground at both ends, over 62 pt on the left, from the
+        % gutter to the staff under the name, and over 64 pt on the right, from the end of the staff into the margin; each fade is three linear
+        % steps that ease into the ground (25%, 65%, 100% of the band at 30, 50, 62 pt). The band is an overlay: it does not widen the picture.
+        \coordinate (band nw) at ([xshift=-64pt,yshift=11pt]sop top);          % above the fermatas
+        \coordinate (band se) at ([xshift=64pt,yshift=-9pt]sop bottom -| score.east);  % half the gap to the alto
+        \colorlet{band}{accent!14!nord6}
+        \begin{scope}[overlay]
+            \shade[left color=nord6,right color=band!25!nord6] (band nw) rectangle ([xshift=30pt]band nw |- band se);
+            \shade[left color=band!25!nord6,right color=band!65!nord6] ([xshift=30pt]band nw) rectangle ([xshift=50pt]band nw |- band se);
+            \shade[left color=band!65!nord6,right color=band] ([xshift=50pt]band nw) rectangle ([xshift=62pt]band nw |- band se);
+            \fill[band] ([xshift=62pt]band nw) rectangle ([xshift=-64pt]band se);
+            \shade[left color=band,right color=band!65!nord6] ([xshift=-64pt]band se |- band nw) rectangle ([xshift=-52pt]band se);
+            \shade[left color=band!65!nord6,right color=band!25!nord6] ([xshift=-52pt]band se |- band nw) rectangle ([xshift=-32pt]band se);
+            \shade[left color=band!25!nord6,right color=nord6] ([xshift=-32pt]band se |- band nw) rectangle (band se);
+        \end{scope}
+        \node[inner sep=0pt] at (score.center) {\includegraphics[width=272pt]{task_score}};
+        % the names of the voices, right-aligned 6 pt before the staves, at the middle of each staff
+        \foreach \voice/\upper/\lower in {Alto/0.3224/0.4276,Tenor/0.5724/0.6776,Bass/0.8224/0.9276}
+            \node[anchor=east,text=nord3,inner sep=0pt] at ($(score.north west)!{(\upper+\lower)/2}!(score.south west)-(6pt,0)$) {\voice};
+        \node[anchor=east,font=\fsBody\bfseries,text=accent,inner sep=0pt] at ($(sop top)!0.5!(sop bottom)-(6pt,0)$) {Soprano};
+        \coordinate (bracket top) at ($(score.north east)!0.3224!(score.south east)$);
+        \coordinate (bracket bottom) at ($(score.north east)!0.9276!(score.south east)$);
+        \draw[nord3,line width=0.7pt] ([xshift=6pt]bracket top) -- ([xshift=11pt]bracket top) -- ([xshift=11pt]bracket bottom) -- ([xshift=6pt]bracket bottom);
+        \node[rotate=-90,font=\fsBody,text=nord3,inner sep=0pt,anchor=south] at ($([xshift=11pt]bracket top)!0.5!([xshift=11pt]bracket bottom)$) {Bach's own};
+        \node[anchor=north east,text=nord3,inner sep=0pt,font=\fsNote\itshape] at ([yshift=-2pt]score.south east) {BWV 316, upbeat and bars 1 to 4, as written \cite{cuthbert2010}};
+    \end{tikzpicture}\par
+\end{frame}
+
+% The four branches named in the report, in its order: four of the six families of the survey, those with works on chorales. Each
+% has its symbol on a square of nord1, 1.6 cm as in the next slides, at the centre of a column 3 cm wide; the four columns fill the 12.98 cm of the body.
+\begin{frame}{The Literature}
+    \centering
+    \vspace*{13pt}
+    {\fsLead Harmonising like Bach is a common test of style imitation \cite{herremans2017}\par}
+    \vspace{2pt}
+    {\fsLead Several branches of algorithmic composition have tried it \cite{fernandez2013}\par}
+    \vspace{35pt}
+    \begin{tikzpicture}[x=1cm,y=1cm,fname/.style={anchor=north,align=center,font=\fsHead,text=nord0,inner sep=0pt},
+        frefs/.style={anchor=north,font=\fsBody,text=nord3,inner sep=0pt}]
+        \path (0,0) (12.98,0);  % the width of the body, so that the columns sit on its margins
+        \foreach \x in {1.5,4.827,8.154,11.481} \fill[nord1] (\x-0.8,0) rectangle ++(1.6,-1.6);
+        \symgrammar{1.5}{-0.8}{0.656}
+        \node[text=nord6,inner sep=0pt,font=\fontsize{20.8}{20.8}\selectfont] at (4.827,-0.8) {\faDna};
+        \symnn{8.154}{-0.8}{0.656}
+        \symmarkov{11.481}{-0.8}{0.656}
+        \node[fname] at (1.5,-1.9) {Rule-based\\systems};       \node[frefs] at (1.5,-2.93) {\cite{ebcioglu1988}};
+        \node[fname] at (4.827,-1.9) {Genetic\\algorithms};     \node[frefs] at (4.827,-2.93) {\cite{mcintyre1994, phonamnuaisuk1999, donnelly2011}};
+        \node[fname] at (8.154,-1.9) {Neural\\networks};        \node[frefs] at (8.154,-2.93) {\cite{hild1991, hadjeres2017, liang2017, huang2017}};
+        \node[fname] at (11.481,-1.9) {Statistical\\models};    \node[frefs] at (11.481,-2.93) {\cite{allan2004, whorley2016, zhu2021}};
+    \end{tikzpicture}\par
+\end{frame}
+
+% Paragraphs 2 and 3: what the models count, and what no earlier work does. Each column has a square of nord1, 1.6 cm, with four voices
+% (rows) by three moments (columns), drawn for a square of 1.8 cm and scaled: the whole chord, a pair of notes across voices and time,
+% and a fragment of two voices at two moments as one hyperedge. The three columns, 4 cm wide, fill the 12.98 cm of the body.
+\begin{frame}{The Gap}
+    \centering
+    {\fsLead Statistical models differ in what they count\par}
+    \vspace{21pt}
+    \begin{tikzpicture}[x=1cm,y=1cm,fname/.style={anchor=north,font=\fsHead,text=nord0,inner sep=0pt},
+        ftext/.style={anchor=north,align=center,font=\fsBody,text=nord3,inner sep=0pt},link/.style={draw=nord6,line width=0.8pt}]
+        \path (0,0) (12.98,0);  % the width of the body, so that the columns sit on its margins
+        \foreach \x in {2,6.49,10.98} {
+            \begin{scope}[shift={(\x,0)},scale=0.8889]
+                \fill[nord1] (-0.9,0) rectangle (0.9,-1.8);
+                \foreach \dx in {-0.45,0,0.45} \foreach \y in {-0.45,-0.75,-1.05,-1.35} \fill[nord3] (\dx,\y) circle (0.055);
+            \end{scope}}
+        \begin{scope}[shift={(2,0)},scale=0.8889]
+            \draw[link,rounded corners=3.5pt] (-0.16,-0.29) rectangle (0.16,-1.51);
+            \foreach \y in {-0.45,-0.75,-1.05,-1.35} \fill[nord6] (0,\y) circle (0.075);
+        \end{scope}
+        \begin{scope}[shift={(6.49,0)},scale=0.8889]
+            \draw[link] (-0.45,-0.45) -- (0,-1.35);
+            \fill[nord6] (-0.45,-0.45) circle (0.075) (0,-1.35) circle (0.075);
+        \end{scope}
+        \begin{scope}[shift={(10.98,0)},scale=0.8889]
+            \draw[link,fill=nord6,fill opacity=0.15,rounded corners=3.5pt] (-0.61,-0.29) rectangle (0.16,-0.91);
+            \foreach \dx in {-0.45,0} \foreach \y in {-0.45,-0.75} \fill[nord6] (\dx,\y) circle (0.075);
+        \end{scope}
+        \node[fname] at (2,-1.9) {Whole chords};        \node[ftext] at (2,-2.45) {the hidden Markov model\\\cite{allan2004}};
+        \node[fname] at (6.49,-1.9) {Pairs of notes};   \node[ftext] at (6.49,-2.45) {statistical models \cite{hadjeres2016},\\networks \cite{kulkarni2024, dimarco2026, liu2009}};
+        \node[fname] at (10.98,-1.9) {Larger fragments}; \node[ftext] at (10.98,-2.45) {a parallel fifth binds four;\\used to describe \cite{bigo2015, mrad2026, alcala2022, coupette2023}};
+    \end{tikzpicture}\par
+    \vspace{21pt}
+    {\fsLead What larger fragments add to their pairs was studied \cite{conklin1995, scagliarini2022},\par}
+    \vspace{2pt}
+    {\fsLead but, in the sources checked, never to harmonise\par}
+\end{frame}
+
+% Paragraph 4: the model. Three columns as in The Gap, joined by arrows, each with a square of nord1, 1.6 cm, of four voices (rows) by
+% moments (columns), drawn for a square of 1.8 cm and scaled: the hyperedge, two of its windows in a chorale, and the walk, which is given
+% the soprano (in the accent colour) and writes the lower voices moment by moment.
+\begin{frame}{The Proposal}
+    \centering
+    {\fsLead A walk on a hypergraph of fragments writes the lower voices\par}
+    \vspace{21.0pt}
+    \begin{tikzpicture}[x=1cm,y=1cm,fname/.style={anchor=north,font=\fsHead,text=nord0,inner sep=0pt},
+        ftext/.style={anchor=north,align=center,font=\fsBody,text=nord3,inner sep=0pt},link/.style={draw=nord6,line width=0.8pt},
+        hull/.style={draw=nord6,line width=0.8pt,fill=nord6,fill opacity=0.15,rounded corners=3.5pt}]
+        \path (0,0) (12.98,0);  % the width of the body, so that the columns sit on its margins
+        \foreach \x in {2,6.49,10.98} \fill[nord1] (\x-0.8,0) rectangle ++(1.6,-1.6);
+        \foreach \x/\y in {2.95/6.49,7.44/10.98} \draw[-{Stealth[length=5pt]},nord3,line width=0.9pt] (\x+0.15,-0.8) -- (\y-0.95-0.15,-0.8);
+        \begin{scope}[shift={(2,0)},scale=0.8889]     % the hyperedge: two voices at two moments
+            \foreach \dx in {-0.45,0,0.45} \foreach \y in {-0.45,-0.75,-1.05,-1.35} \fill[nord3] (\dx,\y) circle (0.055);
+            \draw[hull] (-0.61,-0.29) rectangle (0.16,-0.91);
+            \foreach \dx in {-0.45,0} \foreach \y in {-0.45,-0.75} \fill[nord6] (\dx,\y) circle (0.075);
+        \end{scope}
+        \begin{scope}[shift={(6.49,0)},scale=0.8889]  % two of its windows: the same voices at two places of a chorale
+            \foreach \dx in {-0.6,-0.3,0,0.3,0.6} \foreach \y in {-0.45,-0.75,-1.05,-1.35} \fill[nord3] (\dx,\y) circle (0.055);
+            \draw[hull] (-0.75,-0.29) rectangle (-0.14,-0.91);
+            \draw[hull] (0.14,-0.29) rectangle (0.75,-0.91);
+            \foreach \dx in {-0.6,-0.3,0.3,0.6} \foreach \y in {-0.45,-0.75} \fill[nord6] (\dx,\y) circle (0.075);
+        \end{scope}
+        \begin{scope}[shift={(10.98,0)},scale=0.8889] % the walk: the soprano given, the lower voices written up to the second moment
+            \foreach \dx in {-0.45,0,0.45} {\fill[accent!70!nord6] (\dx,-0.45) circle (0.075); \foreach \y in {-0.75,-1.05,-1.35} \fill[nord3] (\dx,\y) circle (0.055);}
+            \foreach \dx in {-0.45,0} \foreach \y in {-0.75,-1.05,-1.35} \fill[nord6] (\dx,\y) circle (0.075);
+            \draw[-{Stealth[length=4pt]},link] (-0.5,-1.6) -- (0.5,-1.6);  % the direction of the walk
+        \end{scope}
+        \node[fname] at (2,-1.9) {Hyperedge};  \node[ftext] at (2,-2.45) {a few voices over\\a few moments \cite{battiston2020}};
+        \node[fname] at (6.49,-1.9) {Window};  \node[ftext] at (6.49,-2.45) {each occurrence in a chorale,\\counted in Bach's corpus};
+        \node[fname] at (10.98,-1.9) {Walk};   \node[ftext] at (10.98,-2.45) {scores each decision with\\the counts and nine rules};
+    \end{tikzpicture}\par
+    \vspace{22.0pt}
+    {\fsLead A multiple viewpoint system \cite{whorley2013, conklin1995} that fits no parameter:\par}
+    \vspace{2pt}
+    {\fsLead any part can be switched off without retraining\par}
+\end{frame}
+
+% Paragraph 5: the three questions, on a dark slide, one row each: a square of nord1, 1.6 cm, with a diagram drawn for a square of 1.8 cm
+% (origin at the middle of its top edge) and scaled; the keyword in its colour, the question, and what the walk is compared against.
+% Imitation: the voices of the walk close to Bach's; Pairs: a fragment replaced by the clique of its pairs; Necessity: nine rules, one removed.
+\begin{frame}{Three Questions}
+    \darkground
+    \colorlet{qa}{nord13}\colorlet{qb}{nord12}\colorlet{qc}{nord7}  % Pairs in the orange that marks the pairs in every figure
+    \vspace*{8.0pt}
+    \begin{tikzpicture}[x=1cm,y=1cm,fkey/.style={anchor=base west,font=\fsLead\bfseries,inner sep=0pt},
+        fq/.style={anchor=base west,font=\fsLead,text=nord6,inner sep=0pt},fa/.style={anchor=north west,font=\fsBody,text=nord4,inner sep=0pt,yshift=-5pt}]
+        \path (0,0) (12.98,0);
+        \fill[nord1] (0.000,-0.300) rectangle ++(1.6,-1.6);
+        \begin{scope}[shift={(0.800,-0.300)},scale=0.8889]
+            \foreach \dx in {-0.6,-0.3} \foreach \y in {-0.45,-0.75,-1.05,-1.35} \fill[nord6] (\dx,\y) circle (0.07);
+            \foreach \dx in {0.3,0.6} \foreach \y in {-0.45,-0.75,-1.05,-1.35} \fill[nord4!60!nord1] (\dx,\y) circle (0.07);
+            \node[text=qa,font=\fontsize{14}{14}\selectfont\bfseries,inner sep=0pt] at (0,-0.9) {$\approx$};
+        \end{scope}
+        \node[fkey,text=qa] at (2.100,-0.600) {Imitation};
+        \node[fq] at (2.100,-1.300) {Does the walk imitate Bach's harmonisation?};
+        \node[fa] at (2.100,-1.300) {against a hidden Markov model \cite{allan2004} and DeepBach \cite{hadjeres2017}};
+        \fill[nord1] (0.000,-2.500) rectangle ++(1.6,-1.6);
+        \begin{scope}[shift={(0.800,-2.500)},scale=0.8889]
+            \draw[draw=nord6,line width=0.8pt,fill=nord6,fill opacity=0.15,rounded corners=3.5pt] (-0.8,-0.54) rectangle (-0.28,-1.26);
+            \foreach \x/\y in {-0.68/-0.66,-0.4/-0.66,-0.68/-1.14,-0.4/-1.14} \fill[nord6] (\x,\y) circle (0.07);
+            \draw[-{Stealth[length=3.5pt]},nord4,line width=0.7pt] (-0.18,-0.9) -- (0.18,-0.9);
+            \foreach \a/\b in {0.4/-0.66,0.68/-0.66,0.4/-1.14,0.68/-1.14} \foreach \c/\d in {0.4/-0.66,0.68/-0.66,0.4/-1.14,0.68/-1.14} \draw[qb,line width=0.7pt] (\a,\b) -- (\c,\d);
+            \foreach \x/\y in {0.4/-0.66,0.68/-0.66,0.4/-1.14,0.68/-1.14} \fill[nord6] (\x,\y) circle (0.07);
+        \end{scope}
+        \node[fkey,text=qb] at (2.100,-2.800) {Pairs};
+        \node[fq] at (2.100,-3.500) {Do its windows do better than their pairs of notes?};
+        \node[fa] at (2.100,-3.500) {against the same walk with each window replaced by its pairs of notes};
+        \fill[nord1] (0.000,-4.700) rectangle ++(1.6,-1.6);
+        \begin{scope}[shift={(0.800,-4.700)},scale=0.8889]
+            \foreach \i in {0,1,2} \foreach \j in {0,1,2} {\ifnum\i\j=12 \else \fill[nord6,rounded corners=1pt] ({-0.38*(1-\j)-0.13},{-0.52-0.38*\i+0.13}) rectangle ++(0.26,-0.26);\fi}
+            \draw[qc,line width=0.8pt,rounded corners=1pt] ({0.38-0.13},{-0.52-0.38+0.13}) rectangle ++(0.26,-0.26);
+        \end{scope}
+        \node[fkey,text=qc] at (2.100,-5.000) {Necessity};
+        \node[fq] at (2.100,-5.700) {Which of its rules matter?};
+        \node[fa] at (2.100,-5.700) {against the walk with one rule removed at a time};
+    \end{tikzpicture}\par
+\end{frame}

@@ -1,0 +1,44 @@
+% !TeX root = ../talk.tex
+
+% Section VIII of the report: the three verdicts, the limits, data and reproducibility.
+\section{Discussion and Conclusions}
+
+\begin{frame}{Three Verdicts}
+    \lead{A walk on a hypergraph harmonises with counts and nine rules, and no fitted parameter}
+    \vspace{2pt}
+    \row{Imitation}{{\bfseries Partly supported.} Closer to Bach than each model on some measures; within one spread of him on four of the five measures where the test can fail}
+    \row{Pairs}{{\bfseries Supported for one projection.} Closer to Bach on five of eight measures and farther on one}
+    \row{Necessity}{{\bfseries Supported for five of ten removals.} The admission matters most}
+\end{frame}
+
+\begin{frame}{What Qualifies Them}
+    \lead{Each verdict carries a caution}
+    \vspace{2pt}
+    \row{Imitation}{A constant comes closer still. The test of the mean separates the walk from Bach on four of nine measures, and its cadences and chords are weak}
+    \row{Pairs}{The gain comes mostly, it seems, through the admission, which checks four notes at a time. Another model on pairs may do better}
+    \row{Necessity}{The rules weigh far more together than one at a time: much of the result rests on them and not on the hypergraph alone}
+\end{frame}
+
+\begin{frame}{Limits}
+    \lead{These results are exploratory}
+    \begin{points}
+        \item The measures say little about the chords and nothing about whether the music is good
+        \item One composer and one meter, in 352 chorales that come mostly from a posthumous edition \cite{dahn2021}
+        \item Not varied: the weights $1/k$ and the exponent of $H_{\max}/H$, 1 here and 2 in Pearce's system \cite{pearce2005}
+        \item The distances are read against Bach compared with himself, and no claim tests a structural property of the hypergraph against a randomised one
+        \item Windows of three notes or more act mainly as a filter on what the walk may write
+    \end{points}
+\end{frame}
+
+\begin{frame}{Data and Reproducibility}
+    \lead{Code, notebooks and report are in the repository}
+    \begin{points}
+        \item The chorales hold no personal data
+        \item The repository holds the code (GPL-3.0), the notebooks, the report (CC BY 4.0) and the licences of the corpora
+        \item The notebooks download the corpora at fixed versions and use fixed seeds
+        \item Not distributed: Allan and Williams' chorales, the outputs of their model and of DeepBach, the stored runs
+        \item Claude Code (Anthropic) assisted with the code, the editing and the literature review
+    \end{points}
+    \vfill
+    {\fsNote\color{nord3}\faGithub\ \href{https://github.com/sclfnc/hypergraph-walks-bach-chorales}{github.com/sclfnc/hypergraph-walks-bach-chorales}\par}
+\end{frame}

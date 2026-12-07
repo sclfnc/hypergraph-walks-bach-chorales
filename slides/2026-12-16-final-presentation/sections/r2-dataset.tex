@@ -1,0 +1,65 @@
+% !TeX root = ../talk.tex
+
+% Section II of the report: the filters (Table I), the weights and the shift to one key; the grid of sixteenths opens the Model.
+\section{Dataset}
+
+\begin{frame}{The Starting Dataset}
+    \lead{music21 \cite{cuthbert2010} is a Python toolkit for computer-aided musicology}
+    \vspace{16pt}
+    \begin{points}\fsLead\setlength\itemsep{12pt}
+        \item Its corpus holds 413 files of Bach's chorales \cite{cuthbert2026music21}
+        \item Mostly Lutheran hymn tunes set for four voices
+        \item Not all alike: 368 files in four parts, 362 in 4/4
+    \end{points}
+\end{frame}
+
+\begin{frame}{Data ``Cleaning''}
+    \lead{Five filters, so that all chorales can be counted together}
+    \vspace{10pt}
+    \begin{points}\fsLead\setlength\itemsep{4pt}
+        \item 4/4 throughout
+        \item Chorales only
+        \item Four sung voices
+        \item Regular bars
+        \item No duplicate files
+    \end{points}
+    \vspace{10pt}
+    {\fsLead\raggedright With tied notes merged: 352 chorales and 82,122 notes\par}
+\end{frame}
+
+% Weights and key: what makes the counts of all chorales add up. The rule behind the key of 47 chorales is a note at the foot of the
+% slide, set by remember picture 8 pt over the foot band, on the left margin of the body.
+\begin{frame}{Pooling the Counts}
+    \lead{All chorales are counted together, as 335 pieces}
+    \vspace{12pt}
+    \begin{points}\fsLead\setlength\itemsep{12pt}
+        \item A piece held in two files gives each file weight 1/2 \cite{henikoff1994}
+        \item Each chorale is shifted to C major or A minor \cite{liang2017}, and major and minor are counted together
+        \item The key comes from an expert analysis \cite{gotham2023, gotham2026wir} for 305 chorales, from a rule* for the other 47
+    \end{points}
+    \begin{tikzpicture}[remember picture,overlay]
+        \node[anchor=south west,inner sep=0pt,text width=\textwidth,font=\fsNote,text=nord3,align=left] at ([xshift=96pt,yshift=26pt]current page.south west)
+            {* The Krumhansl--Schmuckler algorithm \cite{krumhansl1982, krumhansl1990}, checked against the key signature};
+    \end{tikzpicture}
+\end{frame}
+
+% The close of the section, on a dark slide: the three numbers of the corpus that the model counts, each under a square of nord1 with
+% its icon, and what all chorales share.
+\begin{frame}{The Dataset in Short}
+    \darkground\centering
+    \vspace*{14.5pt}  % the block centred between the head and the foot
+    \begin{tikzpicture}[x=1cm,y=1cm,fnum/.style={anchor=base,font=\fontsize{28pt}{30pt}\selectfont\bfseries,text=nord6,inner sep=0pt},
+        flab/.style={anchor=base,font=\fsLead,text=nord4,inner sep=0pt}]
+        \path (0,0) (12.98,0);
+        \foreach \x/\icon in {2/\faBookOpen,6.49/\faMusic,10.98/\faBalanceScale} {
+            \fill[nord1] (\x-0.8,2.65) rectangle ++(1.6,-1.6);
+            \node[text=nord6,inner sep=0pt,font=\fontsize{22}{22}\selectfont] at (\x,1.85) {\icon};}
+        \node[fnum] at (2,0) {352};      \node[flab] at (2,-0.85) {chorales};
+        \node[fnum] at (6.49,0) {82,122};  \node[flab] at (6.49,-0.85) {notes};
+        \node[fnum] at (10.98,0) {335};  \node[flab] at (10.98,-0.85) {pieces, by weight};
+    \end{tikzpicture}\par
+    \vspace{30pt}
+    {\fsLead Four sung voices in 4/4,\par}
+    \vspace{2pt}
+    {\fsLead each chorale shifted to C major or A minor\par}
+\end{frame}

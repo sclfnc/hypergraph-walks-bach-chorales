@@ -1,0 +1,93 @@
+% !TeX root = ../talk.tex
+
+% Section VII of the report: the tests of the ablation, the rules one at a time (Figure 5) and together (Figure 6),
+% the parallels and the cadences, the two variants of the hypergraph.
+\section{Ablation}
+
+\begin{frame}{Ten Outcomes}
+    \lead{Each variant runs thirty times: the distance of the mean of the runs}
+    \begin{points}
+        \item Ten outcomes: the eight measures, the parallels and the cadence share, where the distance on a melody is one minus the share, in points of 100
+        \item The eight measures decide Necessity, with Holm's correction over 112 tests and 2,000,000 sign flips: eight measures for each of 14 removals
+        \item The parallels and the cadence share, a family apart, decide nothing
+    \end{points}
+\end{frame}
+
+\begin{frame}{Fourteen Removals}
+    \lead{Ten removals of rules, four of the hypergraph}
+    \begin{points}
+        \item {\bfseries Rules}: rules 3 to 8 one at a time, with two steps of the admission, the two levels of rule 6 and the two halves of rule 8 apart
+        \item {\bfseries Hypergraph}: the scores, the windows of three voices, the octave in the class and the back-off to the class without it
+        \item Rules 1, 2 and 9 stay: without either pass or the holding, the walk leaves cells unwritten; the size of the groups was not varied
+    \end{points}
+\end{frame}
+
+\begin{frame}{Rules of the Walk}
+    \lead{Necessity holds for five of the ten removals}
+    \centering
+    \includegraphics[width=0.84\linewidth]{13_rules}
+    \tablenote{The effect of removing a rule from the walk (left) or adding it to the counts alone (right) on the distance of the mean of the runs from Bach, in his spreads; significant effects only (Holm, 5\%). Bold: the rules found needed.}
+\end{frame}
+
+\begin{frame}{One Rule at a Time}
+    \lead{The admission matters most}
+    \begin{points}
+        \item Without the admission the walk lies up to 1.65 spreads farther from Bach, on the tenor over a tenth, and also farther on off-beat dissonance and attacks per cell, although closer on the direction after a step
+        \item The re-check of the admission after each group, the register memory, the lowest-entropy order and the most probable value at the cadences matter by under half a spread
+        \item They matter mostly on the tenor over a tenth, a measure that 4 of Bach's 136 chorales show, although the register memory is motivated by the turn after a leap
+        \item With five runs instead of thirty, not all appear
+        \item A rule not found needed is not shown to be unneeded
+    \end{points}
+\end{frame}
+
+\begin{frame}{The Rules Together}
+    \lead{The rules weigh far more together than one at a time}
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.58\textwidth}
+            \includegraphics[width=\linewidth]{13_layers}
+        \end{column}
+        \begin{column}{0.38\textwidth}
+            \begin{points}
+                \item The counts alone are the walk without any rule
+            \end{points}
+            \tablenote{A walk's value minus Bach's, averaged over the melodies, in his spreads, with its 95\% bootstrap interval; band: within one spread.}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{The Counts Alone}
+    \lead{Without any rule, the walk lies farther from Bach on eight of the ten outcomes}
+    \begin{points}
+        \item By up to 7.99 spreads on spacing; closer on one, the direction after a step
+        \item The rules overlap: added one at a time to the counts, six of eight bring crossing, spacing and the cadences closer
+        \item The admission alone recovers 7.23 of the 7.99 spreads on spacing
+    \end{points}
+\end{frame}
+
+\begin{frame}{Parallels and Cadences}
+    \lead{Two outcomes apart, which decide nothing}
+    \begin{points}
+        \item {\bfseries Parallels.} Without the ban the walk lies 2.33 spreads farther from Bach, and without the admission, which carries the ban, 7.43: almost as much as without any rule (7.47). In the walk, the admission keeps out most parallels even without the ban
+        \item {\bfseries Cadence share.} Removing the most probable value at the cadences puts the walk 9.90 points farther from Bach, the lowest-entropy order 2.38 and the windows that hold the soprano 2.10
+        \item Removing the fermata level, the admission or its re-check brings it slightly closer
+        \item The counts alone have Bach's type at 23.3\% of the fermatas, below the constant guess; of the 30.28 points that separate them from the full walk, the most probable value alone recovers 30.16
+    \end{points}
+\end{frame}
+
+\begin{frame}{Without the Scores}
+    \lead{Without the counts of the windows, the walk moves far from Bach}
+    \begin{points}
+        \item A value is drawn uniformly among the admitted candidates
+        \item The walk then lies farther from Bach on seven of the eight measures, by up to 17.8 spreads on spacing
+        \item On the parallels it lies farther by 0.09 spreads, and on the cadence share by 48.04 points
+    \end{points}
+\end{frame}
+
+\begin{frame}{The Two-Note Walk}
+    \lead{Only the windows that bind at most two notes, with the admission unchanged}
+    \begin{points}
+        \item It lies closer to Bach than the pairwise projection on five of the eight measures, by 0.12 to 0.76 spreads, and farther on none
+        \item The full walk is closer than the two-note walk on six of the ten outcomes, most on the direction after a step, by 0.76 spreads, and on the cadence share, by 16.05 points, and farther on none
+        \item The comparison changes two things at once, since short windows come in as long ones leave
+    \end{points}
+\end{frame}

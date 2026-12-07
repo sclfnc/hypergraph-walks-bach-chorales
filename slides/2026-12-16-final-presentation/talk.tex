@@ -4,6 +4,7 @@
 \makeatletter\def\input@path{{../theme/}}\makeatother
 \documentclass[t,aspectratio=1610,xcolor=dvipsnames]{beamer}  % t: every body starts under the title, at the same height
 \usetheme{SimplePlusNord}
+\geometry{paperwidth=17.7778cm,paperheight=10cm}  % 16:9 at the height of the 16:10 page: the added width is what the navigation panel takes
 % The theme clears the sources at the start of each overlay slide, which loses them on all but the last; they are cleared after each page is shipped out instead.
 \RemoveFromHook{env/beamer@frameslide/begin}[beamerinnerthemeSimplePlusNord]
 \makeatletter\AddToHook{shipout/after}{\gdef\splusnord@source{}\global\splusnord@nsrc=0\relax}\makeatother
@@ -14,7 +15,8 @@
 \usepackage{qrcode}
 \usepackage[numbers,sort&compress]{natbib}
 \graphicspath{{figures/}{../2026-10-19-research-question/figures/}{../../images/}}  % own figures, credits logo, figures of the notebooks
-\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,fadings}
+\setbeamersize{text margin left=96pt,text margin right=40pt}  % the body starts 22 pt right of the navigation panel, which is 74 pt wide
 \colorlet{accent}{nord10}   % the accent of the deck: the soprano, the step in focus, the open questions
 
 \input{info}
@@ -28,28 +30,23 @@
 \renewcommand\footnoterule{\kern-3\p@{\color{nord3!35!nord6}\hrule\@width .35\columnwidth\@height 0.5\p@}\kern 2.5\p@}
 \makeatother
 
-% The theme leaves the footline out of dark slides; here they carry the page number and the progress strip, as the other slides do, except the title page (frame number 0).
+% The foot of every slide but the title page: a band of nord0, 18 pt high, from the navigation panel to the right edge, with the sources on the left and the page number on the right, on the margins of the body.
 \makeatletter
 \newcommand\talk@footline{%
-    \vbox{%
-        \hbox to\paperwidth{\hskip\beamer@leftmargin
-            \hbox to\dimexpr\paperwidth-2\beamer@leftmargin-6em\relax{%
-                \usebeamerfont{source}\usebeamercolor[fg]{source}\ifsplusnord@dark\color{nord4!60!nord0}\fi%
-                \ifnum\splusnord@nsrc>0
-                    \ifnum\splusnord@nsrc>1 Sources\else Source\fi: \splusnord@source
-                \fi\hfill}\hfill
-            {\usebeamerfont{page number current}\usebeamercolor[fg]{page number current}\insertframenumber}%
-            {\usebeamerfont{page number current}\usebeamercolor[fg]{page number total}\thinspace/\thinspace}%
-            {\usebeamerfont{page number total}\usebeamercolor[fg]{page number total}\inserttotalframenumber}%
-            \kern0.4cm}%
-        \nointerlineskip\vskip3pt
-        \hbox to\paperwidth{%
-            {\ifsplusnord@dark\color{nord3}\else\color{nord4}\fi\vrule width\paperwidth height 3pt}%
-            \hskip-\paperwidth
-            {\color{nord10}\vrule height 3pt
-                width \dimexpr\paperwidth*\insertframenumber/%
-                    \ifnum\inserttotalframenumber>0 \inserttotalframenumber\else 1\fi\relax}%
-            \hss}}}
+    \hbox to\paperwidth{\hskip74pt\rlap{\color{nord0}\vrule width\dimexpr\paperwidth-74pt\relax height 18pt depth 0pt}%
+        \rlap{\tikz[overlay]\fill[black,opacity=0.24,path fading=east] (0,0) rectangle (3pt,18pt);}\hskip22pt  % the shadow of the panel, over the band
+        \raise6.5pt\hbox{\fontsize{7pt}{8pt}\selectfont\color{nord4}%
+            \ifnum\splusnord@nsrc>0
+                \ifnum\splusnord@nsrc>1 Sources\else Source\fi: \splusnord@source
+            \fi\hfill}\hfill
+        \raise6.5pt\hbox{\talk@pagemark}\hskip40pt}}
+% On the last slide of each of the first seven sections the page number gives way to the name of the next section, at 8 pt since the
+% audience reads it; the last slide of a section is found from the counts that the navigation writes into the .aux file.
+\def\talk@pagenumber{{\fontsize{7pt}{8pt}\selectfont\color{nord4}\insertframenumber\thinspace/\thinspace\inserttotalframenumber}}
+\def\talk@pagemark{%
+    \ifnum\c@section>0 \ifnum\c@section<8 \ifnum\numexpr\c@framenumber-\nav@start\relax=\nav@n{\the\c@section}\relax
+        {\fontsize{8pt}{9pt}\selectfont\color{nord6}Next: \nav@name{\the\numexpr\c@section+1\relax}\thinspace$\rightarrow$}%
+    \else\talk@pagenumber\fi\else\talk@pagenumber\fi\else\talk@pagenumber\fi}
 \setbeamerfont{title}{size=\fontsize{27pt}{36pt}}
 \setbeamerfont{subtitle}{size=\Large,series=\mdseries}
 % Type scale by role, not by room: a slide that does not fit loses content, its type does not shrink; nothing the audience reads goes under 8 pt (the page is 16 cm wide).
@@ -58,6 +55,14 @@
 \newcommand\fsBody{\small}               % the text of a card or of a row, the labels of a figure: 10 pt
 \newcommand\fsNote{\scriptsize}          % a note, a caption: 8 pt, the smallest size
 \newcommand\fsCard{\large}               % the text of a card of a few words per line (The Task, The Data): 12 pt regular, the size of a card title without its weight
+% The drafts: a lead sentence, then points, rows with a name, a figure or a table. The marks are those of the report's tables.
+\newcommand\lead[1]{{\fsLead\raggedright #1\par}\vspace{8pt}}
+\setlength\leftmargini{1.1em}
+\newenvironment{points}{\fsBody\begin{itemize}\setlength\itemsep{4pt}\raggedright}{\end{itemize}}
+\newcommand\row[2]{\noindent\makebox[78pt][l]{\fsHead\color{accent}#1}\parbox[t]{\dimexpr\linewidth-78pt\relax}{\fsBody\raggedright #2}\par\vspace{10pt}}
+\newcommand\closer{\,{\color{nord14}\raisebox{0.1ex}{\scalebox{1.15}{$\scriptstyle\bullet$}}}}
+\newcommand\farther{\,{\color{nord11}\raisebox{0.2ex}{\scalebox{0.85}{$\scriptstyle\blacklozenge$}}}}
+\newcommand\tablenote[1]{\par\vspace{4pt}{\fsNote\color{nord3}\raggedright #1\par}}
 % The title page: the title on nord0, who and when on a band of nord1 at the bottom, with a QR code of the repository.
 % All in points from the bottom left of the page: margins of 45 pt; the title block centred between the mark and the band;
 % the QR code as tall as the author block, both centred on the band. remember picture needs a second pass.
@@ -66,6 +71,7 @@
     \nointerlineskip\vbox to0pt{\hbox{\begin{tikzpicture}[remember picture,overlay,x=1pt,y=1pt]
         \coordinate (O) at (current page.south west);
         \fill[nord1] (O) rectangle ++(\paperwidth,100);
+        \fill[black,opacity=0.24,path fading=north] ($(O)+(0,100)$) rectangle ($(O)+(\paperwidth,103)$);  % the shadow of the band on the title, as that of the panel on a slide
         \node[anchor=north west,inner sep=0] at ($(O)+(45,259.5)$) {\includegraphics[height=30pt]{unipi_mark_orizz_white}};
         \node[anchor=west,inner sep=0] at ($(O)+(45,164.65)$) {\begin{minipage}{363.5pt}\raggedright
             {\fontsize{10pt}{12pt}\selectfont\color{nord10!55!nord6}\addfontfeature{LetterSpace=10}\MakeUppercase{\insertsubtitle}\par}\vskip12pt
@@ -73,26 +79,57 @@
         \node[anchor=west,inner sep=0] at ($(O)+(45,50)$) {\begin{minipage}{300pt}\raggedright
             {\fontsize{18pt}{22pt}\selectfont\color{nord6}\insertauthor\par}\vskip9pt
             {\fontsize{11.5pt}{16.5pt}\selectfont\color{nord4}\insertinstitute\par\insertdate\par}\end{minipage}};
-        \node[anchor=east,fill=nord6,rounded corners=5pt,inner sep=4pt] (qr) at ($(O)+(408.5,50)$) {\color{nord0}\qrcode[level=H,height=47pt]{https://github.com/sclfnc/hypergraph-walks-bach-chorales}};
+        \node[anchor=east,fill=nord6,rounded corners=5pt,inner sep=4pt] (qr) at ($(O)+(\dimexpr\paperwidth-45pt\relax,50pt)$) {\color{nord0}\qrcode[level=H,height=47pt]{https://github.com/sclfnc/hypergraph-walks-bach-chorales}};
         \node[fill=nord6,rounded corners=2.5pt,inner sep=1.6pt] at (qr.center) {\fontsize{12pt}{12pt}\selectfont\color{nord0}\faGithub};
     \end{tikzpicture}}\vss}}
-% The title of every light slide: centred, a hairline under it and fixed distances, so that every body starts at the same height.
-\newlength\titletop\setlength\titletop{16pt}
-\newlength\titlerule\setlength\titlerule{5pt}
+% The navigation of every light slide: a panel of nord1 on the left, 74 pt wide, with the eight sections by keyword and one dot per slide
+% under each. Sections and slides already shown are dim, the running section is bold beside a bar of the accent, its running slide a
+% larger dot of the accent, the slides to come are rings. The number of slides of each section goes into the .aux file for the next run.
+\newcount\nav@start \newcount\nav@i \newcount\nav@j \newcount\nav@k
+\def\nav@name#1{\ifcase#1\or Introduction\or Dataset\or Model\or Setup\or Tests\or Comparison\or Ablation\or Conclusions\fi}
+\def\nav@font{\fontsize{8.5pt}{10pt}\selectfont}
+\def\nav@pitch{3.5pt}
+\def\nav@n#1{\@ifundefined{nav@n@#1}{1}{\csname nav@n@#1\endcsname}}
+\def\nav@write#1{\immediate\write\@auxout{\string\expandafter\string\gdef\string\csname\space nav@n@#1\string\endcsname{\number\numexpr\c@framenumber-\nav@start\relax}}}
+\AtBeginSection[]{\ifnum\c@section>1 \nav@write{\number\numexpr\c@section-1\relax}\fi\global\nav@start=\c@framenumber}
+\AtEndDocument{\nav@write{\number\c@section}}
+\def\nav@draw{%
+    \fill[nord1] (current page.north west) rectangle ([xshift=74pt]current page.south west);
+    % the shadow of the panel on the slide: 3 pt, from 24% of black at the edge to nothing
+    \fill[black,opacity=0.24,path fading=east] ([xshift=74pt]current page.north west) rectangle ([xshift=77pt]current page.south west);
+    \nav@k=\numexpr\c@framenumber-\nav@start\relax
+    \nav@i=1
+    \loop
+        \edef\nav@y{\the\dimexpr-38pt-30pt*(\nav@i-1)\relax}%
+        \edef\nav@col{\ifnum\nav@i<\c@section nord4!45!nord1\else\ifnum\nav@i=\c@section nord6\else nord4!80!nord1\fi\fi}%
+        \node[anchor=base west,inner sep=0,text=\nav@col] at ([xshift=13pt,yshift=\nav@y]current page.north west) {\nav@font\ifnum\nav@i=\c@section\bfseries\fi\nav@name{\the\nav@i}};
+        \ifnum\nav@i=\c@section \fill[nord10!55!nord6] ([xshift=5.5pt,yshift=\dimexpr\nav@y-9pt\relax]current page.north west) rectangle ++(2,16.5);\fi
+        {\nav@j=1
+        \loop
+            \coordinate (d) at ([xshift=\dimexpr14pt+\nav@pitch*(\nav@j-1)\relax,yshift=\dimexpr\nav@y-6.5pt\relax]current page.north west);
+            \ifnum\nav@i<\c@section \fill[nord4!45!nord1] (d) circle (1);\fi
+            \ifnum\nav@i>\c@section \draw[nord4!45!nord1,line width=0.4pt] (d) circle (0.85);\fi
+            \ifnum\nav@i=\c@section
+                \ifnum\nav@j<\nav@k \fill[nord4!45!nord1] (d) circle (1);\fi
+                \ifnum\nav@j=\nav@k \fill[nord10!55!nord6] (d) circle (1.4);\fi
+                \ifnum\nav@j>\nav@k \draw[nord4!45!nord1,line width=0.4pt] (d) circle (0.85);\fi
+            \fi
+        \ifnum\nav@j<\nav@n{\the\nav@i}\relax \advance\nav@j by 1 \repeat}%
+    \ifnum\nav@i<8 \advance\nav@i by 1 \repeat}
+% The head of every light slide: a band of nord0, \titlehead high, with the title alone, its capitals centred in the band, on the left
+% margin of the body. The panel is drawn over the band. The body starts \titlebody under it. remember picture needs a second pass.
+\newlength\titlehead\setlength\titlehead{42pt}
 \newlength\titlebody\setlength\titlebody{2pt}
-\setbeamercolor{frametitle}{fg=nord0,bg=}
 \setbeamertemplate{frametitle}{%
-    \ifsplusnord@dark\else
     \nointerlineskip
-    \begin{beamercolorbox}[wd=\paperwidth]{frametitle}
-        \vbox{\offinterlineskip
-            \kern\titletop
-            \hbox to\paperwidth{\hfil\vrule height 0pt depth 5pt width 0pt{\usebeamerfont{frametitle}\fontsize{20pt}{24pt}\selectfont\insertframetitle}\hfil}%
-            \kern\titlerule
-            \hbox to\paperwidth{\hskip\beamer@leftmargin{\color{nord3!30!nord6}\vrule width\dimexpr\paperwidth-\beamer@leftmargin-\beamer@rightmargin\relax height 0.4pt}\hfil}%
-            \kern\titlebody}%
-    \end{beamercolorbox}%
-    \fi}
+    \vbox to\titlehead{\hbox{\begin{tikzpicture}[remember picture,overlay,x=1pt,y=1pt]
+        \fill[nord0] (current page.north west) rectangle ([yshift=-\titlehead]current page.north east);
+        \nav@draw
+        \node[anchor=base west,inner sep=0] at ([xshift=96pt,yshift=-28pt]current page.north west) {\fontsize{20pt}{24pt}\selectfont\bfseries\color{nord6}\insertframetitle};
+    \end{tikzpicture}}\vss}%
+    \nointerlineskip\vskip\titlebody}
+% A dark slide: the ground of nord0, with the head and the panel as on every slide (on the ground the band of the head disappears).
+\newcommand\darkground{\global\splusnord@darktrue\color{nord6}}
 \setbeamertemplate{footline}{%
     \ifnum\insertframenumber=0 \ifsplusnord@dark\else\talk@footline\fi\else\talk@footline\fi}
 \makeatother
@@ -103,21 +140,15 @@
     \titlepage
 \end{frame}
 
-\input{sections/1-task}
-\input{sections/1a-task}
-\input{sections/1c-question}
-\input{sections/1b-data}
-\input{sections/2-hypergraph}
-\input{sections/2b-structure}
-\input{sections/3-walk}
-\input{sections/4-rules}
-\input{sections/4b-measures}
-\input{sections/4c-judge}
-\input{sections/5-comparison}
-\input{sections/5b-pairs}
-\input{sections/6b-layers}
-\input{sections/6-parts}
-\input{sections/7-null}
+% The drafts that follow the report, one file per section. The slides of the earlier layout (sections/1-task.tex to 7-null.tex) are out of the build.
+\input{sections/r1-introduction}
+\input{sections/r2-dataset}
+\input{sections/r3-model}
+\input{sections/r4-setup}
+\input{sections/r5-tests}
+\input{sections/r6-comparison}
+\input{sections/r7-ablation}
+\input{sections/r8-conclusions}
 \input{sections/9-references}
 
 \end{document}

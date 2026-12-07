@@ -1,0 +1,88 @@
+% !TeX root = ../talk.tex
+
+% Section IV of the report: training by folds of tunes, validation, test; the systems compared; the eight measures (Table II) and the cadences.
+\section{Experimental Setup}
+
+\begin{frame}{Training}
+    \lead{Ten folds by tune, nine to harmonise each melody \cite{kohavi1995}}
+    \begin{points}
+        \item A tune is an entry of Zahn's catalogue \cite{zahn1889}, with numbers from When in Rome and from \cite{dahn2021}. Two chorales are related if their Zahn numbers agree once the letter of a variant is dropped, or if their files hold one piece: 178 tune groups
+        \item The folds are balanced by notes and by mode, with no randomness: the tune groups are placed one at a time, from the largest down, in the fold that is least full
+        \item A small leak: two lists of candidates are read over the held-out fold too
+        \begin{itemize}\fsBody
+            \item in 24 of the 217,800 lower-voice cells (0.011\%), the voice sings a pitch that no other fold holds for it
+            \item of the 114 patterns of a voice in a span, between 0 and 13 per fold occur only in the held-out fold
+        \end{itemize}
+    \end{points}
+\end{frame}
+
+\begin{frame}{Validation and Test}
+    \lead{109 development chorales, 136 test melodies}
+    \begin{points}
+        \item {\bfseries Validation}: the 109 development chorales share no tune with the test melodies. On them were set, among other things, the most probable value at the cadences, the windows that hold the soprano at the beats, the ban on parallels, the octave in the class and the register memory
+        \item {\bfseries Test}: of the 153 melodies of the test set of Allan and Williams \cite{allan2004, allan2005code}, 137 are in 4/4, the only meter of the corpus; one shares its tune with four development chorales, which leaves 136
+        \item The tune of 134 is found in the corpus, and each is harmonised without the fold of its tune; the other 2 are harmonised without fold 0, so that they too use nine folds
+        \item Bach's harmonisation of each melody is the one in the files of the test set, which can differ from the corpus
+    \end{points}
+\end{frame}
+
+\begin{frame}{Systems}
+    \lead{The walk against two existing models and its own pairwise projection}
+    {\fsBody\renewcommand\arraystretch{1.3}\setlength\tabcolsep{5pt}
+    \begin{tabular}{@{}>{\bfseries}p{84pt}>{\raggedright\arraybackslash}p{222pt}r@{}}
+        & & \bfseries Runs \\
+        \midrule
+        Walk & the model, with its nine rules & 30 \\
+        Hidden Markov model \cite{allan2004} & the code of its authors \cite{allan2005code}; the most probable harmonisation, by Viterbi decoding in both stages (chords, then ornaments) & 1 \\
+        DeepBach \cite{hadjeres2017} & pretrained, as released; from random lower voices with the soprano fixed & 5 \\
+        Pairwise projection & the walk with every window replaced by the pairs of its notes & 30 \\
+    \end{tabular}}
+\end{frame}
+
+\begin{frame}{The Two Models}
+    \lead{Two existing models, each run from its released code}
+    \begin{points}
+        \item {\bfseries Hidden Markov model} \cite{allan2004}: two stages, the chords and then the ornaments. The most probable harmonisation of each melody, by the Viterbi decoding of the authors' code \cite{allan2005code} in both stages, which is deterministic
+        \item {\bfseries DeepBach} \cite{hadjeres2017}: pretrained, from random lower voices with the soprano fixed, at the rate of its code, 500 iterations for 64 cells, and its default temperature
+        \item From the default split of its code, DeepBach probably trained on nearly every tune of the corpus, which may help it
+    \end{points}
+\end{frame}
+
+\begin{frame}{The Pairwise Projection}
+    \lead{The walk with every window replaced by the pairs of its notes}
+    \begin{points}
+        \item A pair votes when one of its notes is being decided and the other is known
+        \item A candidate is admitted when each pair that it sets occurs in the counts
+        \item It keeps the rules and choices of the walk
+        \item In pass 2, 162 kinds of pair vote, against 39 kinds of window in the walk
+    \end{points}
+\end{frame}
+
+\begin{frame}{Eight Measures}
+    \lead{Only the music that each system writes is compared: voice leading, rhythm, texture}
+    {\fsNote\renewcommand\arraystretch{1.3}\setlength\tabcolsep{5pt}
+    \begin{tabular}{@{}>{\bfseries}ll@{}}
+        Measure & \bfseries Share of \\
+        \midrule
+        Off-beat dissonance & off-beat intervals that are seconds or sevenths \\
+        Attacks per cell & cells of a lower voice that hold an attack \\
+        Direction after a step & steps (1--2 semitones) with the next move the same way \\
+        Direction after a leap & leaps ($\geq 7$ semitones) with the next move the same way \\
+        Tenor over a tenth & tenors spanning over 16 semitones (0 or 1) \\
+        Voice crossing & cells with a voice above its upper neighbour \\
+        Wide spacing & beats with soprano--alto or alto--tenor over 12 semitones apart \\
+        Eighth notes & notes of the lower voices that are eighths \\
+    \end{tabular}}
+    \tablenote{Each a share on one melody. None reads the chords, and none counts the parallels, which the ban fixes.}
+\end{frame}
+
+\begin{frame}{The Ninth Measure}
+    \lead{Cadence TV: Bach's mix of cadence types against a system's}
+    \begin{points}
+        \item A template labeller \cite{pardo2002} reads the chord of each beat: a triad, a seventh chord or none
+        \item A cadence is typed by how the root of its final chord, on the arrival beat, is reached from the last other root within four beats: down a fifth (authentic), up a fifth (plagal), up a whole tone (deceptive), otherwise, or no other root
+        \item The type adds the quality of the final chord (major, minor or diminished) and whether the bass has its root: 30 types, and no chord a 31st
+        \item The type ignores the scale degree, so a close on the tonic and one on the dominant can share it
+        \item The cadence TV is the total variation distance between the two mixes at the same fermatas, pooled over all the melodies
+    \end{points}
+\end{frame}

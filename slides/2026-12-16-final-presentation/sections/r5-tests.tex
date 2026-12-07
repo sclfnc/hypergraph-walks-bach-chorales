@@ -1,0 +1,54 @@
+% !TeX root = ../talk.tex
+
+% Section V of the report: the two distances and their tests, the calibration, the decision rule of each claim.
+\section{Tests and Claims}
+
+\begin{frame}{Against Bach}
+    \lead{Distances are in spreads of Bach, $\sigma$: the standard deviation of his values over the melodies}
+    \begin{points}
+        \item The distance of the means, $(\bar{x} - \bar{b})/\sigma$: $\bar{x}$ the mean of a system over runs and melodies, $\bar{b}$ that of Bach
+        \item A $z$-score places a system against Bach compared with himself, in 1,000 pairs of resamples of his values, each as large as the system's sample
+        \item The test of the mean is two-tailed, with Holm's correction \cite{holm1979} over the nine measures: its smallest adjusted $p$ is 0.009
+    \end{points}
+\end{frame}
+
+\begin{frame}{Variability and Equivalence}
+    \lead{The same comparison tests more than the mean}
+    \begin{points}
+        \item {\bfseries Variability}: the standard deviation over the melodies
+        \item {\bfseries Distribution}: the Kolmogorov--Smirnov distance
+        \item Both with Holm's correction over the eight measures
+        \item A test that does not reject is no evidence of likeness
+        \item {\bfseries Equivalence} \cite{schuirmann1987}: a 90\% bootstrap interval over the melodies, with a margin of one spread, arbitrary and loose on rare events
+    \end{points}
+\end{frame}
+
+\begin{frame}{Between Systems}
+    \lead{Between systems, the distance of a typical run}
+    \[d_{\mathrm{typ}} = \frac{1}{MR\,\sigma}\sum_{m=1}^{M}\sum_{r=1}^{R} |x_{rm} - b_m|\]
+    \vspace{-4pt}
+    \begin{points}
+        \item $b_m$ is Bach's value on melody $m$ and $x_{rm}$ a system's in run $r$, over $M$ melodies with a value and $R$ runs
+        \item The mean of the runs would favour the system with more runs
+        \item Two-tailed paired sign flips alone, at the 5\% level, with Holm's correction in each family: the tests of one question, the measures times the systems compared
+    \end{points}
+\end{frame}
+
+\begin{frame}{Calibration}
+    \lead{In random halves of Bach's values, no test should reject}
+    \begin{points}
+        \item In 200 random splits, the test of the mean rejects in up to 6.5\% of the splits, that of the distribution in up to 9.5\% and that of the variability in up to 14.5\%; the average over the 24 tests is 6.5\%
+        \item A test is kept if this average and its own largest rate stay below 10\%: the test of the variability is read as indicative
+        \item The $z$-scores and the sign flips between systems assume exchangeable melodies, which does not hold exactly
+        \item Only the $z$-scores were calibrated; for the sign flips, the tests are repeated with one sign per tune group
+    \end{points}
+\end{frame}
+
+\begin{frame}{Three Claims}
+    \lead{Three claims are decided; every other result is only reported}
+    \vspace{4pt}
+    \row{Imitation}{The walk comes closer to Bach than each of the two models on at least one measure, and its mean is equivalent to his on all eight.\\{\color{nord3}If only the first condition holds, the claim is partly supported}}
+    \row{Pairs}{The walk comes closer to Bach than its projection on at least one measure.\\{\color{nord3}For this projection only}}
+    \row{Necessity}{Removing a rule moves the chorales farther from Bach on at least one measure}
+    \tablenote{One measure is enough in Imitation and Pairs, which asks little: each of the other systems is also closer to Bach than the walk on some measure, so both directions are reported.}
+\end{frame}
