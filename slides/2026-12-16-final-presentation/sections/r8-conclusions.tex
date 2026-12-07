@@ -1,44 +1,84 @@
 % !TeX root = ../talk.tex
 
-% Section VIII of the report: the three verdicts, the limits, data and reproducibility.
+% Section VII of the report: the limits and the three answers on a dark slide built as Three Questions
+% and Three Claims, the slide left on screen for the questions. The verdicts with their evidence close the three sections before.
 \section{Discussion and Conclusions}
 
-\begin{frame}{Three Verdicts}
-    \lead{A walk on a hypergraph harmonises with counts and nine rules, and no fitted parameter}
-    \vspace{2pt}
-    \row{Imitation}{{\bfseries Partly supported.} Closer to Bach than each model on some measures; within one spread of him on four of the five measures where the test can fail}
-    \row{Pairs}{{\bfseries Supported for one projection.} Closer to Bach on five of eight measures and farther on one}
-    \row{Necessity}{{\bfseries Supported for five of ten removals.} The admission matters most}
-\end{frame}
-
-\begin{frame}{What Qualifies Them}
-    \lead{Each verdict carries a caution}
-    \vspace{2pt}
-    \row{Imitation}{A constant comes closer still. The test of the mean separates the walk from Bach on four of nine measures, and its cadences and chords are weak}
-    \row{Pairs}{The gain comes mostly, it seems, through the admission, which checks four notes at a time. Another model on pairs may do better}
-    \row{Necessity}{The rules weigh far more together than one at a time: much of the result rests on them and not on the hypergraph alone}
-\end{frame}
-
+% VII of the report: the limits, one per kind.
 \begin{frame}{Limits}
     \lead{These results are exploratory}
-    \begin{points}
-        \item The measures say little about the chords and nothing about whether the music is good
-        \item One composer and one meter, in 352 chorales that come mostly from a posthumous edition \cite{dahn2021}
-        \item Not varied: the weights $1/k$ and the exponent of $H_{\max}/H$, 1 here and 2 in Pearce's system \cite{pearce2005}
-        \item The distances are read against Bach compared with himself, and no claim tests a structural property of the hypergraph against a randomised one
-        \item Windows of three notes or more act mainly as a filter on what the walk may write
-    \end{points}
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.47\textwidth}
+            \defn{Measures}{They say little about the chords and nothing about whether the music is good}
+            \defn{Scope}{One composer and one metre, in 352 chorales that come mostly from a posthumous edition \cite{dahn2021}}
+        \end{column}
+        \begin{column}{0.47\textwidth}
+            \defn{Not varied}{The weights $1/k$ and the exponent of $H_{\max}/H$: 1 here, 2 in Pearce's system \cite{pearce2005}}
+            \defn{Not tested}{No structural property of the hypergraph against a randomised one; the distances are read only against Bach compared with himself}
+        \end{column}
+    \end{columns}
 \end{frame}
 
-\begin{frame}{Data and Reproducibility}
-    \lead{Code, notebooks and report are in the repository}
-    \begin{points}
-        \item The chorales hold no personal data
-        \item The repository holds the code (GPL-3.0), the notebooks, the report (CC BY 4.0) and the licences of the corpora
-        \item The notebooks download the corpora at fixed versions and use fixed seeds
-        \item Not distributed: Allan and Williams' chorales, the outputs of their model and of DeepBach, the stored runs
-        \item Claude Code (Anthropic) assisted with the code, the editing and the literature review
-    \end{points}
+% Notebook 15: one test melody heard blind, as Bach set it and as the walk sets it. The files are neutral copies in data/audio/listen/
+% (outside the deck, not redistributed), opened by the system player through run: links; the order was drawn at random,
+% A is Bach and B the walk, and the second step reveals it.
+\begin{frame}{Listen}
+    \lead{One test melody, set by Bach and by the walk: which is which?}
+    \vspace{14pt}
+    \centering
+    \begin{tikzpicture}[x=1cm,y=1cm]
+        \fill[nord1] (0,0) rectangle ++(2.2,-2.2);
+        \node[text=nord6,inner sep=0pt,font=\fontsize{26}{26}\selectfont] at (1.1,-1.1) {\href{run:../../data/audio/listen/a.mp3}{\parbox[c][2.2cm][c]{2.2cm}{\centering\faPlay}}};
+        \node[anchor=base,font=\fsLead,text=nord0,inner sep=0pt] at (1.1,-2.85) {A};
+        \alt<2>{\node[anchor=base,font=\fsLead,text=accent,inner sep=0pt] at (1.1,-3.5) {Bach};}{\node[anchor=base,font=\fsLead,text opacity=0,inner sep=0pt] at (1.1,-3.5) {Bach};}
+    \end{tikzpicture}\hspace{2.2cm}%
+    \begin{tikzpicture}[x=1cm,y=1cm]
+        \fill[nord1] (0,0) rectangle ++(2.2,-2.2);
+        \node[text=nord6,inner sep=0pt,font=\fontsize{26}{26}\selectfont] at (1.1,-1.1) {\href{run:../../data/audio/listen/b.mp3}{\parbox[c][2.2cm][c]{2.2cm}{\centering\faPlay}}};
+        \node[anchor=base,font=\fsLead,text=nord0,inner sep=0pt] at (1.1,-2.85) {B};
+        \alt<2>{\node[anchor=base,font=\fsLead,text=accent,inner sep=0pt] at (1.1,-3.5) {Walk};}{\node[anchor=base,font=\fsLead,text opacity=0,inner sep=0pt] at (1.1,-3.5) {Walk};}
+    \end{tikzpicture}\par
     \vfill
-    {\fsNote\color{nord3}\faGithub\ \href{https://github.com/sclfnc/hypergraph-walks-bach-chorales}{github.com/sclfnc/hypergraph-walks-bach-chorales}\par}
+    {\fsNote\color{nord3}\raggedright BWV 287, chosen by a rule fixed before listening: the major test melody whose grid is closest to 256 cells. Woodwinds, 72 quarters a minute; the walk held out by tune, seed 0. An illustration, not a listening test\par}
+\end{frame}
+
+% The decision of each claim as answered, on a dark slide built as Three Questions and Three Claims.
+\begin{frame}{Three Answers}
+    \darkground
+    \colorlet{qa}{nord13}\colorlet{qb}{nord12}\colorlet{qc}{nord7}  % Pairs in the orange that marks the pairs in every figure
+    \vspace*{0.5pt}  % the block centred between the head and the foot
+    \begin{tikzpicture}[x=1cm,y=1cm,fkey/.style={anchor=base west,font=\fsLead\bfseries,inner sep=0pt},
+        fq/.style={anchor=base west,font=\fsLead,text=nord6,inner sep=0pt},fa/.style={anchor=north west,font=\fsBody,text=nord4,inner sep=0pt,yshift=-5pt,align=left}]
+        \path (0,0) (12.98,0);
+        \fill[nord1] (0.000,-0.300) rectangle ++(1.6,-1.6);
+        \begin{scope}[shift={(0.800,-0.300)},scale=0.8889]
+            \foreach \dx in {-0.6,-0.3} \foreach \y in {-0.45,-0.75,-1.05,-1.35} \fill[nord6] (\dx,\y) circle (0.07);
+            \foreach \dx in {0.3,0.6} \foreach \y in {-0.45,-0.75,-1.05,-1.35} \fill[nord4!60!nord1] (\dx,\y) circle (0.07);
+            \node[text=qa,font=\fontsize{14}{14}\selectfont\bfseries,inner sep=0pt] at (0,-0.9) {$\approx$};
+        \end{scope}
+        \node[fkey,text=qa] at (2.100,-0.600) {Imitation};
+        \node[fq] at (2.100,-1.300) {Partly supported};
+        \node[fa] at (2.100,-1.300) {closer than each model on some measures; a constant, closer still};
+        \fill[nord1] (0.000,-2.350) rectangle ++(1.6,-1.6);
+        \begin{scope}[shift={(0.800,-2.350)},scale=0.8889]
+            \draw[draw=nord6,line width=0.8pt,fill=nord6,fill opacity=0.15,rounded corners=3.5pt] (-0.8,-0.54) rectangle (-0.28,-1.26);
+            \foreach \x/\y in {-0.68/-0.66,-0.4/-0.66,-0.68/-1.14,-0.4/-1.14} \fill[nord6] (\x,\y) circle (0.07);
+            \draw[-{Stealth[length=3.5pt]},nord4,line width=0.7pt] (-0.18,-0.9) -- (0.18,-0.9);
+            \foreach \a/\b in {0.4/-0.66,0.68/-0.66,0.4/-1.14,0.68/-1.14} \foreach \c/\d in {0.4/-0.66,0.68/-0.66,0.4/-1.14,0.68/-1.14} \draw[qb,line width=0.7pt] (\a,\b) -- (\c,\d);
+            \foreach \x/\y in {0.4/-0.66,0.68/-0.66,0.4/-1.14,0.68/-1.14} \fill[nord6] (\x,\y) circle (0.07);
+        \end{scope}
+        \node[fkey,text=qb] at (2.100,-2.650) {Pairs};
+        \node[fq] at (2.100,-3.350) {Supported, for this projection only};
+        \node[fa] at (2.100,-3.350) {closer on five of eight; another model on pairs may do better};
+        \fill[nord1] (0.000,-4.400) rectangle ++(1.6,-1.6);
+        \begin{scope}[shift={(0.800,-4.400)},scale=0.8889]
+            \foreach \i in {0,1,2} \foreach \j in {0,1,2} {\ifnum\i\j=12 \else \fill[nord6,rounded corners=1pt] ({-0.38*(1-\j)-0.13},{-0.52-0.38*\i+0.13}) rectangle ++(0.26,-0.26);\fi}
+            \draw[qc,line width=0.8pt,rounded corners=1pt] ({0.38-0.13},{-0.52-0.38+0.13}) rectangle ++(0.26,-0.26);
+        \end{scope}
+        \node[fkey,text=qc] at (2.100,-4.700) {Necessity};
+        \node[fq] at (2.100,-5.400) {Supported for five of ten removals};
+        \node[fa] at (2.100,-5.400) {the admission most; together the rules weigh far more};
+    \end{tikzpicture}\par
+    \vspace{10pt}
+    {\fsBody\color{nord4}\raggedright A walk on a hypergraph harmonises with counts and nine rules, and no fitted parameter\par}
 \end{frame}
