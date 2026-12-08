@@ -1,47 +1,87 @@
 % !TeX root = ../talk.tex
 
-% Section III of the report, in the order of one decision of the walk: the hypergraph (Figure 1, with the grid), the counts, the two passes,
+% Section II of the report, the data, on one slide; then Section III in the order of one decision of the walk: the hypergraph (Figure 1, with the grid), the counts, the two passes,
 % the candidates (rules 3, 4), method C (rule 6), the vote (rule 5), the register memory (rule 7); the section closes on the nine rules (Figure 2).
 \section{The Model}
 
 % The grid is shown by the figure itself: its columns are the cells, four to a beat.
 \newcommand\defn[2]{{\fsHead\color{accent}#1\par}\vspace{1pt}{\fsBody\raggedright #2\par}\vspace{8pt}}
-\begin{frame}{The Hypergraph}
-    \lead{A hyperedge is a few voices over a few beats or cells}
-    \begin{columns}[T,onlytextwidth]
-        \begin{column}{0.56\textwidth}
-            \includegraphics[width=\linewidth]{04_hyperedges}\par\vspace{3pt}
-            {\fsNote\color{nord3}\raggedright Bar 9 of a chorale, transposed. A column is a cell, a quarter of a beat. Labels: voices $\times$ cells; aligned bands are one hyperedge\par}
-        \end{column}
-        \begin{column}{0.40\textwidth}
-            \defn{Node}{A voice with a pitch or a rest, 131 in all; the voice is kept, as counterpoint rules pairs of voices \cite{fux1725}}
-            \defn{Hyperedge}{The nodes of one to three voices over consecutive beats or cells, in time order}
-            \defn{Window}{Each occurrence of a hyperedge in a chorale}
-        \end{column}
-    \end{columns}
+% Section II of the report on one slide, before the hypergraph built on it, in the layout of The Gap: three columns, each with a square
+% of nord1, 1.6 cm; the voices as four rows of dots (drawn for a square of 1.8 cm and scaled), the bar of four beats with the first
+% accented, the key as an icon.
+\begin{frame}{The Data}
+    \centering
+    \vspace*{20pt}
+    {\LARGE 352 chorales by Bach, from the music21 corpus \cite{cuthbert2010, cuthbert2026music21}\par}  % 17.3 pt, the one sentence of the slide
+    \vspace{30pt}
+    \begin{tikzpicture}[x=1cm,y=1cm,fname/.style={anchor=north,font=\fsHead,text=nord0,inner sep=0pt},
+        ftext/.style={anchor=north,align=center,font=\fsBody,text=nord3,inner sep=0pt}]
+        \path (0,0) (12.98,0);  % the width of the body, so that the columns sit on its margins
+        \foreach \x in {2,6.49,10.98} \fill[nord1] (\x-0.8,0) rectangle ++(1.6,-1.6);
+        \begin{scope}[shift={(2,0)},scale=0.8889]     % four voices, all sung: four rows of dots
+            \foreach \dx in {-0.45,0,0.45} \foreach \y in {-0.45,-0.75,-1.05,-1.35} \fill[nord6] (\dx,\y) circle (0.075);
+        \end{scope}
+        \begin{scope}[shift={(6.49,0)},scale=0.8889]  % a bar of four beats between two bar lines, the first accented
+            \draw[nord6,line width=0.8pt] (-0.75,-0.6) -- (-0.75,-1.2) (0.75,-0.6) -- (0.75,-1.2);
+            \fill[nord6] (-0.45,-0.9) circle (0.11);
+            \foreach \dx in {-0.15,0.15,0.45} \fill[nord6] (\dx,-0.9) circle (0.075);
+        \end{scope}
+        \node[text=nord6,inner sep=0pt,font=\fontsize{20.8}{20.8}\selectfont] at (10.98,-0.8) {\faKey};
+        \node[fname] at (2,-1.9) {Four sung voices};  \node[ftext] at (2,-2.45) {soprano, alto, tenor, bass;\\82,122 notes};
+        \node[fname] at (6.49,-1.9) {4/4 throughout};  \node[ftext] at (6.49,-2.45) {regular bars};
+        \node[fname] at (10.98,-1.9) {One key};        \node[ftext] at (10.98,-2.45) {C major or A minor \cite{liang2017}:\\305 by experts \cite{gotham2023, gotham2026wir},\\47 by a rule \cite{krumhansl1982, krumhansl1990}};
+    \end{tikzpicture}\par
 \end{frame}
 
+% Figure 1 of the report in three steps on one frame (one page number), at 115%: 288 pt wide, 187 pt high, so that its labels, 7.0 pt
+% in the figure, reach 8 pt. Step 1, the bar as written (hyperedge_shapes_a, at 0.8236 of the figure's scale, so that its beats fall on
+% those of the figure) right of x = 57 pt, between its clefs and its first notes; each of its staves, cut between the staves, is moved
+% onto the staff of the figure (the staves of the two figures are spaced differently). Left of x = 57 pt and above the staves, the figure
+% itself: the names of the voices, the clefs, the 4/4 and the beats. Step 2, the figure down to the gap under the bass
+% (y = 116 pt): the notes split into sixteenths. Step 3, the whole figure: the hyperedges. Coordinates are points of the figure.
+\begin{frame}{The Hypergraph}
+    \centering
+    \vspace*{7.5pt}  % equal gaps above and below the figure
+    \begin{tikzpicture}[x=1.14741pt,y=-1.14741pt,fig/.style={anchor=north west,inner sep=0pt}]
+        \useasboundingbox (0,0) rectangle (251,163);
+        \only<1>{
+            \begin{scope}\clip (0,0) rectangle (251,11.5) (0,11.5) rectangle (57,111.7); \node[fig] at (0,0) {\includegraphics[width=288pt]{04_hyperedges}};\end{scope}  % beats, names, clefs, 4/4
+            \begin{scope}\clip (57,12.508) rectangle (251,38.122); \node[fig] at (43.234,4.354) {\includegraphics[width=238.14pt]{hyperedge_shapes_a}};\end{scope}  % S
+            \begin{scope}\clip (57,35.749) rectangle (251,62.021); \node[fig] at (43.234,1.981) {\includegraphics[width=238.14pt]{hyperedge_shapes_a}};\end{scope}  % A
+            \begin{scope}\clip (57,59.648) rectangle (251,89.957); \node[fig] at (43.234,-0.392) {\includegraphics[width=238.14pt]{hyperedge_shapes_a}};\end{scope}  % T
+            \begin{scope}\clip (57,87.684) rectangle (251,111.815); \node[fig] at (43.234,-2.665) {\includegraphics[width=238.14pt]{hyperedge_shapes_a}};\end{scope}  % B
+        }
+        \only<2>{\begin{scope}\clip (0,0) rectangle (251,116); \node[fig] at (0,0) {\includegraphics[width=288pt]{04_hyperedges}};\end{scope}}
+        \only<3>{\node[fig] at (0,0) {\includegraphics[width=288pt]{04_hyperedges}};}
+    \end{tikzpicture}\par  % the paragraph ends inside the frame, so that \centering applies
+\end{frame}
+
+% Section III-A of the report in the style of Size and Degree in the deck of 2026-11-23: two white cards with a soft shadow. Left, what a
+% window is counted as (class and flags); right, the share of hyperedges over 5 cells seen in one window only, with exact pitches and
+% no flags (37.6, 58.6, 71.3%), as bars in the accent colour on a grey track. The levels are shown where the walk uses them, on
+% Candidates and Method C.
 \begin{frame}{Counting Windows}
-    \lead{Each window is counted as a class, at several levels}
-    \begin{columns}[T,onlytextwidth]
-        \begin{column}{0.52\textwidth}
-            \defn{Class}{The voices, the lowest note with its octave and the intervals above it: the exact pitches}
-            \defn{Flags}{Where a note is attacked \cite{allan2004}, where a fermata falls; at a beat, its bar position}
-            \defn{Count}{Its windows, each with the weight of its file}
-            \defn{Level}{A coarser class, without the octave, the flags or the bar position}
-        \end{column}
-        \begin{column}{0.42\textwidth}
-            \centering
-            \begin{tikzpicture}[x=1cm,y=1cm]
-                \foreach \i/\v/\n in {1/37.6/1 voice,2/58.6/2 voices,3/71.3/3 voices} {
-                    \fill[nord10] (\i*1.5-0.45,0) rectangle ++(0.9,\v*0.04);
-                    \node[anchor=south,font=\fsBody,inner sep=2pt] at (\i*1.5,\v*0.04) {\v\%};
-                    \node[anchor=north,font=\fsBody,inner sep=3pt] at (\i*1.5,0) {\n};}
-                \draw[nord3] (0.6,0) -- (5.4,0);
-            \end{tikzpicture}\par\vspace{4pt}
-            {\fsBody\raggedright Hyperedges over 5 cells seen in one window only, with exact pitches and no flags: so the walk backs off to coarser levels\par}
-        \end{column}
-    \end{columns}
+    \centering
+    \vspace*{15.25pt}  % the block centred between the head and the foot
+    {\fsLead Each window is counted as a class\par}
+    \vspace{18pt}
+    \newcommand\cwcard[2]{\begin{tcolorbox}[enhanced,colback=white,colframe=white,boxrule=0pt,frame hidden,arc=2pt,soft shadow,
+        left=9pt,right=9pt,top=7pt,bottom=7pt,boxsep=0pt,width=#1,height=4.45cm,nobeforeafter,valign=center]#2\end{tcolorbox}}%
+    \newcommand\cwbar[3]{\node[anchor=west,font=\fsBody\bfseries,text=nord3,inner sep=0pt] at (0,#1) {#2};
+        \begin{scope}\clip[rounded corners=2pt] (1.55,#1-0.14) rectangle (3.85,#1+0.14);
+            \fill[nord4] (1.55,#1-0.14) rectangle (3.85,#1+0.14); \fill[accent] (1.55,#1-0.14) rectangle (1.55+2.3*#3/100,#1+0.14);\end{scope}
+        \node[anchor=east,font=\large\bfseries,text=accent,inner sep=0pt] at (5.3,#1) {#3\%};}%
+    \cwcard{6.8cm}{\raggedright
+        \defn{Class}{Voices, lowest note with its octave,\\intervals above it}
+        \defn{Flags}{Attacks \cite{allan2004}, fermatas,\\the bar position of a beat}}\hfill
+    \cwcard{5.95cm}{\centering
+        {\fsHead\color{nord0}Seen in one window only\par}\vspace{1pt}
+        {\fsBody\color{nord3}5 cells, exact pitches, no flags\par}\vspace{16pt}
+        \begin{tikzpicture}[x=1cm,y=1cm]
+            \cwbar{0}{1 voice}{37.6}
+            \cwbar{-0.95}{2 voices}{58.6}
+            \cwbar{-1.9}{3 voices}{71.3}
+        \end{tikzpicture}}\par
 \end{frame}
 
 % One bar of the grid and the next downbeat, four voices by 17 cells: the soprano is given; pass 1 writes the beats, pass 2 the spans between them.
