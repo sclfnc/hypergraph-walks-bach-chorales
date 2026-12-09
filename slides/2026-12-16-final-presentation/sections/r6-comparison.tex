@@ -4,128 +4,81 @@
 % two-note walk of VI-B). Each section closes on a dark slide with its verdict.
 \section{Imitation}
 
-% V-A of the report: the verdict on the figure of the equivalence test (Figure 3 of the report, at its own size: 8 pt type).
+% V-A of the report: the verdict on the figure of the equivalence test (Figure 3 of the report, redrawn in TikZ by
+% figures/against_bach.py from data/interim/09_equivalence.csv, 8 pt type).
 \begin{frame}{Imitation}
+    \vspace*{1pt}  % the block centred between the head and the foot
     \lead{Partly supported: equivalent to Bach on seven of eight}
     \begin{columns}[T,onlytextwidth]
         \begin{column}{253pt}
-            \noindent\includegraphics{09_against_bach}
+            \noindent\input{figures/against_bach}
         \end{column}
         \begin{column}{\dimexpr\textwidth-265pt\relax}
             \vspace{4pt}
             {\fsBody\raggedright
             Closer than the two models on 3 and 6 measures\par\vspace{8pt}
             Outside the band only on the step: 1.3 spreads below\par\vspace{8pt}
-            Within half the band (dashed) more often than any other system\par}
+            Where Bach's events are rare, the test can hardly fail\par}
             \vspace{8pt}
             {\fsNote\color{nord3}\raggedright Mean minus Bach's, in spreads, 90\% interval\par}
         \end{column}
     \end{columns}
 \end{frame}
 
-% V-A of the report: where the equivalence test cannot fail, and the tune groups.
-\begin{frame}{Where the Test Is Weak}
-    \lead{The test is weak where Bach's events are rare}
-    \begin{columns}[T,onlytextwidth]
-        \begin{column}{0.47\textwidth}
-            \defn{Rare events}{Tenor over a tenth, crossing, wide spacing: a system that never writes them would still pass. DeepBach fails on two of the three}
-            \defn{Both ways}{On the other five measures the test can fail a system below Bach as well as above him: the walk is equivalent on four, like the two models}
-        \end{column}
-        \begin{column}{0.47\textwidth}
-            \defn{Half the band}{The test works both ways on seven measures, all but the tenor: the walk is equivalent on five, more than any other system}
-            \defn{Tune groups}{The 136 melodies form 102 groups. Resampled by group, the walk stays equivalent on seven of eight; the hidden Markov model is no longer equivalent on the eighth notes}
-        \end{column}
-    \end{columns}
-\end{frame}
-
-% V-A of the report: the z-score, the variability and the distribution; the squares count the measures where the distribution differs.
+% V-A of the report, in short: what equivalence leaves, with the constant of Table III as the one figure. Said aloud if asked: the tune
+% groups, the distribution test, the other settings of Bach.
 \begin{frame}{What Still Differs}
-    \lead{Equivalence within one spread still leaves differences}
-    \begin{columns}[T,onlytextwidth]
-        \begin{column}{0.47\textwidth}
-            \vspace{2pt}
-            \begin{tikzpicture}[x=1cm,y=1cm,lab/.style={anchor=east,font=\fsBody,inner sep=0pt}]
-                \foreach \r/\n/\k/\c in {0/Walk/5/accent,1/Hidden Markov/6/nord3,2/DeepBach/7/nord3,3/Projection/8/nord12} {
-                    \node[lab] at (2.3,-\r*0.62-0.2) {\n};
-                    \foreach \j in {1,...,8} {
-                        \ifnum\j>\k \draw[nord4,line width=0.6pt] (2.15+\j*0.42,-\r*0.62) rectangle ++(0.32,-0.32);
-                        \else \fill[\c] (2.15+\j*0.42,-\r*0.62) rectangle ++(0.32,-0.32);\fi}}
-            \end{tikzpicture}\par\vspace{8pt}
-            {\fsBody\color{nord3}\raggedright Measures where the distribution differs from Bach's\par}
-        \end{column}
-        \begin{column}{0.47\textwidth}
-            \defn{$z$-score}{Separates the walk from Bach on four of nine measures; on wide spacing the test of the mean is near the threshold (adjusted $p = 0.030$)}
-            \defn{Variability}{The walk's chorales vary less than Bach's across melodies on five of eight measures; read as indicative}
-        \end{column}
-    \end{columns}
-\end{frame}
-
-% V-A of the report: the constant and the variability; the bars are the averages of Table III.
-\begin{frame}{A Constant Comes Closer}
-    \lead{The distance of a typical run favours a system that varies little}
-    \begin{columns}[T,onlytextwidth]
-        \begin{column}{0.44\textwidth}
-            \vspace{2pt}
+    \vspace*{29.75pt}  % the block centred between the head and the foot
+    \lead{Equivalent, yet still told apart from Bach}
+    \vspace{6pt}
+    \begin{columns}[c,onlytextwidth]
+        \begin{column}{0.48\textwidth}
             \begin{tikzpicture}[x=1cm,y=1cm,lab/.style={anchor=east,font=\fsBody,inner sep=0pt},val/.style={anchor=west,font=\fsBody,inner sep=2pt}]
                 \foreach \r/\n/\v/\c in {0/Constant/0.67/nord3,1/Walk/0.87/accent,2/Hidden Markov/0.97/nord3,3/DeepBach/1.22/nord3,4/Projection/1.45/nord12} {
                     \node[lab] at (2.3,-\r*0.6-0.17) {\n};
                     \fill[\c] (2.45,-\r*0.6) rectangle ++(\v*1.5,-0.34);
                     \node[val] at (2.45+\v*1.5,-\r*0.6-0.17) {\v};}
             \end{tikzpicture}\par\vspace{8pt}
-            {\fsBody\color{nord3}\raggedright Average distance of a typical run from Bach, in his spreads\par}
+            {\fsBody\color{nord3}\raggedright Average distance from Bach, in his spreads\par}
         \end{column}
-        \begin{column}{0.52\textwidth}
-            \defn{Constant}{Bach's median over the 109 development chorales, for every melody. The walk is closer only on attacks per cell, farther on six}
-            \defn{Variability}{Against DeepBach, on every measure the closer system is the one that varies less across melodies}
-            \defn{Other settings}{110 other settings of 39 test melodies, not a random draw, lie 0.835 spreads from the test harmonisation; the walk 0.836}
-        \end{column}
-    \end{columns}
-\end{frame}
-
-% V-C of the report: the cadence share against the guess, over all fermatas and at the last, and against Bach's other settings.
-\begin{frame}{Cadences}
-    \lead{At the last fermata the walk trails a guess}
-    \begin{columns}[T,onlytextwidth]
-        \begin{column}{0.47\textwidth}
-            {\fsBody\renewcommand\arraystretch{1.25}\setlength\tabcolsep{5pt}
-            \begin{tabular}{@{}lrrr@{}}
-                & \bfseries All & \bfseries Last & \bfseries 226 \\
-                \midrule
-                Other settings & & & 69\% \\
-                Guess & 51\% & 84\% & 58\% \\
-                {\color{accent}Walk} & {\color{accent}53\%} & {\color{accent}71\%} & {\color{accent}59\%} \\
-                Hidden Markov & 56\% & 81\% & 62\% \\
-                Projection & 55\% & 79\% & 61\% \\
-                DeepBach & 28\% & 37\% & 31\% \\
-            \end{tabular}}
-            \tablenote{Share of fermatas where the type matches Bach's: all 922, the last of each melody, the 226 of the 39 melodies with other settings. Guess: his most common type. DeepBach's iterations and temperature come from its code}
-        \end{column}
-        \begin{column}{0.47\textwidth}
-            \defn{Against the guess}{The walk matches as often over all fermatas ($p = 0.24$), less often at the last ($p = 0.0001$), where the hidden Markov model and the projection beat it ($p = 0.0003$)}
-            \defn{Against himself}{Bach's other settings agree with him 69\% of the time (63 to 75\%). The guess, the walk and DeepBach lie below; the hidden Markov model and the projection do not differ}
+        \begin{column}{0.46\textwidth}
+            {\fsBody\raggedright
+            The test of the mean separates the walk from Bach on four of nine measures\par\vspace{8pt}
+            The walk varies less than Bach across melodies\par\vspace{8pt}
+            A constant, Bach's median for every melody, comes closer still\par}
         \end{column}
     \end{columns}
 \end{frame}
 
-% V-D of the report: the chords against a guess from the soprano, and the copying of Bach's own setting.
-\begin{frame}{Chords and Copying}
-    \lead{Chords: just above a guess from the soprano}
+% V-C and V-D of the report, in short: the share of Bach's cadence type at the last fermata and of his chord at the beats, against
+% a guess (his most common type; the most common chord for the soprano's pitch class). Said aloud if asked: the p-values, all
+% fermatas, Bach's other settings, the copying of the two models.
+\begin{frame}{Cadences and Chords}
+    \vspace*{11.25pt}  % the block centred between the head and the foot
+    \lead{Cadences and chords: about as good as a guess}
+    \vspace{6pt}
     \begin{columns}[T,onlytextwidth]
-        \begin{column}{0.44\textwidth}
-            \vspace{2pt}
+        \begin{column}{0.48\textwidth}
+            {\fsHead\color{accent}Bach's cadence, last fermata\par}\vspace{8pt}
+            \begin{tikzpicture}[x=1cm,y=1cm,lab/.style={anchor=east,font=\fsBody,inner sep=0pt},val/.style={anchor=west,font=\fsBody,inner sep=2pt}]
+                \foreach \r/\n/\v/\c in {0/Guess/84/nord3,1/Hidden Markov/81/nord3,2/Projection/79/nord12,3/Walk/71/accent,4/DeepBach/37/nord3} {
+                    \node[lab] at (2.3,-\r*0.6-0.17) {\n};
+                    \fill[\c] (2.45,-\r*0.6) rectangle ++(\v*0.036,-0.34);
+                    \node[val] at (2.45+\v*0.036,-\r*0.6-0.17) {\v\%};}
+            \end{tikzpicture}\par
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            {\fsHead\color{accent}Bach's chord, at the beats\par}\vspace{8pt}
             \begin{tikzpicture}[x=1cm,y=1cm,lab/.style={anchor=east,font=\fsBody,inner sep=0pt},val/.style={anchor=west,font=\fsBody,inner sep=2pt}]
                 \foreach \r/\n/\v/\c in {0/Hidden Markov/58/nord3,1/Walk/47/accent,2/Guess/45/nord3,3/Projection/37.3/nord12,4/DeepBach/32.5/nord3} {
                     \node[lab] at (2.3,-\r*0.6-0.17) {\n};
                     \fill[\c] (2.45,-\r*0.6) rectangle ++(\v*0.036,-0.34);
                     \node[val] at (2.45+\v*0.036,-\r*0.6-0.17) {\v\%};}
-            \end{tikzpicture}\par\vspace{8pt}
-            {\fsBody\color{nord3}\raggedright Root and quality of Bach's chord, at 8,047 beats\par}
-        \end{column}
-        \begin{column}{0.52\textwidth}
-            \defn{Guess}{The most common chord of the development chorales for the soprano's pitch class. Each difference is significant (Holm, four tests)}
-            \defn{Copying}{Bach's own lower voices in 12\% of the cells, DeepBach 6\%, the hidden Markov model 20.5\%. Nothing in the walk limits it; part is coincidence, with no chance level}
+            \end{tikzpicture}\par
         \end{column}
     \end{columns}
+    \vspace{12pt}
+    {\fsBody\color{nord3}\raggedright Guess: Bach's most common cadence, or his most common chord for the soprano's note. The walk also copies Bach's own lower voices in 12\% of the cells\par}
 \end{frame}
 
 % V-D of the report, Table IV: the basic errors; bold and marks as in the report.
@@ -161,7 +114,7 @@
     \begin{tikzpicture}[x=1cm,y=1cm,fq/.style={anchor=base west,font=\fsLead,text=nord6,inner sep=0pt},
         fc/.style={anchor=base west,font=\fsLead,text=nord6,inner sep=0pt}]
         \path (0,0) (12.98,0);
-        \fill[nord1] (0.000,0) rectangle ++(1.6,-1.6);
+        \path[tile] (0.000,0) rectangle ++(1.6,-1.6);
         \begin{scope}[shift={(0.800,0)},scale=0.8889]
             \foreach \dx in {-0.6,-0.3} \foreach \y in {-0.45,-0.75,-1.05,-1.35} \fill[nord6] (\dx,\y) circle (0.07);
             \foreach \dx in {0.3,0.6} \foreach \y in {-0.45,-0.75,-1.05,-1.35} \fill[nord4!60!nord1] (\dx,\y) circle (0.07);
@@ -181,8 +134,31 @@
 
 \section{Pairs}
 
+% IV-B of the report, the third system, slimmed: a window and the clique of its pairs, on two squares of nord1 as in Three Questions,
+% the pairs in the orange that marks them in every figure. The admission by pairs is the premise of Where the Gain Comes From.
+\begin{frame}{The Pairwise Projection}
+    \vspace*{14pt}  % the block centred between the head and the foot
+    \lead{The walk with every window replaced by the pairs of its notes}
+    \vspace{10pt}
+    {\centering
+    \begin{tikzpicture}[x=1cm,y=1cm,scale=1.4]
+        \path[tile] (0,0) rectangle ++(1.6,-1.6);
+        \path[tile] (2.4,0) rectangle ++(1.6,-1.6);
+        \draw[draw=nord6,line width=1pt,fill=nord6,fill opacity=0.15,rounded corners=4.5pt] (0.38,-0.38) rectangle (1.22,-1.22);
+        \foreach \x/\y in {0.55/-0.55,1.05/-0.55,0.55/-1.05,1.05/-1.05} \fill[nord6] (\x,\y) circle (0.075);
+        \draw[-{Stealth[length=6pt]},nord3,line width=1pt] (1.75,-0.8) -- (2.25,-0.8);
+        \foreach \a/\b in {2.95/-0.55,3.45/-0.55,2.95/-1.05,3.45/-1.05} \foreach \c/\d in {2.95/-0.55,3.45/-0.55,2.95/-1.05,3.45/-1.05} \draw[nord12,line width=1pt] (\a,\b) -- (\c,\d);
+        \foreach \x/\y in {2.95/-0.55,3.45/-0.55,2.95/-1.05,3.45/-1.05} \fill[nord6] (\x,\y) circle (0.075);
+        \node[anchor=north,font=\fsBody,text=nord3,inner sep=0pt] at (0.8,-1.75) {a window};
+        \node[anchor=north,font=\fsBody,text=nord3,inner sep=0pt] at (3.2,-1.75) {its six pairs};
+    \end{tikzpicture}\par
+    \vspace{18pt}
+    {\fsCard Same rules and choices as the walk;\par
+    \vspace{2pt}a candidate is admitted when each of its pairs occurs in the counts\par}}
+\end{frame}
+
 % V-B of the report (Figure 4) drawn from Table III: the distance of a typical run of the walk and of its projection on each measure.
-\begin{frame}{The Projection}
+\begin{frame}{Walk Against Projection}
     \lead{Closer than its pairwise projection on five of eight measures}
     \begin{tikzpicture}[x=1cm,y=1cm,lab/.style={anchor=east,font=\fsBody,inner sep=0pt}]
         \path (0,0) (12.98,0);
@@ -196,14 +172,14 @@
             \draw[\c,line width=2pt] (4.6+\w*2.4,-\r*0.55-0.1) -- (4.6+\p*2.4,-\r*0.55-0.1);
             \fill[nord12] (4.6+\p*2.4,-\r*0.55-0.1) circle (0.09);
             \fill[accent] (4.6+\w*2.4,-\r*0.55-0.1) circle (0.09);}
-        \node[anchor=west,font=\fsNote,text=nord3,inner sep=0pt] at (7.4,-0.1) {adjusted $p = 0.0744$};
-        \node[anchor=west,font=\fsNote,text=nord3,inner sep=0pt] at (7.2,-2.85) {adjusted $p = 0.0785$};
     \end{tikzpicture}\par
     \tablenote{Distance of a typical run from Bach, in his spreads: {\color{accent}walk}, {\color{nord12}projection}. Line: walk {\color{nord14}closer}, {\color{nord11}farther}, or no significant difference (Holm, 5\%)}
 \end{frame}
 
 % VI-B of the report: the two-note walk sits between the projection and the walk, to see how much of the gain comes from the admission.
+% Said aloud if asked: the gaps (0.12 to 0.76 spreads) and the two-note walk's cadences (37.0% against 55%).
 \begin{frame}{Where the Gain Comes From}
+    \vspace*{30.25pt}  % the block centred between the head and the foot
     \lead{In part from the admission, which checks four notes at a time}
     \begin{tikzpicture}[x=1cm,y=1cm,box/.style={draw=none,fill=#1,text=nord6,font=\fsBody,minimum width=2.9cm,minimum height=0.9cm,inner sep=2pt,align=center},
         st/.style={anchor=north,font=\fsBody,text=nord0,align=center,inner sep=0pt,text width=4.9cm}]
@@ -216,15 +192,8 @@
         \node[st] at (3.97,-1.15) {+ the walk's admission\\[2pt]\textcolor{nord3}{closer on 5 of 8 measures,}\\\textcolor{nord3}{farther on none}};
         \node[st] at (9.01,-1.15) {+ windows of three notes or more\\[2pt]\textcolor{nord3}{closer on 6 of 10 outcomes,}\\\textcolor{nord3}{farther on none}};
     \end{tikzpicture}\par
-    \vspace{12pt}
-    \begin{columns}[T,onlytextwidth]
-        \begin{column}{0.47\textwidth}
-            \defn{Two-note walk}{The windows that bind at most two notes, with the admission of the walk. Closer than the projection by 0.12 to 0.76 spreads, yet Bach's cadence type at 37.0\% of the fermatas, against 55\%}
-        \end{column}
-        \begin{column}{0.47\textwidth}
-            \defn{A caution}{Two things change at once: short windows come in as long ones leave. In the mean difference the two-note walk is nearer Bach on four of eight}
-        \end{column}
-    \end{columns}
+    \vspace{14pt}
+    {\fsBody\color{nord3}\raggedright A caution: two things change at once, as short windows come in and long ones leave\par}
 \end{frame}
 
 % The closing slide of the section, as Imitation in Short.
@@ -233,7 +202,7 @@
     \vspace*{28pt}  % the block centred between the head and the foot
     \begin{tikzpicture}[x=1cm,y=1cm,fq/.style={anchor=base west,font=\fsLead,text=nord6,inner sep=0pt}]
         \path (0,0) (12.98,0);
-        \fill[nord1] (0.000,0) rectangle ++(1.6,-1.6);
+        \path[tile] (0.000,0) rectangle ++(1.6,-1.6);
         \begin{scope}[shift={(0.800,0)},scale=0.8889]
             \draw[draw=nord6,line width=0.8pt,fill=nord6,fill opacity=0.15,rounded corners=3.5pt] (-0.8,-0.54) rectangle (-0.28,-1.26);
             \foreach \x/\y in {-0.68/-0.66,-0.4/-0.66,-0.68/-1.14,-0.4/-1.14} \fill[nord6] (\x,\y) circle (0.07);

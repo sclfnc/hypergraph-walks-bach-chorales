@@ -12,13 +12,13 @@
     \vspace{14pt}
     \centering
     \begin{tikzpicture}[x=1cm,y=1cm]
-        \fill[nord1] (0,0) rectangle ++(2.2,-2.2);
+        \path[tile] (0,0) rectangle ++(2.2,-2.2);
         \node[text=nord6,inner sep=0pt,font=\fontsize{26}{26}\selectfont] at (1.1,-1.1) {\href{run:../../data/audio/listen/a.mp3}{\parbox[c][2.2cm][c]{2.2cm}{\centering\faPlay}}};
         \node[anchor=base,font=\fsLead,text=nord0,inner sep=0pt] at (1.1,-2.85) {A};
         \alt<2>{\node[anchor=base,font=\fsLead,text=accent,inner sep=0pt] at (1.1,-3.5) {Bach};}{\node[anchor=base,font=\fsLead,text opacity=0,inner sep=0pt] at (1.1,-3.5) {Bach};}
     \end{tikzpicture}\hspace{2.2cm}%
     \begin{tikzpicture}[x=1cm,y=1cm]
-        \fill[nord1] (0,0) rectangle ++(2.2,-2.2);
+        \path[tile] (0,0) rectangle ++(2.2,-2.2);
         \node[text=nord6,inner sep=0pt,font=\fontsize{26}{26}\selectfont] at (1.1,-1.1) {\href{run:../../data/audio/listen/b.mp3}{\parbox[c][2.2cm][c]{2.2cm}{\centering\faPlay}}};
         \node[anchor=base,font=\fsLead,text=nord0,inner sep=0pt] at (1.1,-2.85) {B};
         \alt<2>{\node[anchor=base,font=\fsLead,text=accent,inner sep=0pt] at (1.1,-3.5) {Walk};}{\node[anchor=base,font=\fsLead,text opacity=0,inner sep=0pt] at (1.1,-3.5) {Walk};}
@@ -35,7 +35,7 @@
     \begin{tikzpicture}[x=1cm,y=1cm,fkey/.style={anchor=base west,font=\fsLead\bfseries,inner sep=0pt},
         fq/.style={anchor=base west,font=\fsLead,text=nord6,inner sep=0pt},fa/.style={anchor=north west,font=\fsBody,text=nord4,inner sep=0pt,yshift=-5pt,align=left}]
         \path (0,0) (12.98,0);
-        \fill[nord1] (0.000,-0.300) rectangle ++(1.6,-1.6);
+        \path[tile] (0.000,-0.300) rectangle ++(1.6,-1.6);
         \begin{scope}[shift={(0.800,-0.300)},scale=0.8889]
             \foreach \dx in {-0.6,-0.3} \foreach \y in {-0.45,-0.75,-1.05,-1.35} \fill[nord6] (\dx,\y) circle (0.07);
             \foreach \dx in {0.3,0.6} \foreach \y in {-0.45,-0.75,-1.05,-1.35} \fill[nord4!60!nord1] (\dx,\y) circle (0.07);
@@ -44,7 +44,7 @@
         \node[fkey,text=qa] at (2.100,-0.600) {Imitation};
         \node[fq] at (2.100,-1.300) {Partly supported};
         \node[fa] at (2.100,-1.300) {closer than each model on some measures; a constant, closer still};
-        \fill[nord1] (0.000,-2.350) rectangle ++(1.6,-1.6);
+        \path[tile] (0.000,-2.350) rectangle ++(1.6,-1.6);
         \begin{scope}[shift={(0.800,-2.350)},scale=0.8889]
             \draw[draw=nord6,line width=0.8pt,fill=nord6,fill opacity=0.15,rounded corners=3.5pt] (-0.8,-0.54) rectangle (-0.28,-1.26);
             \foreach \x/\y in {-0.68/-0.66,-0.4/-0.66,-0.68/-1.14,-0.4/-1.14} \fill[nord6] (\x,\y) circle (0.07);
@@ -55,7 +55,7 @@
         \node[fkey,text=qb] at (2.100,-2.650) {Pairs};
         \node[fq] at (2.100,-3.350) {Supported, for this projection only};
         \node[fa] at (2.100,-3.350) {closer on five of eight; another model on pairs may do better};
-        \fill[nord1] (0.000,-4.400) rectangle ++(1.6,-1.6);
+        \path[tile] (0.000,-4.400) rectangle ++(1.6,-1.6);
         \begin{scope}[shift={(0.800,-4.400)},scale=0.8889]
             \foreach \i in {0,1,2} \foreach \j in {0,1,2} {\ifnum\i\j=12 \else \fill[nord6,rounded corners=1pt] ({-0.38*(1-\j)-0.13},{-0.52-0.38*\i+0.13}) rectangle ++(0.26,-0.26);\fi}
             \draw[qc,line width=0.8pt,rounded corners=1pt] ({0.38-0.13},{-0.52-0.38+0.13}) rectangle ++(0.26,-0.26);

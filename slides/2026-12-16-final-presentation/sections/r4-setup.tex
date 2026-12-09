@@ -1,11 +1,12 @@
 % !TeX root = ../talk.tex
 
-% Section IV of the report: folds by tune, development chorales and test melodies; the four systems and the projection; the eight measures
-% (Table I) and the cadence types.
+% Section IV of the report: folds by tune, development chorales and test melodies; the four systems; the eight measures (Table I) and
+% the cadence type. The projection is explained at the start of Pairs, where its result comes.
 \section{Experimental Setup}
 
 % IV-A of the report: folds by tune, development chorales, test melodies, and the leak it declares.
 \begin{frame}{Training and Test}
+    \vspace*{20.75pt}  % the block centred between the head and the foot
     \lead{Each melody is harmonised without the fold of its tune \cite{kohavi1995}}
     \vspace{2pt}
     {\centering
@@ -19,16 +20,14 @@
     \end{tikzpicture}\par}
     \vspace{4pt}
     \begin{columns}[T,onlytextwidth]
-        \begin{column}{0.51\textwidth}
-            \defn{Tune}{An entry of Zahn's catalogue \cite{zahn1889, dahn2021}; shared tunes or pieces make 178 groups}
-            \defn{Folds}{Balanced by notes and mode, filled from the largest group, with no randomness}
+        \begin{column}{0.47\textwidth}
+            \defn{Folds}{By tune, an entry of Zahn's catalogue \cite{zahn1889, dahn2021}: 178 groups, balanced by notes and mode}
         \end{column}
-        \begin{column}{0.45\textwidth}
-            \defn{Development}{109 chorales with no tune of the test: the model's choices were set on them}
-            \defn{Test}{136 of the 153 melodies of \cite{allan2004}: in 4/4, with no development tune}
+        \begin{column}{0.47\textwidth}
+            \defn{Test}{136 of the 153 melodies of \cite{allan2004}, in 4/4; the model's choices were set on 109 chorales with no test tune}
         \end{column}
     \end{columns}
-    {\fsNote\color{nord3}\raggedright A small leak: two lists of candidates read the held-out fold too; in 24 of 217,800 lower-voice cells (0.011\%) the voice sings a pitch that no other fold holds for it\par}
+    {\fsNote\color{nord3}\raggedright A small leak: in 24 of 217,800 lower-voice cells (0.011\%), a pitch that only the held-out fold holds\par}
 \end{frame}
 
 % IV-B of the report: the four systems as the four columns of The Literature, each on a square of nord1, 1.6 cm: the walk as in The Proposal,
@@ -40,7 +39,7 @@
     \begin{tikzpicture}[x=1cm,y=1cm,fname/.style={anchor=north,align=center,font=\fsHead,text=nord0,inner sep=0pt},
         ftext/.style={anchor=north,align=center,font=\fsBody,text=nord3,inner sep=0pt},link/.style={draw=nord6,line width=0.8pt}]
         \path (0,0) (12.98,0);
-        \foreach \x in {1.5,4.827,8.154,11.481} \fill[nord1] (\x-0.8,0) rectangle ++(1.6,-1.6);
+        \foreach \x in {1.5,4.827,8.154,11.481} \path[tile] (\x-0.8,0) rectangle ++(1.6,-1.6);
         \begin{scope}[shift={(1.5,0)},scale=0.8889]
             \foreach \dx in {-0.45,0,0.45} {\fill[accent!70!nord6] (\dx,-0.45) circle (0.075); \foreach \y in {-0.75,-1.05,-1.35} \fill[nord3] (\dx,\y) circle (0.055);}
             \foreach \dx in {-0.45,0} \foreach \y in {-0.75,-1.05,-1.35} \fill[nord6] (\dx,\y) circle (0.075);
@@ -66,38 +65,10 @@
     \vspace{2pt}DeepBach probably trained on nearly every tune of the corpus, which may help it\par}
 \end{frame}
 
-% IV-B of the report, the third system: a window and the clique of its pairs, on two squares of nord1 as in Three Questions, the pairs in
-% the orange that marks them in every figure; then how a pair votes, admits and is counted.
-\begin{frame}{The Pairwise Projection}
-    \lead{The walk with every window replaced by the pairs of its notes}
-    \begin{columns}[T,onlytextwidth]
-        \begin{column}{0.36\textwidth}
-            \centering
-            \begin{tikzpicture}[x=1cm,y=1cm]
-                \fill[nord1] (0,0) rectangle ++(1.6,-1.6);
-                \fill[nord1] (2.4,0) rectangle ++(1.6,-1.6);
-                \draw[draw=nord6,line width=0.8pt,fill=nord6,fill opacity=0.15,rounded corners=3.5pt] (0.38,-0.38) rectangle (1.22,-1.22);
-                \foreach \x/\y in {0.55/-0.55,1.05/-0.55,0.55/-1.05,1.05/-1.05} \fill[nord6] (\x,\y) circle (0.075);
-                \draw[-{Stealth[length=5pt]},nord3,line width=0.9pt] (1.75,-0.8) -- (2.25,-0.8);
-                \foreach \a/\b in {2.95/-0.55,3.45/-0.55,2.95/-1.05,3.45/-1.05} \foreach \c/\d in {2.95/-0.55,3.45/-0.55,2.95/-1.05,3.45/-1.05} \draw[nord12,line width=0.8pt] (\a,\b) -- (\c,\d);
-                \foreach \x/\y in {2.95/-0.55,3.45/-0.55,2.95/-1.05,3.45/-1.05} \fill[nord6] (\x,\y) circle (0.075);
-                \node[anchor=north,font=\fsBody,text=nord3,inner sep=0pt] at (0.8,-1.8) {a window};
-                \node[anchor=north,font=\fsBody,text=nord3,inner sep=0pt] at (3.2,-1.8) {its six pairs};
-            \end{tikzpicture}\par\vspace{14pt}
-            {\fsBody\raggedright It keeps the rules and choices of the walk. In pass 2, 162 kinds of pair vote, against 39 kinds of window\par}
-        \end{column}
-        \begin{column}{0.58\textwidth}
-            \defn{Vote}{A pair scores the candidates as a window does, when at least one of its notes is being decided and the other is known or decided with it}
-            \defn{Admission}{A candidate is admitted when each pair that it sets occurs in the counts}
-            \defn{Class}{The two voices with their cells or beats, the lower pitch with its octave and the interval; in pass 2 also the attacks and the fermata flags. In pass 1 the flags and the bar position are levels, as in the walk}
-        \end{column}
-    \end{columns}
-\end{frame}
-
-% IV-C of the report, Table I: the eight measures, at the size of body text; the note keeps what none of them reads.
-\begin{frame}{Eight Measures}
-    \lead{Eight shares of voice leading, rhythm and texture}
-    \vspace{2pt}
+% IV-C of the report: Table I, the eight shares, and the ninth measure, the cadence type, in one table at the size of body text;
+% the note keeps what none of the eight reads. The limit of the cadence type (it ignores the scale degree) is said aloud.
+\begin{frame}{Nine Measures}
+    \vspace*{-2pt}  % the block centred between the head and the foot
     {\fsBody\renewcommand\arraystretch{1.25}\setlength\tabcolsep{6pt}
     \begin{tabular}{@{}>{\color{accent}\bfseries}l>{\raggedright\arraybackslash}p{250pt}@{}}
         \color{nord0}Measure & \bfseries Share of \\
@@ -110,38 +81,11 @@
         Voice crossing & cells with a voice above its upper neighbour \\
         Wide spacing & beats with soprano--alto or alto--tenor over 12 semitones \\
         Eighth notes & notes of the lower voices that are eighths \\
+        \midrule
+        Cadence type & not a share: the mix of cadence types at the fermatas, against Bach's, by total variation; chords by \cite{pardo2002} \\
     \end{tabular}\par}
     \vspace{8pt}
-    {\fsBody\color{nord3}\raggedright Only the music each system writes is compared, each measure as a share on one melody. None reads the chords, and none counts the parallels, on which the ban acts directly\par}
-\end{frame}
-
-% IV-C of the report, the ninth measure: the cadence type as 5 root moves x 3 qualities x 2 basses, plus a final chord without a label,
-% then the cadence TV. The chord names are examples in C major.
-\begin{frame}{Cadence Types}
-    \lead{The ninth measure: Bach's cadence types against a system's}
-    \vspace{2pt}
-    {\centering
-    \begin{tikzpicture}[x=1cm,y=1cm,fnum/.style={anchor=base,font=\fontsize{22pt}{24pt}\selectfont\bfseries,text=nord0,inner sep=0pt},
-        flab/.style={anchor=north,font=\fsBody,text=nord3,inner sep=0pt,align=center},fop/.style={anchor=base,font=\fontsize{18pt}{20pt}\selectfont,text=nord3,inner sep=0pt}]
-        \path (0,0) (12.98,0);
-        \node[fnum] at (1.6,0) {5};    \node[flab] at (1.6,-0.3) {root moves};
-        \node[fop] at (3.25,0) {$\times$};
-        \node[fnum] at (4.9,0) {3};    \node[flab] at (4.9,-0.3) {final chord major,\\minor or diminished};
-        \node[fop] at (6.55,0) {$\times$};
-        \node[fnum] at (8.2,0) {2};    \node[flab] at (8.2,-0.3) {bass on\\the root or not};
-        \node[fop] at (9.75,0) {$=$};
-        \node[fnum,text=accent] at (11.3,0) {30};  \node[flab] at (11.3,-0.3) {types, and a 31st\\with no chord label};
-    \end{tikzpicture}\par}
-    \vspace{8pt}
-    \begin{columns}[T,onlytextwidth]
-        \begin{column}{0.47\textwidth}
-            \defn{Root moves}{To the final chord, on the arrival beat, from the last other root within four beats: down a fifth (authentic, G--C), up a fifth (plagal, F--C), up a whole tone (deceptive, G--A), any other move, or no other root}
-        \end{column}
-        \begin{column}{0.47\textwidth}
-            \defn{Cadence TV}{The total variation distance between the two mixes at the same fermatas, over all melodies; chords by a template labeller \cite{pardo2002}}
-            \defn{A limit}{The type ignores the scale degree: tonic and dominant closes can share it}
-        \end{column}
-    \end{columns}
+    {\fsBody\color{nord3}\raggedright None of the eight shares reads the chords, and none counts the parallels, on which the ban acts directly\par}
 \end{frame}
 
 % The closing slide of the section, as The Dataset in Short: three icon squares over the test melodies, the systems and the measures.
@@ -152,7 +96,7 @@
         flab/.style={anchor=base,font=\fsLead,text=nord4,inner sep=0pt}]
         \path (0,0) (12.98,0);
         \foreach \x/\icon in {2/\faMusic,6.49/\faCogs,10.98/\faRuler} {
-            \fill[nord1] (\x-0.8,2.65) rectangle ++(1.6,-1.6);
+            \path[tile] (\x-0.8,2.65) rectangle ++(1.6,-1.6);
             \node[text=nord6,inner sep=0pt,font=\fontsize{22}{22}\selectfont] at (\x,1.85) {\icon};}
         \node[fnum] at (2,0) {136};     \node[flab] at (2,-0.85) {test melodies};
         \node[fnum] at (6.49,0) {4};    \node[flab] at (6.49,-0.85) {systems};

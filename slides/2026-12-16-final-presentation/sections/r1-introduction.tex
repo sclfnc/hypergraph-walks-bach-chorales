@@ -57,7 +57,7 @@
     \begin{tikzpicture}[x=1cm,y=1cm,fname/.style={anchor=north,align=center,font=\fsHead,text=nord0,inner sep=0pt},
         frefs/.style={anchor=north,font=\fsBody,text=nord3,inner sep=0pt}]
         \path (0,0) (12.98,0);  % the width of the body, so that the columns sit on its margins
-        \foreach \x in {1.5,4.827,8.154,11.481} \fill[nord1] (\x-0.8,0) rectangle ++(1.6,-1.6);
+        \foreach \x in {1.5,4.827,8.154,11.481} \path[tile] (\x-0.8,0) rectangle ++(1.6,-1.6);
         \symgrammar{1.5}{-0.8}{0.656}
         \node[text=nord6,inner sep=0pt,font=\fontsize{20.8}{20.8}\selectfont] at (4.827,-0.8) {\faDna};
         \symnn{8.154}{-0.8}{0.656}
@@ -81,7 +81,7 @@
         \path (0,0) (12.98,0);  % the width of the body, so that the columns sit on its margins
         \foreach \x in {2,6.49,10.98} {
             \begin{scope}[shift={(\x,0)},scale=0.8889]
-                \fill[nord1] (-0.9,0) rectangle (0.9,-1.8);
+                \path[tile] (-0.9,0) rectangle (0.9,-1.8);
                 \foreach \dx in {-0.45,0,0.45} \foreach \y in {-0.45,-0.75,-1.05,-1.35} \fill[nord3] (\dx,\y) circle (0.055);
             \end{scope}}
         \begin{scope}[shift={(2,0)},scale=0.8889]
@@ -117,7 +117,7 @@
         ftext/.style={anchor=north,align=center,font=\fsBody,text=nord3,inner sep=0pt},link/.style={draw=nord6,line width=0.8pt},
         hull/.style={draw=nord6,line width=0.8pt,fill=nord6,fill opacity=0.15,rounded corners=3.5pt}]
         \path (0,0) (12.98,0);  % the width of the body, so that the columns sit on its margins
-        \foreach \x in {2,6.49,10.98} \fill[nord1] (\x-0.8,0) rectangle ++(1.6,-1.6);
+        \foreach \x in {2,6.49,10.98} \path[tile] (\x-0.8,0) rectangle ++(1.6,-1.6);
         \foreach \x/\y in {2.95/6.49,7.44/10.98} \draw[-{Stealth[length=5pt]},nord3,line width=0.9pt] (\x+0.15,-0.8) -- (\y-0.95-0.15,-0.8);
         \begin{scope}[shift={(2,0)},scale=0.8889]     % the hyperedge: two voices at two moments
             \foreach \dx in {-0.45,0,0.45} \foreach \y in {-0.45,-0.75,-1.05,-1.35} \fill[nord3] (\dx,\y) circle (0.055);
@@ -155,7 +155,7 @@
     \begin{tikzpicture}[x=1cm,y=1cm,fkey/.style={anchor=base west,font=\fsLead\bfseries,inner sep=0pt},
         fq/.style={anchor=base west,font=\fsLead,text=nord6,inner sep=0pt},fa/.style={anchor=north west,font=\fsBody,text=nord4,inner sep=0pt,yshift=-5pt}]
         \path (0,0) (12.98,0);
-        \fill[nord1] (0.000,-0.300) rectangle ++(1.6,-1.6);
+        \path[tile] (0.000,-0.300) rectangle ++(1.6,-1.6);
         \begin{scope}[shift={(0.800,-0.300)},scale=0.8889]
             \foreach \dx in {-0.6,-0.3} \foreach \y in {-0.45,-0.75,-1.05,-1.35} \fill[nord6] (\dx,\y) circle (0.07);
             \foreach \dx in {0.3,0.6} \foreach \y in {-0.45,-0.75,-1.05,-1.35} \fill[nord4!60!nord1] (\dx,\y) circle (0.07);
@@ -164,7 +164,7 @@
         \node[fkey,text=qa] at (2.100,-0.600) {Imitation};
         \node[fq] at (2.100,-1.300) {Does the walk imitate Bach's harmonisation?};
         \node[fa] at (2.100,-1.300) {against a hidden Markov model \cite{allan2004} and DeepBach \cite{hadjeres2017}};
-        \fill[nord1] (0.000,-2.500) rectangle ++(1.6,-1.6);
+        \path[tile] (0.000,-2.500) rectangle ++(1.6,-1.6);
         \begin{scope}[shift={(0.800,-2.500)},scale=0.8889]
             \draw[draw=nord6,line width=0.8pt,fill=nord6,fill opacity=0.15,rounded corners=3.5pt] (-0.8,-0.54) rectangle (-0.28,-1.26);
             \foreach \x/\y in {-0.68/-0.66,-0.4/-0.66,-0.68/-1.14,-0.4/-1.14} \fill[nord6] (\x,\y) circle (0.07);
@@ -175,7 +175,7 @@
         \node[fkey,text=qb] at (2.100,-2.800) {Pairs};
         \node[fq] at (2.100,-3.500) {Do its windows do better than their pairs of notes?};
         \node[fa] at (2.100,-3.500) {against the same walk with each window replaced by its pairs of notes};
-        \fill[nord1] (0.000,-4.700) rectangle ++(1.6,-1.6);
+        \path[tile] (0.000,-4.700) rectangle ++(1.6,-1.6);
         \begin{scope}[shift={(0.800,-4.700)},scale=0.8889]
             \foreach \i in {0,1,2} \foreach \j in {0,1,2} {\ifnum\i\j=12 \else \fill[nord6,rounded corners=1pt] ({-0.38*(1-\j)-0.13},{-0.52-0.38*\i+0.13}) rectangle ++(0.26,-0.26);\fi}
             \draw[qc,line width=0.8pt,rounded corners=1pt] ({0.38-0.13},{-0.52-0.38+0.13}) rectangle ++(0.26,-0.26);

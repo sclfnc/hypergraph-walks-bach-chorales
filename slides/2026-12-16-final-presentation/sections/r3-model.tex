@@ -17,7 +17,7 @@
     \begin{tikzpicture}[x=1cm,y=1cm,fname/.style={anchor=north,font=\fsHead,text=nord0,inner sep=0pt},
         ftext/.style={anchor=north,align=center,font=\fsBody,text=nord3,inner sep=0pt}]
         \path (0,0) (12.98,0);  % the width of the body, so that the columns sit on its margins
-        \foreach \x in {2,6.49,10.98} \fill[nord1] (\x-0.8,0) rectangle ++(1.6,-1.6);
+        \foreach \x in {2,6.49,10.98} \path[tile] (\x-0.8,0) rectangle ++(1.6,-1.6);
         \begin{scope}[shift={(2,0)},scale=0.8889]     % four voices, all sung: four rows of dots
             \foreach \dx in {-0.45,0,0.45} \foreach \y in {-0.45,-0.75,-1.05,-1.35} \fill[nord6] (\dx,\y) circle (0.075);
         \end{scope}
@@ -84,147 +84,62 @@
         \end{tikzpicture}}\par
 \end{frame}
 
-% One bar of the grid and the next downbeat, four voices by 17 cells: the soprano is given; pass 1 writes the beats, pass 2 the spans between them.
+% The algorithm in plain words, on one slide: the nine rules of Figure 2 of the report in seven steps in the order they act; the rule
+% numbers stay in the source (third argument of \wstep), not on the slide. On the right, one bar of the grid and the next downbeat,
+% four voices by 17 cells (the soprano is given; pass 1 writes the beats, pass 2 the spans between them).
+\newcommand\wstep[3]{\noindent\makebox[16pt][l]{\color{accent}#1}\parbox[t]{\dimexpr\textwidth-16pt\relax}{\raggedright #2}\par\vspace{5pt}}
 \begin{frame}{The Walk}
-    \lead{Given the soprano, two passes write the lower voices}
-    \vspace{2pt}
-    \begin{tikzpicture}[x=1cm,y=1cm,
-        given/.style={fill=accent},new/.style={fill=nord0},old/.style={fill=nord3!45},none/.style={fill=nord4}]
-        \path (0,0) (12.98,0);
-        \foreach \v/\n in {0/Soprano,1/Alto,2/Tenor,3/Bass} \node[anchor=east,font=\fsBody,text=nord3,inner sep=0pt] at (1.2,-\v*0.37) {\n};
-        \foreach \x/\p in {1.5/1,8.1/2} {
+    \vspace*{18.5pt}  % the block centred between the head and the foot
+    \lead{Given the soprano, the walk writes the lower voices \cite{carletti2020}}
+    \vspace{4pt}
+    \begin{minipage}[c]{222pt}
+    \footnotesize
+    \wstep{1}{The beats first, then the notes between them}{(1)}
+    \wstep{2}{One or two voices at a time, the surest group first}{(2, 8)}
+    \wstep{3}{A beat not joined to the next holds its notes}{(9)}
+    \wstep{4}{Each voice proposes notes; only moves seen in Bach stay, no parallel fifths or octaves \cite{fux1725}}{(3, 4)}
+    \wstep{5}{Nearby windows vote, the surer weigh more \cite{pearce2005}; at a beat, only those with the soprano}{(5, 6)}
+    \wstep{6}{After a leap, a voice tends to turn back \cite{vonhippel2000}}{(7)}
+    \wstep{7}{At a cadence, the most likely note; elsewhere, a draw}{(8)}
+    \end{minipage}\hfill
+    \begin{minipage}[c]{132pt}
+    \begin{tikzpicture}[x=1cm,y=1cm]
+        \foreach \p/\y/\t in {1/0/Pass 1: the beats,2/-2.5/Pass 2: the spans} {
+            \node[anchor=south west,font=\footnotesize,inner sep=0pt] at (0.95,\y+0.32) {\t};
+            \foreach \v/\n in {0/S,1/A,2/T,3/B} \node[anchor=east,font=\footnotesize,text=nord3,inner sep=0pt] at (0.8,\y-\v*0.38) {\n};
             \foreach \c in {0,...,16} {
-                \fill[accent] (\x+\c*0.3,0) circle (0.065);
+                \fill[accent] (1+\c*0.22,\y) circle (0.05);
                 \foreach \v in {1,2,3} {
                     \pgfmathtruncatemacro\beat{mod(\c,4)==0}
                     \ifnum\p=1
-                        \ifnum\beat=1 \fill[nord0] (\x+\c*0.3,-\v*0.37) circle (0.065);
-                        \else \fill[nord4] (\x+\c*0.3,-\v*0.37) circle (0.03); \fi
+                        \ifnum\beat=1 \fill[nord0] (1+\c*0.22,\y-\v*0.38) circle (0.05);
+                        \else \fill[nord4] (1+\c*0.22,\y-\v*0.38) circle (0.025); \fi
                     \else
-                        \ifnum\beat=1 \fill[nord3!45] (\x+\c*0.3,-\v*0.37) circle (0.065);
-                        \else \fill[nord0] (\x+\c*0.3,-\v*0.37) circle (0.065); \fi
+                        \ifnum\beat=1 \fill[nord3!45] (1+\c*0.22,\y-\v*0.38) circle (0.05);
+                        \else \fill[nord0] (1+\c*0.22,\y-\v*0.38) circle (0.05); \fi
                     \fi}}}
-        \node[anchor=north,font=\fsBody,inner sep=0pt] at (1.5+2.4,-1.4) {Pass 1: the beats};
-        \node[anchor=north,font=\fsBody,inner sep=0pt] at (8.1+2.4,-1.4) {Pass 2: the spans, beat to beat};
-        \draw[nord3,line width=0.6pt] (8.1+1.2,0.2) -- ++(0,0.08) -- ++(1.2,0) node[midway,above,font=\fsBody,text=nord3,inner sep=2pt] {a span} -- ++(0,-0.08);
-    \end{tikzpicture}\par
-    \vspace{10pt}
-    \begin{points}
-        \item At each beat or span, every group of one or two unwritten voices is scored; the group with the lowest entropy is written first
-        \item At the two cadence beats, the arrival beat of a fermata and the beat before, the walk writes the most probable value; elsewhere, a draw
-        \item A random walk on a hypergraph jumps from node to node \cite{carletti2020}; this one adds one or two voices at a time to the notes already written
-    \end{points}
+    \end{tikzpicture}
+    \end{minipage}\par
 \end{frame}
 
-% Rules 3 and 4 of Figure 2 of the report, where they act: on the candidates of a group.
-\begin{frame}{Candidates}
-    \lead{Each voice proposes candidates; two rules filter them}
-    \begin{columns}[T,onlytextwidth]
-        \begin{column}{0.47\textwidth}
-            \defn{Pass 1}{The pitches the voice sings, and a rest}
-            \defn{Pass 2}{A pattern of the span: the three inner pitches and the attacks on cells 1 to 4. From the counts: same move and left state $\to$ any the voice can sing $\to$ the left pitch held}
-            \defn{Pair}{Each combination of its voices' admitted candidates; admission tests only the move between them}
-        \end{column}
-        \begin{column}{0.47\textwidth}
-            \defn{(3) Admission}{Only the candidates whose moves with the written notes occur in the counts, at the first level that keeps any: exact pitches $\to$ no octave $\to$ in a span, any lowest note $\to$ every candidate}
-            \defn{(4) Ban on parallels}{In a span, no candidate that makes a parallel fifth or octave; if every candidate makes one, all stay \cite{fux1725}}
-        \end{column}
-    \end{columns}
-\end{frame}
-
-% Method C (Moffat 1990) as the code computes it (probs in harmoniser.py): from the uniform, one level at a time, the coarsest first;
-% pass 1 nests every bar position, this one and the fermata flags (rule 6), pass 2 has one level. The example is an illustration.
-\begin{frame}{Method C}
-    \lead{Method C turns the counts of a window into probabilities \cite{moffat1990}}
-    \vspace{2pt}
-    {\centering\fsLead $\displaystyle p(c) \;\gets\; \frac{n_c + r\,p(c)}{t + r}$\par}
-    \vspace{4pt}
-    {\centering\fsBody $n_c$: the count of candidate $c$ at this level; $t$: their sum; $r$: the candidates with a count\par}
-    \vspace{12pt}
-    \begin{columns}[T,onlytextwidth]
-        \begin{column}{0.46\textwidth}
-            {\fsHead\color{accent}Pass 2: one level\par}\vspace{4pt}
-            \begin{tikzpicture}[x=1cm,y=1cm]
-                \foreach \i/\n/\p in {0/6/0.67,1/2/0.27,2/0/0.07} {\pgfmathsetmacro\xx{\i*1.5}
-                    \fill[accent] (\xx,0) rectangle ++(0.8,\p*1.6);
-                    \node[anchor=south,font=\fsBody,inner sep=2pt] at (\xx+0.4,\p*1.6) {\p};
-                    \node[anchor=north,font=\fsBody,inner sep=3pt] at (\xx+0.4,0) {count \n};}
-                \draw[nord3] (-0.2,0) -- (4,0);
-            \end{tikzpicture}\par\vspace{2pt}
-            {\fsBody\raggedright From the uniform, with $t=8$ and $r=2$: the unseen candidate keeps 0.07\par}
-        \end{column}
-        \begin{column}{0.48\textwidth}
-            {\fsHead\color{accent}(6) Levels at a beat, in pass 1\par}\vspace{4pt}
-            {\fsBody\raggedright The uniform $\to$ every bar position $\to$ this bar position $\to$ these fermata flags\par\vspace{6pt}
-            The fermata level pools all bar positions: a window without a fermata uses its bar position only through the share $r/(t+r)$ that this level leaves\par}
-        \end{column}
-    \end{columns}
-\end{frame}
-
-% Rule 5 and the vote of Figure 2 of the report: Pearce's geometric mean, each window weighted by H_max / H (pearce in harmoniser.py).
-\begin{frame}{The Vote}
-    \lead{The windows vote, each weighted by how certain it is}
-    \vspace{2pt}
-    {\centering\fsLead $\displaystyle P_g(c) \;\propto\; \prod_{w} p_w(c)^{a_w}, \qquad a_w \propto \frac{H_{\text{max}}}{H(p_w)}, \qquad \sum_w a_w = 1$\par}
-    \vspace{4pt}
-    {\centering\fsBody $p_w$: method C on window $w$; $H$: its entropy; $H_{\text{max}}$: the log of the number of candidates\par}
-    \vspace{12pt}
-    \begin{columns}[T,onlytextwidth]
-        \begin{column}{0.47\textwidth}
-            \defn{(5) Pass 1, at a beat}{Only the 6 sets of voices that hold the soprano: at the beat alone, with the beat before or with the next; 18 kinds}
-            \defn{Pass 2}{All 13 sets, over the span and the three cells at each end: 39 kinds}
-        \end{column}
-        \begin{column}{0.47\textwidth}
-            \defn{A geometric mean \cite{pearce2005}}{A certain window, of low entropy, weighs more; one that gives a candidate almost nothing lowers it for the group}
-            \defn{Abstention}{A window whose counts hold no candidate drops the octave, then abstains}
-        \end{column}
-    \end{columns}
-\end{frame}
-
-% Rule 7 of Figure 2 of the report (item 16 of harmoniser.py): the ratio, its contexts, where it acts, and the limit the report declares.
-\begin{frame}{Register Memory}
-    \lead{(7) After a leap, each voice tends to turn back \cite{vonhippel2000}}
-    \begin{columns}[T,onlytextwidth]
-        \begin{column}{0.40\textwidth}
-            \centering
-            \begin{tikzpicture}[x=1cm,y=1cm]
-                \fill[nord4!60] (0,0) rectangle (4.4,2.6);
-                \draw[nord3,dashed] (0,2.6) -- (4.4,2.6) node[pos=0,anchor=south west,font=\fsBody,text=nord3,inner sep=2pt] {highest so far};
-                \draw[nord3,dashed] (0,0) -- (4.4,0) node[pos=1,anchor=north east,font=\fsBody,text=nord3,inner sep=2pt] {lowest so far};
-                \draw[nord0,line width=0.8pt] (0.3,2.6) -- (0.9,1.3) -- (1.5,0) -- (2.1,2.1);
-                \foreach \x/\y in {0.3/2.6,0.9/1.3,1.5/0,2.1/2.1} \fill[nord0] (\x,\y) circle (0.08);
-                \draw[-{Stealth},accent,line width=1.6pt] (2.2,2.0) -- (3.3,1.1);
-                \draw[-{Stealth},nord3!60,line width=0.6pt] (2.2,2.15) -- (3.3,2.45);
-                \draw[nord3,{Stealth}-{Stealth}] (3.7,2.1) -- (3.7,2.6);
-                \node[anchor=west,font=\fsBody,text=nord3,inner sep=2pt] at (3.75,2.35) {room};
-            \end{tikzpicture}\par\vspace{16pt}
-            {\fsBody\color{nord3}\raggedright The study uses vocal melodies; its account is not tested here on the lower voices\par}
-        \end{column}
-        \begin{column}{0.56\textwidth}
-            \defn{A ratio}{Each candidate's probability is multiplied by $P(\text{move}\mid\text{last move, room})\,/\,P(\text{move}\mid\text{voice})$, both by method C}
-            \defn{Contexts}{The last move: 8 classes by direction and size, plus one for no move yet. The room above and below the last pitch: 6 bins each}
-            \defn{Where}{At a beat joined to the previous one, outside the cadence beats; not for a voice that rested at the previous beat, nor for a group with one candidate}
-        \end{column}
-    \end{columns}
-\end{frame}
-
-% The closing slide of the section: the nine rules of Figure 2 of the report, in the order they act; in accent the two taken from sources.
+% The closing slide of the section, as The Setup in Short: the model stated without the music, in three steps (parts on a grid,
+% windows counted as classes, a walk that draws the missing parts from the counts within the rules of a style), and the idea that
+% the same steps could fit other data; an idea, not tested here.
 \begin{frame}{The Model in Short}
     \darkground\centering
-    \vspace*{3.5pt}  % the block centred between the head and the foot
-    \begin{tikzpicture}[x=1cm,y=1cm,num/.style={font=\fontsize{20pt}{22pt}\selectfont\bfseries,text=nord6,inner sep=0pt},
-        nm/.style={anchor=west,font=\fsBody,text=nord6,text width=2.6cm,align=left,inner sep=0pt}]
+    \vspace*{10.25pt}  % the block centred between the head and the foot
+    \begin{tikzpicture}[x=1cm,y=1cm,fkey/.style={anchor=base,font=\fsLead,text=nord6,inner sep=0pt},
+        flab/.style={anchor=north,font=\fsBody,text=nord4,inner sep=0pt,align=center}]
         \path (0,0) (12.98,0);
-        \foreach \i/\n/\src in {1/Passes/0,2/Groups/0,3/Admission/0,4/Ban on parallels \cite{fux1725}/1,5/Windows that hold the soprano/0,
-                6/Bar-position and fermata levels/0,7/Register memory \cite{vonhippel2000}/1,8/{Lowest-entropy\\order, most\\probable value}/0,9/Holding/0} {
-            \pgfmathsetmacro\cx{mod(\i-1,3)*4.4}
-            \pgfmathsetmacro\cy{-floor((\i-1)/3)*1.75}
-            \ifnum\src=1 \fill[accent] (\cx,\cy) rectangle ++(1.3,-1.3); \else \fill[nord1] (\cx,\cy) rectangle ++(1.3,-1.3); \fi
-            \node[num] at (\cx+0.65,\cy-0.65) {\i};
-            \node[nm] at (\cx+1.55,\cy-0.65) {\n};}
+        \foreach \x/\icon in {2/\faTh,6.49/\faProjectDiagram,10.98/\faRandom} {
+            \path[tile] (\x-0.8,2.65) rectangle ++(1.6,-1.6);
+            \node[text=nord6,inner sep=0pt,font=\fontsize{22}{22}\selectfont] at (\x,1.85) {\icon};}
+        \node[fkey] at (2,0.2) {Parts on a grid};      \node[flab] at (2,-0.15) {a corpus of parallel parts};
+        \node[fkey] at (6.49,0.2) {Counted windows};   \node[flab] at (6.49,-0.15) {each window a class,\\coarser when rare};
+        \node[fkey] at (10.98,0.2) {A walk};           \node[flab] at (10.98,-0.15) {draws the missing parts\\from the counts,\\within rules};
     \end{tikzpicture}\par
-    \vspace{18pt}
-    {\fsLead Rules 4 and 7 come from sources on the style;\par}
+    \vspace{30pt}
+    {\fsLead Bach is one corpus: other parts on a shared grid\par}
     \vspace{2pt}
-    {\fsLead every probability comes from the counts\par}
+    {\fsLead could be counted and walked the same way\par}
 \end{frame}

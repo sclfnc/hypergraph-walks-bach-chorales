@@ -1,104 +1,74 @@
 % !TeX root = ../talk.tex
 
-% Section VI of the report, the ablation, as the third question: the ten removals of rules, the five found needed (Figure 5),
-% the rules together (Figure 6), the parallels and the cadences, the hypergraph; a dark slide with the verdict closes it.
+% Section VI of the report, the ablation, as the third question: the five of ten removals found needed (Figure 5), the rules
+% together (Figure 6), the parallels and the cadences, the hypergraph; a dark slide with the verdict closes it. No rule numbers.
 \section{Necessity}
 
-% VI of the report: what is removed and how it is tested; the grid is that of The Model in Short, one dot per removal.
-\begin{frame}{Ten Removals}
-    \lead{Rules 3 to 8 removed one at a time, some in steps}
-    \begin{columns}[T,onlytextwidth]
-        \begin{column}{0.36\textwidth}
-            \vspace{2pt}
-            \begin{tikzpicture}[x=1cm,y=1cm,num/.style={font=\fontsize{16pt}{18pt}\selectfont\bfseries,inner sep=0pt}]
-                \foreach \i/\k in {1/0,2/0,3/3,4/1,5/1,6/2,7/1,8/2,9/0} {
-                    \pgfmathsetmacro\cx{mod(\i-1,3)*1.45}
-                    \pgfmathsetmacro\cy{-floor((\i-1)/3)*1.45}
-                    \ifnum\k=0
-                        \draw[nord4,line width=0.8pt] (\cx,\cy) rectangle ++(1.2,-1.2);
-                        \node[num,text=nord4] at (\cx+0.6,\cy-0.55) {\i};
-                    \else
-                        \fill[nord1] (\cx,\cy) rectangle ++(1.2,-1.2);
-                        \node[num,text=nord6] at (\cx+0.6,\cy-0.55) {\i};
-                        \foreach \d in {1,...,\k} \fill[nord6] (\cx+0.6+0.2*\d-0.1*\k-0.1,\cy-1.0) circle (0.055);
-                    \fi}
-            \end{tikzpicture}\par\vspace{8pt}
-            {\fsBody\color{nord3}\raggedright One dot per removal\par}
-        \end{column}
-        \begin{column}{0.60\textwidth}
-            \defn{Steps}{The admission alone, its re-check after each group, its level over any lowest note; the two levels of rule 6, the two halves of rule 8}
-            \defn{Kept}{Without rule 1, 2 or 9 cells stay unwritten; the size of the groups is not varied}
-            \defn{Test}{Distance of the mean of 30 runs on the eight measures; Holm over 112 tests, with four removals of the hypergraph. The parallels and the cadence share decide nothing}
-        \end{column}
-    \end{columns}
+% VI-A of the report: the left half of Figure 5 of the report (13_rules), redrawn in TikZ by figures/rules.py from the tests in
+% data/interim, dots for triangles. Said aloud if asked: the steps of the admission and of rules 6 and 8, rules 1, 2 and 9 kept,
+% the mean of 30 runs, Holm over 112 tests.
+\begin{frame}{Removed from the Walk}
+    \centering
+    \vspace*{0pt}  % the block centred between the head and the foot
+    \input{figures/rules_removed}\par
+    \vspace{8pt}
+    {\fsBody\color{nord3}\raggedright Bold: needed. Red: farther from Bach without the rule; green: closer\par
+    $^\ddagger$Also removes the ban. A rule not found needed is not shown to be unneeded\par}
 \end{frame}
 
-% VI-A of the report (Figure 5, left): the five removals found needed and the five not.
-\begin{frame}{Five of Ten}
-    \lead{The walk is farther from Bach without five of the ten}
-    \begin{columns}[T,onlytextwidth]
-        \begin{column}{0.47\textwidth}
-            {\fsHead\color{accent}Needed\par}\vspace{3pt}
-            {\fsBody\raggedright
-            Admission: up to 1.65 spreads, on the tenor over a tenth; also off-beat dissonance and attacks, though closer on the step\par\vspace{4pt}
-            Its re-check, the register memory, the lowest-entropy order, the most probable value: under half a spread, mostly on the tenor, which 4 of 136 test harmonisations have\par}
-        \end{column}
-        \begin{column}{0.47\textwidth}
-            {\fsHead\color{nord3}Not found needed\par}\vspace{3pt}
-            {\fsBody\raggedright The ban, the level over any lowest note, the windows that hold the soprano, the bar-position and the fermata levels\par}
-            \vspace{10pt}
-            {\fsBody\raggedright A rule not found needed is not shown to be unneeded. With five runs instead of thirty, not all effects appear\par}
-            \vspace{6pt}
-            {\fsNote\color{nord3}\raggedright The register memory rests on the turn after a leap, where its removal has no significant effect\par}
-        \end{column}
-    \end{columns}
+% VI-A of the report: the right half of Figure 5 of the report (13_rules), redrawn in TikZ by figures/rules.py; the two steps of
+% the admission are not added (said aloud).
+\begin{frame}{Added to the Counts}
+    \centering
+    \vspace*{-0.75pt}  % the block centred between the head and the foot
+    \input{figures/rules_added}\par
+    \vspace{8pt}
+    {\fsBody\color{nord3}\raggedright Each rule added alone to the counts. Green: closer to Bach; red: farther\par
+    Six of eight bring crossing, spacing and the cadences closer: the rules overlap\par}
 \end{frame}
 
-% VI-A of the report: the counts alone against the walk (Figure 6 of the report, at its own size: 8 pt type).
+% VI-A of the report: the counts alone against the walk (Figure 6 of the report, redrawn in TikZ by figures/rules_together.py
+% from the stored run of notebook 13, 8 pt type).
 \begin{frame}{The Rules Together}
+    \vspace*{1.5pt}  % the block centred between the head and the foot
     \lead{The rules weigh far more together than one at a time}
     \begin{columns}[T,onlytextwidth]
         \begin{column}{253pt}
-            \noindent\includegraphics{13_layers}
+            \noindent\input{figures/rules_together}
         \end{column}
         \begin{column}{\dimexpr\textwidth-265pt\relax}
             \vspace{4pt}
             {\fsBody\raggedright
-            The counts alone (hollow) are farther on eight of ten outcomes, by up to 7.99 spreads on spacing\par\vspace{8pt}
-            The admission alone recovers 7.23 of the 7.99\par\vspace{8pt}
-            Added one at a time, six of eight rules bring crossing, spacing and the cadences closer\par}
+            The counts alone (hollow) are farther from Bach than the walk, by nearly 8 spreads on spacing\par\vspace{8pt}
+            The admission alone recovers most of it\par}
         \end{column}
     \end{columns}
 \end{frame}
 
-% VI-A of the report: the parallels (with V-D) and the cadence share, a family apart.
-\begin{frame}{Parallels and Cadences}
-    \lead{Two outcomes apart, which decide nothing}
+% VI-A and VI-B of the report, in short: the parallels (with V-D) and the cadence share, a family apart, and the four removals of
+% the hypergraph. Said aloud if asked: the distances without each rule, the points recovered by the most probable value, the cadence
+% share without the scores, the three-voice windows (0.20 spreads), the octave (0.39).
+\begin{frame}{Parallels, Cadences, Scores}
+    \vspace*{23.75pt}  % the block centred between the head and the foot
     \begin{columns}[T,onlytextwidth]
         \begin{column}{0.47\textwidth}
-            \defn{Parallels}{Per 100 moves Bach writes 0.07 fifths and octaves, the walk 0.002 with its ban and 0.49 without}
-            \defn{Without}{The ban: 2.33 spreads farther; the admission, which carries the ban: 7.43; any rule: 7.47. The admission keeps out most parallels}
+            \defn{Parallels}{Without the ban the walk writes 0.49 per 100 moves, Bach 0.07; the admission keeps most of them out}
         \end{column}
         \begin{column}{0.47\textwidth}
-            \defn{Cadence share}{Without the most probable value, 9.90 points farther; the lowest-entropy order 2.38; the soprano windows 2.10. Without the fermata level, the admission or its re-check, slightly closer}
-            \defn{Counts alone}{Bach's type at 23.3\% of the fermatas, below the guess; the most probable value recovers 30.16 of the 30.28 points}
+            \defn{Cadences}{The most probable value matters most; the counts alone fall below a guess}
         \end{column}
     \end{columns}
-\end{frame}
-
-% VI-B of the report: the four removals of the hypergraph.
-\begin{frame}{The Hypergraph}
-    \lead{Without the scores, the walk moves far from Bach}
+    \vspace{8pt}
     \begin{columns}[T,onlytextwidth]
         \begin{column}{0.47\textwidth}
-            \defn{Scores}{A value drawn uniformly among the admitted candidates: farther on seven of eight measures, up to 17.8 spreads on spacing; on the cadence share by 48.04 points}
-            \defn{Three-voice windows}{Farther on the step and the tenor, up to 0.20 spreads; on the cadence share by 4.42 points}
+            \defn{Scores}{A value drawn at random among the admitted candidates: farther on seven of eight measures, up to 17.8 spreads}
         \end{column}
         \begin{column}{0.47\textwidth}
-            \defn{Octave in the class}{Farther on the tenor, by 0.39 spreads}
-            \defn{Back-off}{To the class without the octave: farther on no measure}
+            \defn{The rest of the hypergraph}{Without the three-voice windows or the octave, small effects; without the back-off, none}
         \end{column}
     \end{columns}
+    \vspace{4pt}
+    {\fsBody\color{nord3}\raggedright Parallels and cadences are a family apart and decide nothing; without the scores, the walk moves far from Bach\par}
 \end{frame}
 
 % The closing slide of the section, as Imitation in Short.
@@ -107,7 +77,7 @@
     \vspace*{35.25pt}  % the block centred between the head and the foot
     \begin{tikzpicture}[x=1cm,y=1cm,fq/.style={anchor=base west,font=\fsLead,text=nord6,inner sep=0pt}]
         \path (0,0) (12.98,0);
-        \fill[nord1] (0.000,0) rectangle ++(1.6,-1.6);
+        \path[tile] (0.000,0) rectangle ++(1.6,-1.6);
         \begin{scope}[shift={(0.800,0)},scale=0.8889]
             \foreach \i in {0,1,2} \foreach \j in {0,1,2} {\ifnum\i\j=12 \else \fill[nord6,rounded corners=1pt] ({-0.38*(1-\j)-0.13},{-0.52-0.38*\i+0.13}) rectangle ++(0.26,-0.26);\fi}
             \draw[nord7,line width=0.8pt,rounded corners=1pt] ({0.38-0.13},{-0.52-0.38+0.13}) rectangle ++(0.26,-0.26);

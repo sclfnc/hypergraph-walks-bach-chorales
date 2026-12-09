@@ -15,7 +15,9 @@
 \usepackage{qrcode}
 \usepackage[numbers,sort&compress]{natbib}
 \graphicspath{{figures/}{../2026-10-19-research-question/figures/}{../../images/}}  % own figures, credits logo, figures of the notebooks
-\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,fadings}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,fadings,shadows.blur}
+\tikzset{tile/.style={fill=nord1,rounded corners=3pt,blur shadow={shadow xshift=0.8pt,shadow yshift=-1.4pt,shadow blur radius=1.6pt,shadow blur steps=8,shadow opacity=35}}}  % the icon squares: rounded, with a soft shadow
+\tcbset{soft shadow/.style={drop fuzzy shadow=black!45}}  % the white cards (Counting Windows): the key the deck of 2026-11-23 used, which tcolorbox does not define
 \setbeamersize{text margin left=96pt,text margin right=40pt}  % the body starts 22 pt right of the navigation panel, which is 74 pt wide
 \colorlet{accent}{nord10}   % the accent of the deck: the soprano, the step in focus, the open questions
 
