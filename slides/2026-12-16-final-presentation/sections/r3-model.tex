@@ -65,8 +65,9 @@
 % figure (the staves of the two figures are spaced differently); left of x = 57, the clefs and the 4/4 of the figure. Step 2, the ruler
 % of the beats. Step 3, the figure down to the gap under the bass (y = 116): the notes split into sixteenths. Step 4, the whole figure:
 % the hyperedges. Coordinates are points of the figure, at 1.13.
-\begin{frame}{The Hypergraph}
+\begin{frame}{The Hypergraph\hspace{0.35em}{\mdseries\color{nord3!60!nord6}\hgStep/4}}  % \hgStep: the head is drawn after the body
     \relax  % a group right after the title would be read as the subtitle
+    \only<1>{\gdef\hgStep{1}}\only<2>{\gdef\hgStep{2}}\only<3>{\gdef\hgStep{3}}\only<4>{\gdef\hgStep{4}}%
     \vspace{1.5pt}  % to the top of the box: as much room above it, from the title, as under it, to the page number
     \sbox0{\fontsize{8pt}{9pt}\selectfont\addfontfeature{LetterSpace=10}SOPRANO}  % the longest name, for the centring
     \begin{tikzpicture}[x=1.13pt,y=-1.13pt,fig/.style={anchor=north west,inner sep=0pt},
