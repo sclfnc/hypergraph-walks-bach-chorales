@@ -29,8 +29,9 @@ WALKS = [("graph, no rules", "Two-note walk (no rules)", "nord12", False, -0.21,
          ("graph + rules", "Two-note walk", "nord12", True, -0.21, 0.8, 3.4),
          ("hypergraph + rules", "Walk", "nord10", True, 0.21, 1.5, 4.5)]
 
-# in pt: the right edge of the labels, the axis from -2.6 to 10.5 spreads, a row, the legend above the rows
-LABEL, LEFT, WIDTH, ROW, LEGEND = 104.0, 110.0, 141.0, 14.0, 26.0
+# in pt: the right edge of the labels, the axis from -2.6 to 10.5 spreads (the width of the slide's box), a row, the legend above the
+# rows (user 2026-12-10)
+LABEL, LEFT, WIDTH, ROW, LEGEND = 104.0, 110.0, 240.0, 10.5, 23.0
 X0, X1 = -2.6, 10.5
 
 
@@ -38,15 +39,17 @@ def x(v):
     return LEFT + (v - X0) / (X1 - X0) * WIDTH
 
 
-def dot(cx, cy, colour, filled, d):
+def dot(cx, cy, colour, filled, d, fade=True):
+    # the walks with the rules (filled) and without them (hollow) fade apart through \rtF and \rtH, set by the slide
+    op = (r",opacity=\rtF" if filled else r",opacity=\rtH") if fade else ""
     if filled:
-        return rf"\filldraw[{colour},draw=white,line width=0.4pt] ({cx:.2f},{cy:.2f}) circle ({d / 2:.2f});"
-    return rf"\filldraw[fill=white,draw={colour},line width=0.8pt] ({cx:.2f},{cy:.2f}) circle ({d / 2:.2f});"
+        return rf"\filldraw[{colour},draw=white,line width=0.4pt{op}] ({cx:.2f},{cy:.2f}) circle ({d / 2:.2f});"
+    return rf"\filldraw[fill=white,draw={colour},line width=0.8pt{op}] ({cx:.2f},{cy:.2f}) circle ({d / 2:.2f});"
 
 
 bottom = LEGEND + ROW * len(MEASURES)
 out = [r"\begin{tikzpicture}[x=1pt,y=-1pt,lab/.style={anchor=east,font=\scriptsize,text=nord0,inner sep=0pt},"
-       r"tick/.style={anchor=north,font=\scriptsize,text=nord3,inner sep=0pt}]"]
+       r"tick/.style={anchor=north,font=\scriptsize,text=nord3,inner sep=0pt}]", r"\providecommand\rtF{1}\providecommand\rtH{1}"]
 for i in range(0, len(MEASURES), 2):
     out.append(rf"\fill[nord4,fill opacity=0.5] (0,{LEGEND + ROW * i:.2f}) rectangle ({LEFT + WIDTH:.2f},{LEGEND + ROW * (i + 1):.2f});")
 out.append(rf"\fill[nord4,fill opacity=0.8] ({x(-1):.2f},{LEGEND:.2f}) rectangle ({x(1):.2f},{bottom:.2f});")
@@ -60,16 +63,16 @@ for i, (m, name) in enumerate(MEASURES):
         if abs(mean - interval[other, m][0]) < 0.2:   # the two bars of a colour would cover each other: pull them apart
             off += 0.15 if filled else -0.15
         yy = y + ROW * off
-        out.append(rf"\draw[{colour},line width={lw}pt] ({x(low):.2f},{yy:.2f}) -- ({x(high):.2f},{yy:.2f});")
+        out.append(rf"\draw[{colour},line width={lw}pt,opacity=\{'rtF' if filled else 'rtH'}] ({x(low):.2f},{yy:.2f}) -- ({x(high):.2f},{yy:.2f});")
         out.append(dot(x(mean), yy, colour, filled, d))
 out.append(rf"\draw[nord3,line width=0.6pt] ({x(X0):.2f},{bottom:.2f}) -- ({x(X1):.2f},{bottom:.2f});")
 for v in range(-2, 11, 2):
     out.append(rf"\node[tick] at ({x(v):.2f},{bottom + 3:.2f}) {{{'$-$' if v < 0 else ''}{abs(v)}}};")
 # the legend, two columns: the two-note walks, then the walks with the hypergraph
 for k, (_, name, colour, filled, _, lw, d) in enumerate(WALKS):
-    cx, cy = 20.0 if colour == "nord12" else 136.0, 6 + 10 * (0 if not filled else 1)
+    cx, cy = 60.0 if colour == "nord12" else 200.0, 6 + 10 * (0 if not filled else 1)
     out.append(rf"\draw[{colour},line width={lw}pt] ({cx:.2f},{cy:.2f}) -- ({cx + 12:.2f},{cy:.2f});")
-    out.append(dot(cx + 6, cy, colour, filled, d))
+    out.append(dot(cx + 6, cy, colour, filled, d, fade=False))
     out.append(rf"\node[anchor=west,font=\scriptsize,text=nord0,inner sep=0pt] at ({cx + 15:.2f},{cy:.2f}) {{{name}}};")
 out.append(r"\end{tikzpicture}")
 (HERE / "rules_together.tex").write_text("% Written by rules_together.py from data/html/13_ablation.html; do not edit.\n" + "\n".join(out) + "\n")

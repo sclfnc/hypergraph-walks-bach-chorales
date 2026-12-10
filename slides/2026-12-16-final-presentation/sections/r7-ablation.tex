@@ -1,7 +1,8 @@
 % !TeX root = ../talk.tex
 
-% Section VI of the report, the ablation, as the third question: the five of ten removals found needed (Figure 5), the rules
-% together (Figure 6), the parallels and the cadences, the hypergraph. No summary slide closes it (user 2026-12-10). No rule numbers.
+% Section VI of the report, the ablation, as the third question: what is removed, what is added and why, the five of ten removals
+% found needed (Figure 5), the rules added alone, the rules together (Figure 6) with the scores. No summary slide closes it, and the
+% parallels, the cadences and the rest of the hypergraph are said aloud (user 2026-12-10). No rule numbers.
 \section{Necessity}
 
 % Three Claims again, in two steps: the verdict of the claim before, then this claim open (user 2026-12-10).
@@ -10,70 +11,97 @@
     \only<1>{\threeclaims{3}{2}{0}{2}}\only<2>{\threeclaims{3}{3}{1}{3}}
 \end{frame}
 
+% The opening of the section (user 2026-12-10): the three ways the rules are tested, in the columns of Four Systems, each on the icon
+% of Necessity (the rules as a grid of squares, light when in the walk, hollow when not): one removed from the walk, one added to the
+% counts alone, none against all. What each answers, and how many tests: ten removals, eight additions (the two steps of the admission
+% are not added), one comparison.
+\begin{frame}{Remove, Add, Together}
+    \vspace*{37.5pt}  % the block centred between the head and the foot
+    \begin{tikzpicture}[x=1cm,y=1cm,fname/.style={anchor=north,align=center,font=\Large\bfseries,text=nord0,inner sep=0pt},
+        ftext/.style={anchor=north,align=center,font=\large,text=nord3,inner sep=0pt},
+        on/.style={fill=nord6,rounded corners=1pt},off/.style={draw=nord4,line width=0.8pt,rounded corners=1pt}]
+        \path (0,0) (12.98,0);  % the width of the body, so that the columns sit on its margins
+        \foreach \x in {2.163,6.49,10.817} \path[tile] (\x-1,0) rectangle ++(2,-2);
+        % a grid of rules: #1 the square left as it is (i j), the others flipped
+        \begin{scope}[shift={(2.163,0)},scale=1.1111]  % remove: all in, one out
+            \foreach \i in {0,1,2} \foreach \j in {0,1,2} {\ifnum\i\j=12 \path[off] ({-0.38*(1-\j)-0.13},{-0.52-0.38*\i+0.13}) rectangle ++(0.26,-0.26);
+                \else \path[on] ({-0.38*(1-\j)-0.13},{-0.52-0.38*\i+0.13}) rectangle ++(0.26,-0.26);\fi}
+        \end{scope}
+        \begin{scope}[shift={(6.49,0)},scale=1.1111]  % add: none in, one added
+            \foreach \i in {0,1,2} \foreach \j in {0,1,2} {\ifnum\i\j=12 \path[on] ({-0.38*(1-\j)-0.13},{-0.52-0.38*\i+0.13}) rectangle ++(0.26,-0.26);
+                \else \path[off] ({-0.38*(1-\j)-0.13},{-0.52-0.38*\i+0.13}) rectangle ++(0.26,-0.26);\fi}
+        \end{scope}
+        \begin{scope}[shift={(10.817,0)},scale=1.1111]  % together: none against all
+            \foreach \i in {0,1,2} \foreach \j in {0,1,2} {
+                \path[off] ({-0.56+0.21*\j},{-0.62-0.21*\i}) rectangle ++(0.15,-0.15);
+                \path[on] ({0.14+0.21*\j},{-0.62-0.21*\i}) rectangle ++(0.15,-0.15);}
+            \draw[-{Stealth[length=3.5pt]},nord4,line width=0.7pt] (-0.07,-0.9) -- (0.07,-0.9);
+        \end{scope}
+        \node[fname] at (2.163,-2.35) {Remove};
+        \node[fname] at (6.49,-2.35) {Add};
+        \node[fname] at (10.817,-2.35) {Together};
+        \node[ftext] at (2.163,-3.05) {one out of the walk:\\is it needed?};
+        \node[ftext] at (6.49,-3.05) {one into the counts:\\does it help alone?};
+        \node[ftext] at (10.817,-3.05) {none against all:\\more than one by one?};
+        \foreach \x/\r in {2.163/10 removals,6.49/8 additions,10.817/1 comparison} \node[ftext,text=nord0] at (\x,-4.35) {\r};
+    \end{tikzpicture}\par
+\end{frame}
+
 % VI-A of the report: the left half of Figure 5 of the report (13_rules), redrawn in TikZ by figures/rules.py from the tests in
 % data/interim, dots for triangles. Said aloud if asked: the steps of the admission and of rules 6 and 8, rules 1, 2 and 9 kept,
 % the mean of 30 runs, Holm over 112 tests.
 \begin{frame}{Removed from the Walk}
-    \centering
     \vspace*{0pt}  % the block centred between the head and the foot
-    \input{figures/rules_removed}\par
+    \newsavebox\rrfig
+    \sbox\rrfig{\input{figures/rules_removed}\unskip}  % unskip: the end of the file would add a space on the right
+    {\centering
+    \begin{tikzpicture}
+        \colorlet{boxground}{nord6!50!white}
+        \node[tile,fill=boxground,inner sep=7pt,align=center] {\usebox\rrfig\\[3pt]
+            \parbox{\wd\rrfig}{\centering\fsNote\itshape\color{nord3}Bold: needed. Red: farther from Bach without the rule; green: closer}};
+    \end{tikzpicture}\par}
     \vspace{8pt}
-    {\fsBody\color{nord3}\raggedright Bold: needed. Red: farther from Bach without the rule; green: closer\par
-    $^\ddagger$Also removes the ban. A rule not found needed is not shown to be unneeded\par}
+    {\fsBody\color{nord3}\raggedright $^\ddagger$Also removes the ban. A rule not found needed is not shown to be unneeded\par}
 \end{frame}
 
 % VI-A of the report: the right half of Figure 5 of the report (13_rules), redrawn in TikZ by figures/rules.py; the two steps of
 % the admission are not added (said aloud).
 \begin{frame}{Added to the Counts}
-    \centering
-    \vspace*{-0.75pt}  % the block centred between the head and the foot
-    \input{figures/rules_added}\par
+    \vspace*{0pt}  % the block centred between the head and the foot
+    \newsavebox\rafig
+    \sbox\rafig{\input{figures/rules_added}\unskip}
+    {\centering
+    \begin{tikzpicture}
+        \colorlet{boxground}{nord6!50!white}
+        \node[tile,fill=boxground,inner sep=7pt,align=center] {\usebox\rafig\\[3pt]
+            \parbox{\wd\rafig}{\centering\fsNote\itshape\color{nord3}Each rule added alone to the counts. Green: closer to Bach; red: farther}};
+    \end{tikzpicture}\par}
     \vspace{8pt}
-    {\fsBody\color{nord3}\raggedright Each rule added alone to the counts. Green: closer to Bach; red: farther\par
-    Six of eight bring crossing, spacing and the cadences closer: the rules overlap\par}
+    {\fsBody\color{nord3}\raggedright Six of eight bring crossing, spacing and the cadences closer: the rules overlap\par}
 \end{frame}
 
-% VI-A of the report: the counts alone against the walk (Figure 6 of the report, redrawn in TikZ by figures/rules_together.py
-% from the stored run of notebook 13, 8 pt type).
-\begin{frame}{The Rules Together}
-    \vspace*{1.5pt}  % the block centred between the head and the foot
-    \lead{The rules weigh far more together than one at a time}
-    \begin{columns}[T,onlytextwidth]
-        \begin{column}{253pt}
-            \noindent\input{figures/rules_together}
-        \end{column}
-        \begin{column}{\dimexpr\textwidth-265pt\relax}
-            \vspace{4pt}
-            {\fsBody\raggedright
-            The counts alone (hollow) are farther from Bach than the walk, by nearly 8 spreads on spacing\par\vspace{8pt}
-            The admission alone recovers most of it\par}
-        \end{column}
-    \end{columns}
+% VI-A of the report: the counts alone against the walk (Figure 6 of the report, redrawn in TikZ by figures/rules_together.py from the
+% stored run of notebook 13, 8 pt type), the width of the box, in three steps, numbered in the title (user 2026-12-10): all four walks,
+% then as Layers in the deck of 2026-11-23 those without the rules and those with them, the others faded through \rtH and \rtF. The figure shows the mean gap over the
+% melodies; the numbers in the notes are the tests of notebook 13 on the distance per melody (family R: counts alone farther on eight of
+% ten outcomes, spacing +7.99; family A: the admission alone, spacing -7.23), and the scores of VI-B.
+\newsavebox\rtfig
+\begin{frame}{The Rules Together\hspace{0.35em}{\mdseries\color{nord3!60!nord6}\rtStep/3}}  % \rtStep: the head is drawn after the body
+    \vspace*{0pt}  % the block centred between the head and the foot
+    \only<1>{\def\rtF{1}\def\rtH{1}\gdef\rtStep{1}}\only<2>{\def\rtF{0.15}\def\rtH{1}\gdef\rtStep{2}}\only<3>{\def\rtF{1}\def\rtH{0.15}\gdef\rtStep{3}}
+    \lead{\strut\only<1>{Four walks, with and without the rules}\only<2>{Without the rules, the counts alone fall far from Bach}\only<3>{The rules weigh far more together than one at a time}}
+    \vspace{2pt}
+    \sbox\rtfig{\input{figures/rules_together}\unskip}  % unskip: the end of the file would add a space on the right
+    {\centering
+    \begin{tikzpicture}
+        \colorlet{boxground}{nord6!50!white}
+        \node[tile,fill=boxground,inner sep=7pt,align=center] {\usebox\rtfig\\[3pt]
+            \parbox{\wd\rtfig}{\centering\fsNote\itshape\color{nord3}Mean minus Bach's in spreads, 95\% interval; band: one spread}};
+    \end{tikzpicture}\par}
+    \vspace{6pt}
+    {\fsNote\color{nord3}\raggedright
+    \only<2>{On the distance per melody: farther on eight of ten outcomes, up to 7.99 spreads on spacing}%
+    \only<3>{Admission alone recovers 7.23 of 7.99; random scores: farther on seven of eight, up to 17.8 spreads}\par}
 \end{frame}
 
-% VI-A and VI-B of the report, in short: the parallels (with V-D) and the cadence share, a family apart, and the four removals of
-% the hypergraph. Said aloud if asked: the distances without each rule, the points recovered by the most probable value, the cadence
-% share without the scores, the three-voice windows (0.20 spreads), the octave (0.39).
-\begin{frame}{Parallels, Cadences, Scores}
-    \vspace*{23.75pt}  % the block centred between the head and the foot
-    \begin{columns}[T,onlytextwidth]
-        \begin{column}{0.47\textwidth}
-            \defn{Parallels}{Without the ban the walk writes 0.49 per 100 moves, Bach 0.07; the admission keeps most of them out}
-        \end{column}
-        \begin{column}{0.47\textwidth}
-            \defn{Cadences}{The most probable value matters most; the counts alone fall below a guess}
-        \end{column}
-    \end{columns}
-    \vspace{8pt}
-    \begin{columns}[T,onlytextwidth]
-        \begin{column}{0.47\textwidth}
-            \defn{Scores}{A value drawn at random among the admitted candidates: farther on seven of eight measures, up to 17.8 spreads}
-        \end{column}
-        \begin{column}{0.47\textwidth}
-            \defn{The rest of the hypergraph}{Without the three-voice windows or the octave, small effects; without the back-off, none}
-        \end{column}
-    \end{columns}
-    \vspace{4pt}
-    {\fsBody\color{nord3}\raggedright Parallels and cadences are a family apart and decide nothing; without the scores, the walk moves far from Bach\par}
-\end{frame}
 

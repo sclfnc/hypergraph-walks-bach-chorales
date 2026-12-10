@@ -53,8 +53,8 @@ for i, (_, code, put) in enumerate(RULES):
             if e:
                 marks["added", i, j] = e
 
-# 9 pt labels, a row of 12.5 pt, a column of 19 pt; the dots' diameters in pt
-L, COL, SPL, R = 154.0, 19.0, 5.0, 12.5
+# 9 pt labels, a row of 11.5 pt and a column of 17.5 pt (to fit a box, user 2026-12-10); the dots' diameters in pt
+L, COL, SPL, R = 154.0, 17.5, 5.0, 11.5
 DOT = {1: 4.0, 2: 6.5, 3: 9.5}
 needed = set(parts.loc[parts["farther"], "part"])
 for side in ("removed", "added"):
