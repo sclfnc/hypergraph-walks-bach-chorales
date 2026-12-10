@@ -2,7 +2,9 @@
 
 From data/interim/09_equivalence.csv: for each system and measure, the mean difference from Bach in his spreads and its 90% bootstrap
 interval. As in the report: the margin of the equivalence test, one spread, as a band; half of it as dashed lines; one row per
-measure, the four systems as a dot on its interval, the walk on top and thicker. Writes figures/against_bach.tex."""
+measure, the four systems as a dot on its interval, the walk on top and thicker. The legend gives, per system, the measures
+equivalent within one spread and within half of it (user 2026-12-10); narrower than the report's, to fit a box beside the text.
+Writes figures/against_bach.tex."""
 from pathlib import Path
 
 import pandas as pd
@@ -18,7 +20,7 @@ SYSTEMS = [("walk held out", "Walk", "nord10", 1.5, 4.5), ("HMM", "Hidden Markov
            ("DeepBach", "DeepBach", "nord15", 0.8, 3.4), ("pairwise projection", "Pairwise projection", "nord12", 0.8, 3.4)]
 
 # in pt: the right edge of the labels, the axis from -3.25 to 2.4 spreads, a row, the legend above the rows
-LABEL, LEFT, WIDTH, ROW, LEGEND = 88.0, 94.0, 157.0, 16.0, 26.0
+LABEL, LEFT, WIDTH, ROW, LEGEND = 88.0, 94.0, 127.0, 13.0, 26.0
 X0, X1 = -3.25, 2.4
 
 
@@ -48,10 +50,12 @@ for v in range(-3, 3):
     out.append(rf"\node[tick] at ({x(v):.2f},{bottom + 3:.2f}) {{{'$-$' if v < 0 else ''}{abs(v)}}};")
 # the legend, two columns over the figure, the second ending at its right edge
 for k, (_, name, colour, lw, dot) in enumerate(SYSTEMS):
-    cx, cy = 60.0 if k % 2 == 0 else 148.0, 6 + 10 * (k // 2)
+    cx, cy = 2.0 if k % 2 == 0 else 91.0, 6 + 10 * (k // 2)
     out.append(rf"\draw[{colour},line width={lw}pt] ({cx:.2f},{cy:.2f}) -- ({cx + 12:.2f},{cy:.2f});")
     out.append(rf"\filldraw[{colour},draw=white,line width=0.4pt] ({cx + 6:.2f},{cy:.2f}) circle ({dot / 2:.2f});")
-    out.append(rf"\node[anchor=west,font=\scriptsize,text=nord0,inner sep=0pt] at ({cx + 15:.2f},{cy:.2f}) {{{name}}};")
+    r = e.loc[SYSTEMS[k][0]]   # the measures on which the system is equivalent to Bach, within one spread and within half of it
+    n1, n2 = int(r["equivalent"].sum()), int(((r["low"] > -0.5) & (r["high"] < 0.5)).sum())
+    out.append(rf"\node[anchor=west,font=\scriptsize,text=nord0,inner sep=0pt] at ({cx + 15:.2f},{cy:.2f}) {{{name}: {n1} and {n2}}};")
 out.append(r"\end{tikzpicture}")
 (HERE / "against_bach.tex").write_text("% Written by against_bach.py from data/interim/09_equivalence.csv; do not edit.\n" + "\n".join(out) + "\n")
 walk = e.loc["walk held out"]

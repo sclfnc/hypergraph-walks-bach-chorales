@@ -57,42 +57,6 @@
     {\fsNote\color{nord3}\raggedright A tune: the hymn melody, sung by the soprano, in Zahn's catalogue \cite{zahn1889, dahn2021}. Bach set many tunes more than once: the fold of a tune holds all its settings, so his own answer never enters the counts, and the fold left out changes with the melody; 2 melodies with no tune in the corpus leave out fold 0. 178 tune groups, the folds balanced by notes and mode. A small leak: in 24 of 217,800 lower-voice cells (0.011\%), a pitch that only the held-out fold holds\par}
 \end{frame}
 
-% IV-B of the report, after Training and Test, in the grammar of The Literature: four squares of nord1, 2 cm, at the centres of four
-% columns 3.33 cm wide, the name and a short text under each, the runs in nord0: the walk as in The Proposal, the symbols of the hidden
-% Markov model and of the networks, the projection as a clique in the orange of the pairs. The two cautions of the report in the foot.
-\begin{frame}{Four Systems}
-    \relax  % a group right after the title would be read as the subtitle
-    \vspace{6pt}
-    \begin{tikzpicture}[x=1cm,y=1cm,fname/.style={anchor=north,align=center,font=\Large\bfseries,text=nord0,inner sep=0pt},
-        ftext/.style={anchor=north,align=center,font=\large,text=nord3,inner sep=0pt},link/.style={draw=nord6,line width=1pt}]
-        \path (0,0) (12.98,0);  % the width of the body, so that the columns sit on its margins
-        \foreach \x in {1.5,4.827,8.154,11.481} \path[tile] (\x-1,0) rectangle ++(2,-2);
-        \begin{scope}[shift={(1.5,0)},scale=1.1111]  % the walk, as in The Proposal
-            \foreach \dx in {-0.45,0,0.45} {\fill[accent!70!nord6] (\dx,-0.45) circle (0.07); \foreach \y in {-0.75,-1.05,-1.35} \fill[nord3] (\dx,\y) circle (0.05);}
-            \foreach \dx in {-0.45,0} \foreach \y in {-0.75,-1.05,-1.35} \fill[nord6] (\dx,\y) circle (0.07);
-            \draw[-{Stealth[length=4pt]},link] (-0.5,-1.6) -- (0.5,-1.6);
-        \end{scope}
-        \symmarkov{4.827}{-1}{0.82}
-        \symnn{8.154}{-1}{0.82}
-        \begin{scope}[shift={(11.481,0)},scale=1.1111]  % the projection: the clique of a window's notes
-            \foreach \a/\b in {-0.3/-0.6,0.3/-0.6,-0.3/-1.2,0.3/-1.2} \foreach \c/\d in {-0.3/-0.6,0.3/-0.6,-0.3/-1.2,0.3/-1.2} \draw[nord12,line width=0.9pt] (\a,\b) -- (\c,\d);
-            \foreach \x/\y in {-0.3/-0.6,0.3/-0.6,-0.3/-1.2,0.3/-1.2} \fill[nord6] (\x,\y) circle (0.085);
-        \end{scope}
-        \node[fname] at (1.5,-2.35) {Walk\\\phantom{g}};
-        \node[fname] at (4.827,-2.35) {Hidden\\Markov};
-        \node[fname] at (8.154,-2.35) {DeepBach\\\phantom{g}};
-        \node[fname] at (11.481,-2.35) {Pairwise\\projection};
-        \node[ftext] at (1.5,-3.65) {the model,\\nine rules};
-        \node[ftext] at (4.827,-3.65) {\cite{allan2004}, code \cite{allan2005code},\\most probable};
-        \node[ftext] at (8.154,-3.65) {\cite{hadjeres2017}, pretrained,\\random start};
-        \node[ftext] at (11.481,-3.65) {each window\\as its pairs};
-        \foreach \x/\r in {1.5/30 runs,4.827/1 run,8.154/5 runs,11.481/30 runs} \node[ftext,text=nord0] at (\x,-4.75) {\r};  % the runs on one line
-    \end{tikzpicture}\par
-    \vspace{10pt}
-    {\fsBody\color{nord3}\raggedright The hidden Markov model's code does not reproduce its paper's cross-entropies;\par
-    \vspace{2pt}DeepBach probably trained on nearly every tune of the corpus, which may help it\par}
-\end{frame}
-
 % Figure 1 of the report in four steps on one frame (one page number), in a box as the score of The Task. The words of the figure are
 % turned off (figures/make_hypergraph.py) and written by the slide, in 8 pt spaced capitals, at points measured on the figure: the
 % middle lines of the staves (26.55, 50.45, 74.35, 98.35), the rows of the strip (122.85 to 150.95), the ruler (7.25), the left end of

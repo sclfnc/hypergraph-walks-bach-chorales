@@ -1,7 +1,8 @@
 % !TeX root = ../talk.tex
 
-% Section IV of the report (Tests and Claims), without formulas: against Bach (with variability, distribution and equivalence),
-% between systems, the calibration, and the dark closing slide with the decision rule of each claim.
+% Section IV of the report (Tests and Claims), without formulas: the nine measures, the four systems, against Bach (with variability, distribution and equivalence),
+% between systems, and the dark closing slide with the decision rule of each claim. The calibration has no slide (user 2026-12-10): it covers
+% only the tests against Bach, which decide no claim; it is said aloud, if asked (no note either, user 2026-12-10).
 \section{Tests and Claims}
 
 % IV-C of the report, the first slide of Tests (moved here by the user 2026-12-09, after the question that closes Model and Setup): Table I, the eight shares, and the ninth measure, the cadence type, in one table at the size of body text;
@@ -27,109 +28,160 @@
     {\fsNote\color{nord3}\raggedright The first eight are shares on each melody. None of them reads the chords, and none counts the parallels, on which the ban acts directly\par}
 \end{frame}
 
-% IV-A of the report, against Bach, without formulas: the distance in spreads, its comparison with Bach against himself, variability,
-% distribution and equivalence. The curve is a schematic normal density, not data: the differences between two resamples of Bach's
-% values, with the difference of a system marked. Said aloud if asked: the tails of each test, the Kolmogorov--Smirnov distance.
+% IV-B of the report, after Nine Measures (moved by the user 2026-12-10), in the grammar of The Literature: four squares of nord1, 2 cm, at the centres of four
+% columns 3.33 cm wide, the name and a short text under each, the runs in nord0: the walk as in The Proposal, the symbols of the hidden
+% Markov model and of the networks, the projection as a clique in the orange of the pairs. The two cautions of the report in the foot.
+\begin{frame}{Four Systems}
+    \relax  % a group right after the title would be read as the subtitle
+    \vspace{6pt}
+    \begin{tikzpicture}[x=1cm,y=1cm,fname/.style={anchor=north,align=center,font=\Large\bfseries,text=nord0,inner sep=0pt},
+        ftext/.style={anchor=north,align=center,font=\large,text=nord3,inner sep=0pt},link/.style={draw=nord6,line width=1pt}]
+        \path (0,0) (12.98,0);  % the width of the body, so that the columns sit on its margins
+        \foreach \x in {1.5,4.827,8.154,11.481} \path[tile] (\x-1,0) rectangle ++(2,-2);
+        \begin{scope}[shift={(1.5,0)},scale=1.1111]  % the walk, as in The Proposal
+            \foreach \dx in {-0.45,0,0.45} {\fill[accent!70!nord6] (\dx,-0.45) circle (0.07); \foreach \y in {-0.75,-1.05,-1.35} \fill[nord3] (\dx,\y) circle (0.05);}
+            \foreach \dx in {-0.45,0} \foreach \y in {-0.75,-1.05,-1.35} \fill[nord6] (\dx,\y) circle (0.07);
+            \draw[-{Stealth[length=4pt]},link] (-0.5,-1.6) -- (0.5,-1.6);
+        \end{scope}
+        \symmarkov{4.827}{-1}{0.82}
+        \symnn{8.154}{-1}{0.82}
+        \begin{scope}[shift={(11.481,0)},scale=1.1111]  % the projection: the clique of a window's notes
+            \foreach \a/\b in {-0.3/-0.6,0.3/-0.6,-0.3/-1.2,0.3/-1.2} \foreach \c/\d in {-0.3/-0.6,0.3/-0.6,-0.3/-1.2,0.3/-1.2} \draw[nord12,line width=0.9pt] (\a,\b) -- (\c,\d);
+            \foreach \x/\y in {-0.3/-0.6,0.3/-0.6,-0.3/-1.2,0.3/-1.2} \fill[nord6] (\x,\y) circle (0.085);
+        \end{scope}
+        \node[fname] at (1.5,-2.35) {Walk\\\phantom{g}};
+        \node[fname] at (4.827,-2.35) {Hidden\\Markov};
+        \node[fname] at (8.154,-2.35) {DeepBach\\\phantom{g}};
+        \node[fname] at (11.481,-2.35) {Pairwise\\projection};
+        \node[ftext] at (1.5,-3.65) {the model,\\nine rules};
+        \node[ftext] at (4.827,-3.65) {\cite{allan2004}, code \cite{allan2005code},\\most probable};
+        \node[ftext] at (8.154,-3.65) {\cite{hadjeres2017}, pretrained,\\random start};
+        \node[ftext] at (11.481,-3.65) {each window\\as its pairs};
+        \foreach \x/\r in {1.5/30 runs,4.827/1 run,8.154/5 runs,11.481/30 runs} \node[ftext,text=nord0] at (\x,-4.75) {\r};  % the runs on one line
+    \end{tikzpicture}\par
+    \vspace{10pt}
+    {\fsBody\color{nord3}\raggedright The hidden Markov model's code does not reproduce its paper's cross-entropies;\par
+    \vspace{2pt}DeepBach probably trained on nearly every tune of the corpus, which may help it\par}
+\end{frame}
+
+% IV-A of the report, against Bach, without formulas: two questions on one axis, the distance in spreads (Bach's standard deviation
+% over the melodies). The figure keeps the true proportions: Bach against Bach, the distance between two resamples of his 136 melodies,
+% has a standard deviation of about 0.12 spread; the system is placed as the walk on voice crossing (0.45 spread, 90% interval
+% 0.31 to 0.59, z 3.6 in absolute value), mirrored to the right. The figure has no labels: the three parts beside it name its parts, each
+% after a small icon of its part (the user's choice, 2026-12-10, over coloured names). The figure and its caption in a box as The Task's;
+% the three parts spread over the height of the box, the first on its top, the last on its bottom.
+% Said aloud if asked: the tails of each test, the Kolmogorov--Smirnov distance.
 \begin{frame}{Against Bach}
-    \vspace*{3.25pt}  % the block centred between the head and the foot
-    \lead{Is a system as far from Bach as Bach is from himself?}
-    \begin{columns}[T,onlytextwidth]
-        \begin{column}{0.45\textwidth}
-            \centering
-            \begin{tikzpicture}[x=1cm,y=1cm]
-                \fill[nord4!70] plot[domain=-2.4:2.4,samples=60] (\x*0.75,{2.2*exp(-\x*\x/2)}) -- (1.8,0) -- (-1.8,0) -- cycle;
-                \draw[nord3,line width=0.8pt] plot[domain=-2.4:2.4,samples=60] (\x*0.75,{2.2*exp(-\x*\x/2)});
-                \draw[nord3] (-2.1,0) -- (2.9,0);
-                \draw[nord3,dashed] (0,0) -- (0,2.35);
-                \node[anchor=south,font=\fsBody,text=nord3,inner sep=2pt] at (0,2.35) {Bach against Bach};
-                \draw[accent,line width=1.6pt] (2.4,0) -- (2.4,1.3);
-                \node[anchor=south,font=\fsBody,text=accent,inner sep=2pt] at (2.4,1.3) {a system};
-                \draw[{Stealth}-{Stealth},nord0] (0,-0.25) -- (2.4,-0.25);
-                \node[anchor=north,font=\fsBody,text=nord0,inner sep=3pt] at (1.2,-0.25) {how unusual for Bach};
-            \end{tikzpicture}\par\vspace{4pt}
-            {\fsBody\color{nord3}\raggedright 1,000 pairs of resamples of Bach's values, as large as the system's sample\par}
-        \end{column}
-        \begin{column}{0.52\textwidth}
-            \defn{Distance}{The system's mean minus Bach's, counted in spreads: Bach's standard deviation}
-            \defn{Beyond the mean}{Also the scatter and the shape of the distribution; Holm over the measures \cite{holm1979}}
-            \defn{Equivalent \cite{schuirmann1987}}{When the 90\% bootstrap interval of the distance lies within one spread}
-        \end{column}
-    \end{columns}
-    \vspace{8pt}
-    {\fsBody\color{nord3}\raggedright The score ranks, it is not a probability; the margin of one spread is our choice, loose on rare events\par}
+    \vspace*{5pt}  % the block centred between the head and the foot
+    \lead{Does a system differ from Bach? Is it close enough?}
+    \vspace{4pt}
+    % the icons of the three parts, drawn before the picture (a picture inside a node of another inherits its options)
+    \newsavebox\abcurve\newsavebox\abmargin\newsavebox\absystem
+    \sbox\abcurve{\tikz[baseline=0pt]{\fill[nord3!35] plot[domain=-0.28:0.28,samples=30] (\x,{0.3*exp(-(\x/0.08)^2/2)}) -- cycle; \draw[nord3,line width=0.7pt] plot[domain=-0.28:0.28,samples=30] (\x,{0.3*exp(-(\x/0.08)^2/2)});}}\sbox\abmargin{\tikz[baseline=0pt]{\fill[nord4] (0,0) rectangle (0.56,0.3);}}\sbox\absystem{\tikz[baseline=0pt]{\draw[accent,line width=1.6pt] (0.2,0) -- (0.2,0.32); \draw[accent,line width=0.7pt] (0,0.13) -- (0.4,0.13) (0,0.06) -- (0,0.2) (0.4,0.06) -- (0.4,0.2);}}
+    \begin{tikzpicture}[x=1cm,y=1cm,part/.style={text width=6.38cm,align=left,inner sep=0pt}]
+        \colorlet{boxground}{nord6!50!white}
+        \path (0,0) (12.98,0);  % the width of the body
+        \begin{scope}[x=2cm,shift={(3.05cm,0)}]
+            \fill[nord4] (-1,0) rectangle (1,2.3);
+            \fill[nord3!35] plot[domain=-0.45:0.45,samples=60] (\x,{1.7*exp(-(\x/0.121)^2/2)}) -- cycle;
+            \draw[nord3,line width=0.8pt] plot[domain=-0.45:0.45,samples=60] (\x,{1.7*exp(-(\x/0.121)^2/2)});
+            \draw[accent,line width=1.6pt] (0.45,0) -- (0.45,1.15);
+            \draw[accent,line width=0.8pt] (0.31,0.55) -- (0.59,0.55) (0.31,0.45) -- (0.31,0.65) (0.59,0.45) -- (0.59,0.65);
+            \draw[nord3] (-1.35,0) -- (1.35,0);
+            \foreach \t/\l in {-1/$-1$,0/0,1/$+1$} {\draw[nord3] (\t,0) -- (\t,-0.1); \node[anchor=north,font=\fsBody,text=nord3,inner sep=2pt] at (\t,-0.1) {\l};}
+            \node[anchor=north,font=\fsBody,text=nord0,inner sep=2pt] (axis) at (0,-0.5) {distance from Bach, in spreads};
+            \node[anchor=north,font=\fsNote\itshape,text=nord3,inner sep=0pt,text width=5.5cm,align=center] (cap) at ([yshift=-6pt]axis.south) {136 melodies, 1,000 pairs of resamples; widths to scale};
+        \end{scope}
+        \coordinate (box top) at (0,2.3+0.35);
+        \coordinate (box bottom) at ([yshift=-8pt]cap.south);
+        \begin{scope}[on background layer]
+            \path[tile,fill=boxground] (box top) rectangle (6.1,0 |- box bottom);
+        \end{scope}
+        \node[part,anchor=north west] (p1) at (6.6,0 |- box top) {{\fsHead\color{nord0}\usebox\abcurve\ Bach against Bach\par}\vspace{1pt}{\fsBody\hyphenpenalty=10000 Two resamples of his harmonisations: outside this curve, a system differs\par}};
+        \node[part,anchor=south west] (p3) at (6.6,0 |- box bottom) {{\fsHead\color{nord0}\usebox\absystem\ A system\par}\vspace{1pt}{\fsBody\hyphenpenalty=10000 Outside the curve, inside the margin: different, yet equivalent\par}};
+        \node[part,anchor=west] at ($(p1.south west)!0.5!(p3.north west)$) {{\fsHead\color{nord0}\usebox\abmargin\ The margin\par}\vspace{1pt}{\fsBody\hyphenpenalty=10000 One spread on each side: a system whose 90\% interval stays inside is equivalent \cite{schuirmann1987}\par}};
+    \end{tikzpicture}\par
+    \vspace{10pt}
+    {\fsNote\color{nord3}\raggedright $z$, how far outside in widths of the curve, ranks and is not a probability. The same resampling tests the scatter and the shape; Holm over the measures \cite{holm1979}. The margin is a choice, loose on rare events\par}
 \end{frame}
 
-% IV-A of the report, between systems, without the formula: the distance of a typical run and the paired sign flips. The drawing is schematic: one melody,
-% Bach's value, thirty runs of one system and the single run of another, and the mean of the thirty.
+% IV-A of the report, between systems, without the formula, in the form of Against Bach: a box with the figure and its caption, its
+% three parts named beside it, each after a small icon. Above, one melody: Bach's value, a typical run of the walk and of another
+% system, and their distances from Bach. Below, the difference over all the melodies: how much closer the walk is (the other system's
+% distance minus the walk's), its mean as a point, and the curve of the means with the two systems swapped at random on each melody
+% (the paired sign flips, 20,000). Schematic. The test is the walk against each of the three other systems, two-tailed.
 \begin{frame}{Between Systems}
-    \vspace*{27.75pt}  % the block centred between the head and the foot
-    \lead{Which system comes closer to Bach, melody by melody?}
-    \begin{columns}[T,onlytextwidth]
-        \begin{column}{0.45\textwidth}
-            \centering
-            \begin{tikzpicture}[x=1cm,y=1cm]
-                \draw[nord3] (0,0) -- (5,0);
-                \draw[nord0,line width=1.2pt] (2.5,-0.15) -- (2.5,1.45);
-                \node[anchor=north,font=\fsBody,text=nord0,inner sep=2pt] at (2.5,-0.15) {Bach, on one melody};
-                \foreach \x in {1.1,1.5,1.7,2.0,2.2,2.6,2.9,3.1,3.4,3.8,4.1} \fill[accent] (\x,1.05) circle (0.07);
-                \draw[accent,line width=1pt] (2.58,1.05) circle (0.13);
-                \node[anchor=east,font=\fsBody,text=accent,inner sep=3pt] at (1.0,1.05) {many runs};
-                \fill[nord3] (3.5,0.45) circle (0.07);
-                \node[anchor=east,font=\fsBody,text=nord3,inner sep=3pt] at (1.0,0.45) {one run};
-            \end{tikzpicture}\par\vspace{4pt}
-            {\fsBody\color{nord3}\raggedright The mean of many runs (circled) sits closer to Bach than a typical run; one run has no such mean\par}
-        \end{column}
-        \begin{column}{0.51\textwidth}
-            \defn{A typical run}{Its distance from Bach, melody by melody: the mean of the runs would favour the system with more runs}
-            \defn{Test}{Paired sign flips over the melodies, at 5\%, with Holm over 24 tests: 8 measures, 3 systems}
-        \end{column}
-    \end{columns}
+    \vspace*{-2.5pt}  % the block centred between the head and the foot
+    \lead{Melody by melody, is the walk closer to Bach than the other?}
+    \vspace{4pt}
+    % the icons of the three parts, drawn before the picture (a picture inside a node of another inherits its options)
+    \newsavebox\bsone\newsavebox\bscurve\newsavebox\bsmean
+    \sbox\bsone{\tikz[baseline=0pt]{\draw[nord0,line width=1.2pt] (0.08,0) -- (0.08,0.32); \fill[accent] (0.24,0.13) circle[radius=2pt]; \fill[nord3] (0.46,0.13) circle[radius=2pt];}}
+    \sbox\bscurve{\tikz[baseline=0pt]{\fill[nord3!35] plot[domain=-0.28:0.28,samples=30] (\x,{0.3*exp(-(\x/0.08)^2/2)}) -- cycle; \draw[nord3,line width=0.7pt] plot[domain=-0.28:0.28,samples=30] (\x,{0.3*exp(-(\x/0.08)^2/2)});}}
+    \sbox\bsmean{\tikz[baseline=0pt]{\path (0,0) rectangle (0.3,0.3); \fill[accent] (0.15,0.13) circle[radius=2.8pt];}}
+    \begin{tikzpicture}[x=1cm,y=1cm,part/.style={text width=6.38cm,align=left,inner sep=0pt},
+        lab/.style={font=\fsBody,inner sep=2pt}]
+        \colorlet{boxground}{nord6!50!white}
+        \path (0,0) (12.98,0);  % the width of the body
+        % one melody
+        \draw[nord3] (0.5,2.3) -- (5.6,2.3);
+        \draw[nord0,line width=1.4pt] (1.6,2.05) -- (1.6,2.75);
+        \node[lab,anchor=north,text=nord0] at (1.6,2.05) {Bach};
+        \fill[accent] (2.7,2.3) circle[radius=2.8pt];
+        \node[lab,anchor=north,text=accent] at (2.7,2.05) {walk};
+        \fill[nord3] (4.6,2.3) circle[radius=2.8pt];
+        \node[lab,anchor=north,text=nord3] at (4.6,2.05) {other};
+        \draw[{Stealth[length=4pt]}-{Stealth[length=4pt]},accent,line width=0.8pt] (1.65,2.6) -- (2.65,2.6);
+        \draw[{Stealth[length=4pt]}-{Stealth[length=4pt]},nord3,line width=0.8pt] (1.65,2.9) -- (4.55,2.9);
+        % all the melodies
+        \fill[nord3!35] plot[domain=-0.55:0.55,samples=60] ({3.05+\x},{1.0*exp(-(\x/0.17)^2/2)}) -- cycle;
+        \draw[nord3,line width=0.8pt] plot[domain=-0.55:0.55,samples=60] ({3.05+\x},{1.0*exp(-(\x/0.17)^2/2)});
+        \draw[nord3] (0.5,0) -- (5.6,0);
+        \draw[nord3] (3.05,0) -- (3.05,-0.1);
+        \node[lab,anchor=north,text=nord3] at (3.05,-0.1) {0};
+        \fill[accent] (4.5,0) circle[radius=2.8pt];
+        \draw[-{Stealth[length=4pt]},nord0] (4.5,-0.75) -- (5.6,-0.75);
+        \node[lab,anchor=east,text=nord0] at (4.45,-0.75) {walk closer};
+        \node[anchor=north,font=\fsNote\itshape,text=nord3,inner sep=0pt,text width=5.5cm,align=center] (cap) at (3.05,-1.15) {Schematic: above one melody, below all 136};
+        \coordinate (box top) at (0,3.2);
+        \coordinate (box bottom) at ([yshift=-8pt]cap.south);
+        \begin{scope}[on background layer]
+            \path[tile,fill=boxground] (box top) rectangle (6.1,0 |- box bottom);
+            \draw[nord4,line width=0.6pt] (0.3,1.45) -- (5.8,1.45);
+        \end{scope}
+        \node[part,anchor=north west] (p1) at (6.6,0 |- box top) {{\fsHead\color{nord0}\usebox\bsone\ One melody\par}\vspace{1pt}{\fsBody\hyphenpenalty=10000 Each system's distance from Bach: here the walk is closer\par}};
+        \node[part,anchor=south west] (p3) at (6.6,0 |- box bottom) {{\fsHead\color{nord0}\usebox\bscurve\ Swapped at random\par}\vspace{1pt}{\fsBody\hyphenpenalty=10000 The two swapped on random melodies: chance alone. Past it, the walk is closer\par}};
+        \node[part,anchor=west] at ($(p1.south west)!0.5!(p3.north west)$) {{\fsHead\color{nord0}\usebox\bsmean\ All 136 melodies\par}\vspace{1pt}{\fsBody\hyphenpenalty=10000 How much closer the walk is, on average over the melodies\par}};
+    \end{tikzpicture}\par
+    \vspace{10pt}
+    {\fsNote\color{nord3}\raggedright A typical run per system: the mean distance of its runs, fair to a system with one run. 20,000 swaps; Holm over 24 tests (8 measures, 3 systems); the walk can also be farther\par}
 \end{frame}
 
-% IV-B of the report: the largest rejection rate of each test against Bach in 200 random halves of his values, against 5% and 10%.
-\begin{frame}{Calibration}
-    \vspace*{12.25pt}  % the block centred between the head and the foot
-    \lead{On Bach alone, a test at 5\% should reject 5\% of the time}
-    \begin{columns}[T,onlytextwidth]
-        \begin{column}{0.46\textwidth}
-            \centering
-            \begin{tikzpicture}[x=1cm,y=1cm]
-                \draw[nord3,dashed] (0,0.85) -- (5.0,0.85) node[anchor=west,font=\fsBody,text=nord3,inner sep=2pt] {5\%};
-                \draw[nord0,dashed] (0,1.7) -- (5.0,1.7) node[anchor=west,font=\fsBody,text=nord0,inner sep=2pt] {10\%};
-                \foreach \i/\v/\n/\c in {0/6.5/mean/nord10,1/9.5/distribution/nord10,2/14.5/variability/nord3} {
-                    \fill[\c] (\i*1.75+0.35,0) rectangle ++(0.8,\v*0.17);
-                    \node[anchor=south,font=\fsBody,inner sep=2pt,fill=nord6,fill opacity=0.8,text opacity=1] at (\i*1.75+0.75,\v*0.17) {\v\%};
-                    \node[anchor=north,font=\fsBody,inner sep=3pt] at (\i*1.75+0.75,0) {\n};}
-                \draw[nord3] (0,0) -- (5.0,0);
-            \end{tikzpicture}\par\vspace{4pt}
-            {\fsBody\color{nord3}\raggedright The largest rate of each test over the eight measures, in 200 random splits of Bach into halves\par}
-        \end{column}
-        \begin{column}{0.50\textwidth}
-            \defn{Rule}{A test is kept if its largest rate stays below 10\%; over all 24 tests the average is 6.5\%}
-            \defn{Variability}{Above 10\%: read as indicative}
-            \defn{Assumption}{Exchangeable melodies, which does not hold exactly}
-        \end{column}
-    \end{columns}
-\end{frame}
-
-% IV-C of the report: the decision rule of each claim, on a dark slide: one row per claim, a square of nord1
-% with its diagram, the keyword in its colour, the question and the rule that decides it.
+% IV-C of the report on a dark slide, three claims, three comparisons, the same two tests (user 2026-12-10): one row per claim, a square
+% of nord1 with its diagram; the keyword in its colour and the question in plain words; the comparison, after the icons of the two tests of
+% the slides before (the curve of the swaps of Between Systems, the band of the margin of Against Bach); the rule of the report, unchanged.
+% The note states the low bar as a choice and says that the results count both directions.
 \begin{frame}{Three Claims}
     \darkground
     \colorlet{qa}{nord13}\colorlet{qb}{nord12}\colorlet{qc}{nord7}  % Pairs in the orange that marks the pairs in every figure
     \vspace*{-3.5pt}  % the block centred between the head and the foot
+    % the icons of the two tests, light on the dark ground, drawn before the picture
+    \newsavebox\tcswap\newsavebox\tcband
+    \sbox\tcswap{\tikz[baseline=0pt]{\fill[nord4!35!nord0] plot[domain=-0.28:0.28,samples=30] (\x,{0.3*exp(-(\x/0.08)^2/2)}) -- cycle; \draw[nord4,line width=0.7pt] plot[domain=-0.28:0.28,samples=30] (\x,{0.3*exp(-(\x/0.08)^2/2)});}}
+    \sbox\tcband{\tikz[baseline=0pt]{\fill[nord4!45!nord0] (0,0) rectangle (0.56,0.3);}}
     \begin{tikzpicture}[x=1cm,y=1cm,fkey/.style={anchor=base west,font=\fsLead\bfseries,inner sep=0pt},
-        fq/.style={anchor=base west,font=\fsLead,text=nord6,inner sep=0pt},fa/.style={anchor=north west,font=\fsBody,text=nord4,inner sep=0pt,yshift=-5pt,align=left}]
+        fq/.style={anchor=base west,font=\fsLead,text=nord6,inner sep=0pt},
+        fc/.style={anchor=base west,font=\fsBody,text=nord6,inner sep=0pt},
+        fr/.style={anchor=base west,font=\fsBody,text=nord4!75!nord0,inner sep=0pt}]
         \path (0,0) (12.98,0);
-        \path[tile] (0.000,-0.300) rectangle ++(1.6,-1.6);
+\path[tile] (0.000,-0.300) rectangle ++(1.6,-1.6);
         \begin{scope}[shift={(0.800,-0.300)},scale=0.8889]
             \foreach \dx in {-0.6,-0.3} \foreach \y in {-0.45,-0.75,-1.05,-1.35} \fill[nord6] (\dx,\y) circle (0.07);
             \foreach \dx in {0.3,0.6} \foreach \y in {-0.45,-0.75,-1.05,-1.35} \fill[nord4!60!nord1] (\dx,\y) circle (0.07);
             \node[text=qa,font=\fontsize{14}{14}\selectfont\bfseries,inner sep=0pt] at (0,-0.9) {$\approx$};
         \end{scope}
-        \node[fkey,text=qa] at (2.100,-0.600) {Imitation};
-        \node[fq] at (2.100,-1.300) {Closer than each model, equivalent on all eight};
-        \node[fa] at (2.100,-1.300) {closer on at least one measure; if not equivalent, partly supported};
+
+
         \path[tile] (0.000,-2.350) rectangle ++(1.6,-1.6);
         \begin{scope}[shift={(0.800,-2.350)},scale=0.8889]
             \draw[draw=nord6,line width=0.8pt,fill=nord6,fill opacity=0.15,rounded corners=3.5pt] (-0.8,-0.54) rectangle (-0.28,-1.26);
@@ -138,19 +190,26 @@
             \foreach \a/\b in {0.4/-0.66,0.68/-0.66,0.4/-1.14,0.68/-1.14} \foreach \c/\d in {0.4/-0.66,0.68/-0.66,0.4/-1.14,0.68/-1.14} \draw[qb,line width=0.7pt] (\a,\b) -- (\c,\d);
             \foreach \x/\y in {0.4/-0.66,0.68/-0.66,0.4/-1.14,0.68/-1.14} \fill[nord6] (\x,\y) circle (0.07);
         \end{scope}
-        \node[fkey,text=qb] at (2.100,-2.650) {Pairs};
-        \node[fq] at (2.100,-3.350) {Closer than its pairwise projection};
-        \node[fa] at (2.100,-3.350) {on at least one measure; for this projection only};
+
+
         \path[tile] (0.000,-4.400) rectangle ++(1.6,-1.6);
         \begin{scope}[shift={(0.800,-4.400)},scale=0.8889]
             \foreach \i in {0,1,2} \foreach \j in {0,1,2} {\ifnum\i\j=12 \else \fill[nord6,rounded corners=1pt] ({-0.38*(1-\j)-0.13},{-0.52-0.38*\i+0.13}) rectangle ++(0.26,-0.26);\fi}
             \draw[qc,line width=0.8pt,rounded corners=1pt] ({0.38-0.13},{-0.52-0.38+0.13}) rectangle ++(0.26,-0.26);
         \end{scope}
-        \node[fkey,text=qc] at (2.100,-4.700) {Necessity};
-        \node[fq] at (2.100,-5.400) {Farther from Bach without the rule};
-        \node[fa] at (2.100,-5.400) {on at least one measure, for each rule removed in turn};
+        \node[fkey,text=qa] (kImitation) at (2.100,-0.720) {Imitation};
+        \node[fq] at ([xshift=8pt]kImitation.base east) {Imitates Bach better than the models?};
+        \node[fc] at (2.100,-1.280) {\usebox\tcswap\ the walk against the two models\quad\usebox\tcband\ against Bach};
+        \node[fr] at (2.100,-1.780) {closer on one measure and equivalent on all eight; partly, if only closer};
+        \node[fkey,text=qb] (kPairs) at (2.100,-2.770) {Pairs};
+        \node[fq] at ([xshift=8pt]kPairs.base east) {Do windows add something to pairs?};
+        \node[fc] at (2.100,-3.330) {\usebox\tcswap\ the walk against its pairwise projection};
+        \node[fr] at (2.100,-3.830) {closer on at least one measure; for this projection only};
+        \node[fkey,text=qc] (kNecessity) at (2.100,-4.820) {Necessity};
+        \node[fq] at ([xshift=8pt]kNecessity.base east) {Is each rule needed?};
+        \node[fc] at (2.100,-5.380) {\usebox\tcswap\ the walk against itself without the rule, ten removals};
+        \node[fr] at (2.100,-5.880) {needed if farther without it on at least one measure};
     \end{tikzpicture}\par
-    \vspace{6pt}
-    {\fsBody\color{nord4}\raggedright A two-tailed test at 5\% decides each difference; its sign gives the direction.\par
-    Closer on one measure is weak, met against the walk too: both directions are reported\par}
+    \vspace{8pt}
+    {\fsBody\color{nord4}\raggedright At least one measure is a low bar, which the other systems also clear against the walk: the results count both directions, measure by measure\par}
 \end{frame}

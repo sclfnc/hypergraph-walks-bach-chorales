@@ -1,110 +1,100 @@
 % !TeX root = ../talk.tex
 
-% Section V of the report, split by question: Imitation (V-A, the cadences V-C and the other results V-D) and Pairs (V-B, with the
+% Section V of the report, split by question: Imitation (V-A; the cadences V-C and the other results V-D in one slide, Beyond the Claim) and Pairs (V-B, with the
 % two-note walk of VI-B). Each section closes on a dark slide with its verdict.
 \section{Imitation}
 
 % V-A of the report: the verdict on the figure of the equivalence test (Figure 3 of the report, redrawn in TikZ by
-% figures/against_bach.py from data/interim/09_equivalence.csv, 8 pt type).
+% figures/against_bach.py from data/interim/09_equivalence.csv, 8 pt type), in a box as The Task's with its caption. Beside it, each
+% half of the claim after the icon of its test, as in Three Claims: the swaps (closer and farther, from data/interim/09_superiority.csv)
+% and the margin; then the check of notebook 09: on three measures a value of zero is equivalent, and on the other five the walk and
+% both models are equivalent on four.
 \begin{frame}{Imitation}
-    \vspace*{1pt}  % the block centred between the head and the foot
-    \lead{Partly supported: equivalent to Bach on seven of eight}
-    \begin{columns}[T,onlytextwidth]
-        \begin{column}{253pt}
-            \noindent\input{figures/against_bach}
-        \end{column}
-        \begin{column}{\dimexpr\textwidth-265pt\relax}
-            \vspace{4pt}
-            {\fsBody\raggedright
-            Closer than the two models on 3 and 6 measures\par\vspace{8pt}
-            Outside the band only on the step: 1.3 spreads below\par\vspace{8pt}
-            Where Bach's events are rare, the test can hardly fail\par}
-            \vspace{8pt}
-            {\fsNote\color{nord3}\raggedright Mean minus Bach's, in spreads, 90\% interval\par}
-        \end{column}
-    \end{columns}
+    \vspace*{0pt}  % the block centred between the head and the foot
+    % the verdict at the top right, on the line of the title: the mark of Three Answers in the colour of Imitation and the verdict's
+    % words, light on a small band of nord1 rounded as the claims' tiles (yellow on the light ground would not read)
+    \begin{tikzpicture}[remember picture,overlay]
+        \node[anchor=east,fill=nord1,rounded corners=3pt,inner xsep=7pt,inner ysep=4pt,font=\large,text=nord6]
+            at ([xshift=-42.7pt,yshift=-33pt]current page.north east) {{\color{nord13}\faAdjust}\ Partly supported};
+    \end{tikzpicture}%
+    \lead{Equivalent to Bach on seven of eight}
+    \vspace{2pt}
+    \newsavebox\imfig\newsavebox\imswap\newsavebox\imband
+    \sbox\imfig{\input{figures/against_bach}\unskip}  % unskip: the end of the file would add a space on the right
+    \sbox\imswap{\tikz[baseline=0pt]{\fill[nord3!35] plot[domain=-0.28:0.28,samples=30] (\x,{0.3*exp(-(\x/0.08)^2/2)}) -- cycle; \draw[nord3,line width=0.7pt] plot[domain=-0.28:0.28,samples=30] (\x,{0.3*exp(-(\x/0.08)^2/2)});}}
+    \sbox\imband{\tikz[baseline=0pt]{\fill[nord4] (0,0) rectangle (0.56,0.3);}}
+    \begin{tikzpicture}[x=1cm,y=1cm,part/.style={text width=\dimexpr12.98cm-\wd\imfig-14pt-14pt\relax,align=left,inner sep=0pt,font=\fsBody}]
+        \colorlet{boxground}{nord6!50!white}
+        \path (0,0) (12.98,0);  % the width of the body
+        \node[tile,fill=boxground,anchor=north west,inner sep=7pt,align=center] (box) at (0,0) {\usebox\imfig\\[3pt]
+            \parbox{\wd\imfig}{\centering\fsNote\itshape\color{nord3}Mean minus Bach's in spreads, 90\% interval; legend: measures of 8 equivalent within 1 (band) and 0.5 (dashed)}};
+        \node[part,anchor=north west] (p1) at ([xshift=14pt]box.north east) {{\hyphenpenalty=10000 \usebox\imswap\ Closer than the hidden Markov model on 3 measures, farther on 1; than DeepBach on 6, farther on 2\par}};
+        \node[part,anchor=south west] (p3) at ([xshift=14pt]box.south east) {{\fsNote\color{nord3}\hyphenpenalty=10000 On three measures even zero events would be equivalent; on the other five, the walk and both models are equivalent on four\par}};
+        \node[part,anchor=west] at ($(p1.south west)!0.5!(p3.north west)$) {{\hyphenpenalty=10000 \usebox\imband\ Equivalent on 7 of 8: only the step lies outside the band, 1.3 spreads below\par}};
+    \end{tikzpicture}\par
 \end{frame}
 
-% V-A of the report, in short: what equivalence leaves, with the constant of Table III as the one figure. Said aloud if asked: the tune
-% groups, the distribution test, the other settings of Bach.
+% V-A of the report, in short: what the distance of a typical run rewards. The constant of Table III, Bach's median over the 109
+% development chorales for every melody, comes closer than every system: the distance favours a system that varies little, and the
+% walk varies less than Bach. Beside it, what still separates the walk from Bach, and Bach's own other settings (39 melodies, 110
+% settings: 0.835 spreads from the test harmonisation, the walk 0.836 on the same melodies). The calibration of the tests against Bach has no
+% slide and no note (user 2026-12-10): said aloud, with the tune groups and the distribution test, if asked.
 \begin{frame}{What Still Differs}
-    \vspace*{29.75pt}  % the block centred between the head and the foot
-    \lead{Equivalent, yet still told apart from Bach}
-    \vspace{6pt}
-    \begin{columns}[c,onlytextwidth]
-        \begin{column}{0.48\textwidth}
-            \begin{tikzpicture}[x=1cm,y=1cm,lab/.style={anchor=east,font=\fsBody,inner sep=0pt},val/.style={anchor=west,font=\fsBody,inner sep=2pt}]
-                \foreach \r/\n/\v/\c in {0/Constant/0.67/nord3,1/Walk/0.87/accent,2/Hidden Markov/0.97/nord3,3/DeepBach/1.22/nord3,4/Projection/1.45/nord12} {
-                    \node[lab] at (2.3,-\r*0.6-0.17) {\n};
-                    \fill[\c] (2.45,-\r*0.6) rectangle ++(\v*1.5,-0.34);
-                    \node[val] at (2.45+\v*1.5,-\r*0.6-0.17) {\v};}
-            \end{tikzpicture}\par\vspace{8pt}
-            {\fsBody\color{nord3}\raggedright Average distance from Bach, in his spreads\par}
-        \end{column}
-        \begin{column}{0.46\textwidth}
-            {\fsBody\raggedright
-            The test of the mean separates the walk from Bach on four of nine measures\par\vspace{8pt}
-            The walk varies less than Bach across melodies\par\vspace{8pt}
-            A constant, Bach's median for every melody, comes closer still\par}
-        \end{column}
-    \end{columns}
+    \vspace*{12.5pt}  % the block centred between the head and the foot
+    \lead{Closer partly by varying less: a constant comes closer still}
+    \vspace{2pt}
+    \begin{tikzpicture}[x=1cm,y=1cm,lab/.style={anchor=east,font=\fsBody,inner sep=0pt},val/.style={anchor=west,font=\fsBody,inner sep=2pt},
+        part/.style={text width=6.38cm,align=left,inner sep=0pt}]
+        \colorlet{boxground}{nord6!50!white}
+        \path (0,0) (12.98,0);  % the width of the body
+        \foreach \r/\n/\v/\c in {0/Constant/0.67/nord3!40,1/Walk/0.87/accent,2/Hidden Markov/0.97/nord3,3/DeepBach/1.22/nord3,4/Projection/1.45/nord12} {
+            \node[lab] at (2.3,-\r*0.82-0.25) {\n};
+            \fill[\c] (2.45,-\r*0.82) rectangle ++(\v*2.0,-0.5);
+            \node[val] at (2.45+\v*2.0,-\r*0.82-0.25) {\v};}
+        \node[anchor=north,font=\fsNote\itshape,text=nord3,inner sep=0pt,text width=5.5cm,align=center] (cap) at (3.05,-4.05) {Distance of a typical run from Bach, averaged over the measures, in his spreads};
+        \coordinate (box top) at (0,0.4);
+        \coordinate (box bottom) at ([yshift=-8pt]cap.south);
+        \begin{scope}[on background layer]
+            \path[tile,fill=boxground] (box top) rectangle (6.1,0 |- box bottom);
+        \end{scope}
+        \node[part,anchor=north west] (p1) at (6.6,0 |- box top) {{\fsHead\color{nord0}Varies less\par}\vspace{1pt}{\fsBody\hyphenpenalty=10000 The walk varies less than Bach on five of eight measures, by a test read as indicative\par}};
+        \node[part,anchor=south west] (p3) at (6.6,0 |- box bottom) {{\fsHead\color{nord0}Bach's other settings\par}\vspace{1pt}{\fsBody\hyphenpenalty=10000 On 39 melodies they lie as far from him as the walk: 0.835 against 0.836\par}};
+        \node[part,anchor=west] at ($(p1.south west)!0.5!(p3.north west)$) {{\fsHead\color{nord0}Still different\par}\vspace{1pt}{\fsBody\hyphenpenalty=10000 The test of the mean separates the walk from Bach on four of nine measures\par}};
+    \end{tikzpicture}\par
 \end{frame}
 
-% V-C and V-D of the report, in short: the share of Bach's cadence type at the last fermata and of his chord at the beats, against
-% a guess (his most common type; the most common chord for the soprano's pitch class). Said aloud if asked: the p-values, all
-% fermatas, Bach's other settings, the copying of the two models.
-\begin{frame}{Cadences and Chords}
-    \vspace*{11.25pt}  % the block centred between the head and the foot
-    \lead{Cadences and chords: about as good as a guess}
-    \vspace{6pt}
-    \begin{columns}[T,onlytextwidth]
-        \begin{column}{0.48\textwidth}
-            {\fsHead\color{accent}Bach's cadence, last fermata\par}\vspace{8pt}
-            \begin{tikzpicture}[x=1cm,y=1cm,lab/.style={anchor=east,font=\fsBody,inner sep=0pt},val/.style={anchor=west,font=\fsBody,inner sep=2pt}]
-                \foreach \r/\n/\v/\c in {0/Guess/84/nord3,1/Hidden Markov/81/nord3,2/Projection/79/nord12,3/Walk/71/accent,4/DeepBach/37/nord3} {
-                    \node[lab] at (2.3,-\r*0.6-0.17) {\n};
-                    \fill[\c] (2.45,-\r*0.6) rectangle ++(\v*0.036,-0.34);
-                    \node[val] at (2.45+\v*0.036,-\r*0.6-0.17) {\v\%};}
-            \end{tikzpicture}\par
-        \end{column}
-        \begin{column}{0.48\textwidth}
-            {\fsHead\color{accent}Bach's chord, at the beats\par}\vspace{8pt}
-            \begin{tikzpicture}[x=1cm,y=1cm,lab/.style={anchor=east,font=\fsBody,inner sep=0pt},val/.style={anchor=west,font=\fsBody,inner sep=2pt}]
-                \foreach \r/\n/\v/\c in {0/Hidden Markov/58/nord3,1/Walk/47/accent,2/Guess/45/nord3,3/Projection/37.3/nord12,4/DeepBach/32.5/nord3} {
-                    \node[lab] at (2.3,-\r*0.6-0.17) {\n};
-                    \fill[\c] (2.45,-\r*0.6) rectangle ++(\v*0.036,-0.34);
-                    \node[val] at (2.45+\v*0.036,-\r*0.6-0.17) {\v\%};}
-            \end{tikzpicture}\par
-        \end{column}
-    \end{columns}
-    \vspace{12pt}
-    {\fsBody\color{nord3}\raggedright Guess: Bach's most common cadence, or his most common chord for the soprano's note. The walk also copies Bach's own lower voices in 12\% of the cells\par}
-\end{frame}
-
-% V-D of the report, Table IV: the basic errors; bold and marks as in the report.
-\begin{frame}{Basic Errors}
-    \lead{Fewer errors than Bach's: a distance, not better music}
-    {\fsBody\renewcommand\arraystretch{1.25}\setlength\tabcolsep{7pt}
-    \begin{tabular}{@{}l*{5}{l}@{}}
-        & \bfseries Bach & \bfseries Walk & \bfseries HMM & \bfseries DB & \bfseries Proj. \\
-        \midrule
-        Beats outside a chord (\%) & 9.0 & {\bfseries 5.15} & {\bfseries 3.0}\closer & {\bfseries 11.3} & {\bfseries 24.8}\closer \\
-        Beats with a clash (\%) & 21.3 & {\bfseries 15.2} & {\bfseries 10.7}\closer & {\bfseries 25.3} & {\bfseries 44.8}\closer \\
-        Odd leaps per 100 moves & 0.38 & 0.27 & {\bfseries 0.70} & 0.53\closer & 0.48\closer \\
-    \end{tabular}}
-    \tablenote{Bold: mean different from Bach (Holm, three per system). \closer{} Walk closer to Bach (typical run; Holm, nine). No system is significantly closer than the walk}
-    \vspace{6pt}
-    \begin{columns}[T,onlytextwidth]
-        \begin{column}{0.31\textwidth}
-            \defn{Outside}{The voices fit no triad or seventh chord}
-        \end{column}
-        \begin{column}{0.31\textwidth}
-            \defn{Clash}{Two voices, one attacking, a second or a seventh apart}
-        \end{column}
-        \begin{column}{0.31\textwidth}
-            \defn{Odd leap}{A tritone or more than an octave, in alto and tenor}
-        \end{column}
-    \end{columns}
+% V-C and V-D of the report on one slide (user 2026-12-10: the results on which no claim rests): three cards across the body, each with the
+% walk's figure large, its reference beneath and the verdict at the foot. Cadences: Bach's type at the last fermata, the walk 71% against a
+% guess of 84% (adjusted p = 0.0001), the hidden Markov model 81%. Chords: Bach's root and quality at the beats, the walk 47% against a
+% guess of 45%, the hidden Markov model 58%. Textbook faults (Table IV): beats outside a chord, the walk 5.15% against Bach's 9.0%; clashes
+% and odd leaps go the same way; Bach writes them on purpose (passing notes, suspensions). Said aloud if asked: DeepBach and the projection,
+% all the fermatas (53% against 51%), Bach's other settings (69% at 226 fermatas), the copying, the definitions of the faults.
+\begin{frame}{Beyond the Claim}
+    \vspace*{2.5pt}  % the block centred between the head and the foot
+    \lead{No claim rests on these: weak cadences, fair chords, few faults}
+    \vspace{2pt}
+    \begin{tikzpicture}[x=1cm,y=1cm,chead/.style={anchor=north west,font=\fsHead,text=nord0,inner sep=0pt},
+        csub/.style={anchor=north west,font=\fsNote,text=nord3,inner sep=0pt,text width=3.6cm,align=left},
+        cbig/.style={anchor=north west,font=\fontsize{30}{30}\selectfont,text=accent,inner sep=0pt},
+        cref/.style={anchor=north west,font=\fsBody,text=nord3,inner sep=0pt,text width=3.6cm,align=left},
+        cverd/.style={anchor=south west,font=\fsBody\bfseries,text=nord0,inner sep=0pt,text width=3.6cm,align=left}]
+        \colorlet{boxground}{nord6!50!white}
+        \path (0,0) (12.98,0);  % the width of the body
+        \foreach \i/\h/\s/\b/\r/\v in {
+            0/Cadences/{Bach's type, last fermata}/71\%/{guess 84\%\\hidden Markov 81\%}/{Below a guess},
+            1/Chords/{Bach's chord at the beats}/47\%/{guess 45\%\\hidden Markov 58\%}/{Just above a guess},
+            2/Textbook faults/{beats outside a chord}/5.15\%/{Bach 9.0\%\\clashes, leaps alike}/{Fewer than Bach: \mbox{farther}, not better}} {
+            \begin{scope}[shift={(\i*4.443,0)}]
+                \path[tile,fill=boxground] (0,0) rectangle (4.093,-5.0);
+                \node[chead] at (0.3,-0.3) {\h};
+                \node[csub] at (0.3,-0.8) {\hyphenpenalty=10000 \s};
+                \node[cbig] at (0.3,-1.4) {\b};
+                \node[cref] at (0.3,-2.75) {\r};
+                \node[cverd] at (0.3,-4.7) {\hyphenpenalty=10000 \v};
+            \end{scope}}
+    \end{tikzpicture}\par
+    \vspace{10pt}
+    {\fsNote\color{nord3}\raggedright Guess: his most common cadence type, or his most common chord for the soprano's note. No system is significantly closer to Bach's faults than the walk\par}
 \end{frame}
 
 % The closing slide of the section: the verdict, each condition of the claim met or not, and what qualifies it.
