@@ -1,85 +1,65 @@
 % !TeX root = ../talk.tex
 
-% Section VII of the report: the three answers and the next step on a dark slide built as Three Questions and Three Claims, then a
-% blind listening, the light close of the talk, without the navigation panel.
+% Section VII of the report: the three answers on a dark slide in the style of the title page, with a blind listening in its band.
 \section{Discussion and Conclusions}
 
-% The decision of each claim as answered, on a dark slide built as Three Questions and Three Claims.
-% The verdict of each claim as a mark, in the words of the report: a green check for supported, a yellow half disc for partly
-% supported (the tilde would read as the yellow approximately-equal sign of Imitation); no claim is rejected, so no red cross. A fourth
-% row, Hearing, gives the next step, a discrimination test with listeners as in DeepBach (Section 3.2) and BachBot, with an arrow.
+% The three answers in the style of the title page: three columns on nord0 in the grammar of The Gap, each a square of nord1 with the
+% symbol of its claim, the name in its colour, the verdict as a mark in the words of the report (green check supported, yellow half disc
+% partly supported) and one line of what holds. Under them the band of nord1 of the title page, 90 pt, with its shadow: the blind
+% listening of notebook 15 (user 2026-12-09), two small round buttons where the title page has the QR code; the second step names them.
+% The files are neutral copies in data/audio/listen/ (outside the deck, not redistributed), opened by the system player through run:
+% links; the order was drawn at random, A is Bach and B the walk.
 \begin{frame}{Three Answers}
     \darkground
     \colorlet{qa}{nord13}\colorlet{qb}{nord12}\colorlet{qc}{nord7}  % Pairs in the orange that marks the pairs in every figure
-    \vspace*{-7.25pt}  % the block centred between the head and the foot
-    \begin{tikzpicture}[x=1cm,y=1cm,fkey/.style={anchor=base west,font=\fsLead\bfseries,inner sep=0pt},
-        fq/.style={anchor=base west,font=\fsLead,text=nord6,inner sep=0pt},fa/.style={anchor=north west,font=\fsBody,text=nord4,inner sep=0pt,yshift=-5pt,align=left},fm/.style={anchor=base,font=\fsLead,inner sep=0pt}]
-        \path (0,0) (12.98,0);
-        \path[tile] (0.000,-0.300) rectangle ++(1.4,-1.4);
-        \begin{scope}[shift={(0.700,-0.300)},scale=0.7778]
+    \begin{tikzpicture}[x=1cm,y=1cm,fname/.style={anchor=north,font=\fsLead\bfseries,inner sep=0pt},
+        fv/.style={anchor=north,align=center,text width=4.1cm,font=\large,text=nord6,inner sep=0pt},
+        fa/.style={anchor=north,align=center,text width=4.1cm,font=\fsBody,text=nord4,inner sep=0pt}]
+        \path (0,0) (12.98,0);  % the width of the body, so that the columns sit on its margins
+        \foreach \x in {2.163,6.49,10.817} \path[tile] (\x-0.6,0) rectangle ++(1.2,-1.2);
+        \begin{scope}[shift={(2.163,0)},scale=0.6667]
             \foreach \dx in {-0.6,-0.3} \foreach \y in {-0.45,-0.75,-1.05,-1.35} \fill[nord6] (\dx,\y) circle (0.07);
             \foreach \dx in {0.3,0.6} \foreach \y in {-0.45,-0.75,-1.05,-1.35} \fill[nord4!60!nord1] (\dx,\y) circle (0.07);
             \node[text=qa,font=\fontsize{14}{14}\selectfont\bfseries,inner sep=0pt] at (0,-0.900) {$\approx$};
         \end{scope}
-        \node[fkey,text=qa] at (1.900,-0.600) {Imitation};
-        \node[fm,text=nord13] at (2.150,-1.250) {\faAdjust};
-        \node[fq] at (2.700,-1.250) {Partly supported};
-        \node[fa] at (2.700,-1.250) {closer than each model on some measures; a constant, closer still};
-        \path[tile] (0.000,-2.000) rectangle ++(1.4,-1.4);
-        \begin{scope}[shift={(0.700,-2.000)},scale=0.7778]
+        \begin{scope}[shift={(6.49,0)},scale=0.6667]
             \draw[draw=nord6,line width=0.8pt,fill=nord6,fill opacity=0.15,rounded corners=3.5pt] (-0.8,-0.54) rectangle (-0.28,-1.26);
             \foreach \x/\y in {-0.68/-0.66,-0.4/-0.66,-0.68/-1.14,-0.4/-1.14} \fill[nord6] (\x,\y) circle (0.07);
             \draw[-{Stealth[length=3.5pt]},nord4,line width=0.7pt] (-0.18,-0.9) -- (0.18,-0.9);
             \foreach \a/\b in {0.4/-0.66,0.68/-0.66,0.4/-1.14,0.68/-1.14} \foreach \c/\d in {0.4/-0.66,0.68/-0.66,0.4/-1.14,0.68/-1.14} \draw[qb,line width=0.7pt] (\a,\b) -- (\c,\d);
             \foreach \x/\y in {0.4/-0.66,0.68/-0.66,0.4/-1.14,0.68/-1.14} \fill[nord6] (\x,\y) circle (0.07);
         \end{scope}
-        \node[fkey,text=qb] at (1.900,-2.300) {Pairs};
-        \node[fm,text=nord14] at (2.150,-2.950) {\faCheck};
-        \node[fq] at (2.700,-2.950) {Supported, for this projection only};
-        \node[fa] at (2.700,-2.950) {closer on five of eight; another model on pairs may do better};
-        \path[tile] (0.000,-3.700) rectangle ++(1.4,-1.4);
-        \begin{scope}[shift={(0.700,-3.700)},scale=0.7778]
+        \begin{scope}[shift={(10.817,0)},scale=0.6667]
             \foreach \i in {0,1,2} \foreach \j in {0,1,2} {\ifnum\i\j=12 \else \fill[nord6,rounded corners=1pt] ({-0.38*(1-\j)-0.13},{-0.52-0.38*\i+0.13}) rectangle ++(0.26,-0.26);\fi}
             \draw[qc,line width=0.8pt,rounded corners=1pt] ({0.38-0.13},{-0.52-0.38+0.13}) rectangle ++(0.26,-0.26);
         \end{scope}
-        \node[fkey,text=qc] at (1.900,-4.000) {Necessity};
-        \node[fm,text=nord14] at (2.150,-4.650) {\faCheck};
-        \node[fq] at (2.700,-4.650) {Supported for five of ten removals};
-        \node[fa] at (2.700,-4.650) {the admission most; together the rules weigh far more};
-        \path[tile] (0.000,-5.400) rectangle ++(1.4,-1.4);
-        \node[text=nord6,inner sep=0pt,font=\fontsize{19}{19}\selectfont] at (0.700,-6.100) {\faHeadphones};
-        \node[fkey,text=nord8] at (1.900,-5.700) {Hearing};
-        \node[fm,text=nord4] at (2.150,-6.350) {\faArrowRight};
-        \node[fq] at (2.700,-6.350) {Next step: a discrimination test};
-        \node[fa] at (2.700,-6.350) {Bach or the walk? As for DeepBach \cite{hadjeres2017} and BachBot \cite{liang2017}};
-    \end{tikzpicture}\par
-    \vspace{4pt}
-    {\fsBody\color{nord4}\raggedright A walk on a hypergraph harmonises with counts and nine rules, and no fitted parameter\par}
-\end{frame}
-
-% The listening, a section of its own: from here on, with the references, no navigation panel (talk.tex) and the body from 40 pt.
-\section{Listen}
-\outsidetalk
-
-% Notebook 15: one test melody heard blind, as Bach set it and as the walk sets it. The files are neutral copies in data/audio/listen/
-% (outside the deck, not redistributed), opened by the system player through run: links; the order was drawn at random,
-% A is Bach and B the walk, and the second step reveals it.
-\begin{frame}{Listen}
-    \lead{One test melody, set by Bach and by the walk: which is which?}
-    \vspace{14pt}
-    \centering
-    \begin{tikzpicture}[x=1cm,y=1cm]
-        \path[tile] (0,0) rectangle ++(2.2,-2.2);
-        \node[text=nord6,inner sep=0pt,font=\fontsize{26}{26}\selectfont] at (1.1,-1.1) {\href{run:../../data/audio/listen/a.mp3}{\parbox[c][2.2cm][c]{2.2cm}{\centering\faPlay}}};
-        \node[anchor=base,font=\fsLead,text=nord0,inner sep=0pt] at (1.1,-2.85) {A};
-        \alt<2>{\node[anchor=base,font=\fsLead,text=accent,inner sep=0pt] at (1.1,-3.5) {Bach};}{\node[anchor=base,font=\fsLead,text opacity=0,inner sep=0pt] at (1.1,-3.5) {Bach};}
-    \end{tikzpicture}\hspace{2.2cm}%
-    \begin{tikzpicture}[x=1cm,y=1cm]
-        \path[tile] (0,0) rectangle ++(2.2,-2.2);
-        \node[text=nord6,inner sep=0pt,font=\fontsize{26}{26}\selectfont] at (1.1,-1.1) {\href{run:../../data/audio/listen/b.mp3}{\parbox[c][2.2cm][c]{2.2cm}{\centering\faPlay}}};
-        \node[anchor=base,font=\fsLead,text=nord0,inner sep=0pt] at (1.1,-2.85) {B};
-        \alt<2>{\node[anchor=base,font=\fsLead,text=accent,inner sep=0pt] at (1.1,-3.5) {Walk};}{\node[anchor=base,font=\fsLead,text opacity=0,inner sep=0pt] at (1.1,-3.5) {Walk};}
-    \end{tikzpicture}\par
-    \vfill
-    {\fsNote\color{nord3}\raggedright BWV 287, chosen by a rule fixed before listening: the major test melody whose grid is closest to 256 cells. Woodwinds, 72 quarters a minute; the walk held out by tune, seed 0. An illustration, not a listening test\par}
+        \node[fname,text=qa] at (2.163,-1.45) {Imitation};
+        \node[fname,text=qb] at (6.49,-1.45) {Pairs};
+        \node[fname,text=qc] at (10.817,-1.45) {Necessity};
+        \node[fv] at (2.163,-2.0) {{\color{nord13}\faAdjust}\ Partly supported};
+        \node[fv] at (6.49,-2.0) {{\color{nord14}\faCheck}\ Supported};
+        \node[fv] at (10.817,-2.0) {{\color{nord14}\faCheck}\ Supported};
+        \node[fa] at (2.163,-2.65) {closer than each model on some measures; a constant, closer still};
+        \node[fa] at (6.49,-2.65) {closer on five of eight, for this projection only};
+        \node[fa] at (10.817,-2.65) {for five of ten removals, the admission most};
+    \end{tikzpicture}
+    \begin{tikzpicture}[remember picture,overlay,x=1pt,y=1pt,
+        play/.style={draw=nord4!70!nord1,line width=0.6pt,fill=nord0!60!nord1},
+        key/.style={anchor=base west,font=\fsLead\bfseries,text=nord6,inner sep=0pt},
+        who/.style={anchor=base west,font=\fsLead,text=nord8,inner sep=0pt}]
+        \coordinate (O) at (current page.south west);
+        \fill[nord1] (O) rectangle ++(\paperwidth,90);
+        \fill[black,opacity=0.24,path fading=north] ($(O)+(0,90)$) rectangle ($(O)+(\paperwidth,93)$);  % the shadow of the band
+        \node[anchor=west,inner sep=0] at ($(O)+(45,45)$) {\begin{minipage}{265pt}\raggedright
+            {\large\color{nord4}Last step\dots\par}\vskip5pt
+            {\fontsize{18pt}{22pt}\selectfont\color{nord6}{\color{nord8}\faHeadphones}\ Bach or the walk?\par}\vskip7pt
+            {\fsNote\color{nord4!70!nord1}BWV 287, the walk held out by tune, seed 0\par}\end{minipage}};
+        \foreach \k/\f/\y/\w in {A/a/60/Bach,B/b/31/Walk} {
+            \coordinate (p\f) at ($(O)+(\dimexpr\paperwidth-120pt\relax,\y pt)$);
+            \path[play] (p\f) circle (11pt);
+            \node[inner sep=0pt] at (p\f) {\href{run:../../data/audio/listen/\f.mp3}{\parbox[c][22pt][c]{22pt}{\centering\fontsize{8}{8}\selectfont\color{nord6}\hspace{1.2pt}\faPlay}}};
+            \node[key] at ($(p\f)+(20pt,-5pt)$) {\k};
+            \only<2>{\node[who] at ($(p\f)+(40pt,-5pt)$) {\w};}
+        }
+    \end{tikzpicture}
 \end{frame}

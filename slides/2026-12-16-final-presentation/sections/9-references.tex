@@ -1,9 +1,40 @@
 % !TeX root = ../talk.tex
 
+\makeatletter\setbeamertemplate{footline}{\hbox to\paperwidth{\rlap{\talk@head}\hfill}}\makeatother  % the title only: no page number, no progress line
+% The thanks, before the references (user 2026-12-09), in the style of the title page (talk.tex): the mark, a line in spaced capitals,
+% the words at title size, the band of nord1 with its shadow, who and when, and the QR code of the repository; above the band the
+% credits, as on the closing slides of 2026-10-19 and 2026-11-23, at 8 pt (the floor of the deck). No page number, no line: the foot of the references is set before it.
+\begin{frame}[noframenumbering]
+    \darkground
+    \expandafter\gdef\csname talk@title\endcsname{}  % the head of the references' foot then draws nothing
+    \begin{tikzpicture}[remember picture,overlay,x=1pt,y=1pt]
+        \coordinate (O) at (current page.south west);
+        \fill[nord1] (O) rectangle ++(\paperwidth,100);
+        \fill[black,opacity=0.24,path fading=north] ($(O)+(0,100)$) rectangle ($(O)+(\paperwidth,103)$);
+        \node[anchor=north west,inner sep=0] at ($(O)+(45,259.5)$) {\includegraphics[height=30pt]{unipi_mark_orizz_white}};
+        \node[anchor=west,inner sep=0] at ($(O)+(45,181)$) {\begin{minipage}{363.5pt}\raggedright
+            {\fontsize{10pt}{12pt}\selectfont\color{nord10!55!nord6}\addfontfeature{LetterSpace=10}HIGHER-ORDER INTERACTIONS IN BACH'S CHORALES\par}\vskip10pt
+            {\fontsize{34pt}{38pt}\selectfont\bfseries\color{nord6}Thank you\par}\end{minipage}};
+        % the credits, as in the earlier talks
+        \node[anchor=south,inner sep=0] at ($(O)+(0.5\paperwidth,114)$) {\begin{minipage}{\dimexpr\paperwidth-90pt\relax}
+            \fontsize{8pt}{10pt}\selectfont
+            \noindent\hbox to\linewidth{\color{nord4!40!nord0}\hrulefill\hspace{0.7em}{\color{nord4!70!nord0}Credits}\hspace{0.7em}\color{nord4!40!nord0}\hrulefill}\par\vspace{5pt}
+            {\color{nord4!70!nord0}\centering
+            \simpleicon{latex}\ \LaTeX\ Beamer and TikZ \quad
+            \simpleicon{fontawesome}\ Font Awesome and Simple Icons \quad
+            \raisebox{-0.12em}{\includegraphics[height=1.0em]{claude}}\ AI assistance: \href{https://claude.com/product/claude-code}{\color{nord8!60!nord0}Claude Code}\par}
+        \end{minipage}};
+        \node[anchor=west,inner sep=0] at ($(O)+(45,50)$) {\begin{minipage}{300pt}\raggedright
+            {\fontsize{18pt}{22pt}\selectfont\color{nord6}\insertauthor\par}\vskip9pt
+            {\fontsize{11.5pt}{16.5pt}\selectfont\color{nord4}\insertinstitute\par\insertdate\par}\end{minipage}};
+        \node[anchor=east,fill=nord6,rounded corners=5pt,inner sep=4pt] (qr) at ($(O)+(\dimexpr\paperwidth-45pt\relax,50pt)$) {\color{nord0}\qrcode[level=H,height=47pt]{https://github.com/sclfnc/hypergraph-walks-bach-chorales}};
+        \node[fill=nord6,rounded corners=2.5pt,inner sep=1.6pt] at (qr.center) {\fontsize{12pt}{12pt}\selectfont\color{nord0}\faGithub};
+    \end{tikzpicture}
+\end{frame}
+
 \extrasection{References}
-\setbeamertemplate{footline}{}
-\begin{frame}[allowframebreaks,noframenumbering]{References}
-    \tiny  % 6 pt: the references are read in the PDF, not on the screen; two pages fewer than at 8 pt
+\begin{frame}[allowframebreaks=0.88,noframenumbering]{References}  % 0.88: a bottom margin, as the foot here is empty
+    \scriptsize  % 8 pt, the floor of the deck (user 2026-12-09: 6 pt was too small)
     \bibliographystyle{unsrt}
     \bibliography{../../report/references}
 \end{frame}

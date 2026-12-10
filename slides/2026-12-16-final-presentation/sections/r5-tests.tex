@@ -4,6 +4,29 @@
 % between systems, the calibration, and the dark closing slide with the decision rule of each claim.
 \section{Tests and Claims}
 
+% IV-C of the report, the first slide of Tests (moved here by the user 2026-12-09, after the question that closes Model and Setup): Table I, the eight shares, and the ninth measure, the cadence type, in one table at the size of body text;
+% the note keeps what none of the eight reads. The limit of the cadence type (it ignores the scale degree) is said aloud.
+\begin{frame}{Nine Measures}
+    \relax  % a group right after the title would be read as the subtitle
+    \vspace{8pt}
+    {\fsBody\renewcommand\arraystretch{1.4}
+    \newcommand\ms[2]{\textcolor{nord0}{\bfseries #1} & \textcolor{nord3}{#2}\\}%
+    \begin{tabular}{@{}l@{\hspace{10pt}}>{\raggedright\arraybackslash}p{235pt}@{}}  % as the rules of the walk: the name, its description beside
+        \ms{Off-beat dissonance}{off-beat intervals that are seconds or sevenths}
+        \ms{Attacks per cell}{cells of a lower voice that hold an attack}
+        \ms{Direction after a step}{steps (1--2 semitones) with the next move the same way}
+        \ms{Direction after a leap}{leaps ($\geq$\,7 semitones) with the next move the same way}
+        \ms{Tenor over a tenth}{tenors spanning over 16 semitones (0 or 1)}
+        \ms{Voice crossing}{cells with a voice above its upper neighbour}
+        \ms{Wide spacing}{beats with soprano--alto or alto--tenor over 12 semitones}
+        \ms{Eighth notes}{notes of the lower voices that are eighths}
+        \noalign{\vspace{6pt}}
+        \ms{Cadence type}{the mix of cadence types at the fermatas, against Bach's, by total variation; chords by \cite{pardo2002}}
+    \end{tabular}\par}
+    \vspace{10pt}
+    {\fsNote\color{nord3}\raggedright The first eight are shares on each melody. None of them reads the chords, and none counts the parallels, on which the ban acts directly\par}
+\end{frame}
+
 % IV-A of the report, against Bach, without formulas: the distance in spreads, its comparison with Bach against himself, variability,
 % distribution and equivalence. The curve is a schematic normal density, not data: the differences between two resamples of Bach's
 % values, with the difference of a system marked. Said aloud if asked: the tails of each test, the Kolmogorov--Smirnov distance.
@@ -89,8 +112,8 @@
     \end{columns}
 \end{frame}
 
-% IV-C of the report: the decision rule of each claim, on a dark slide built as Three Questions (same squares, colours and rows),
-% so that each question of the introduction meets the rule that decides it.
+% IV-C of the report: the decision rule of each claim, on a dark slide: one row per claim, a square of nord1
+% with its diagram, the keyword in its colour, the question and the rule that decides it.
 \begin{frame}{Three Claims}
     \darkground
     \colorlet{qa}{nord13}\colorlet{qb}{nord12}\colorlet{qc}{nord7}  % Pairs in the orange that marks the pairs in every figure
