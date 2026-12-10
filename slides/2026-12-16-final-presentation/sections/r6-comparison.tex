@@ -1,7 +1,7 @@
 % !TeX root = ../talk.tex
 
 % Section V of the report, split by question: Imitation (V-A; the cadences V-C and the other results V-D in one slide, Beyond the Claim) and Pairs (V-B, with the
-% two-note walk of VI-B). Each section closes on a dark slide with its verdict.
+% two-note walk of VI-B). No section closes on a summary slide (user 2026-12-10): Three Answers sums up once.
 \section{Imitation}
 
 % V-A of the report: the verdict on the figure of the equivalence test (Figure 3 of the report, redrawn in TikZ by
@@ -97,115 +97,46 @@
     {\fsNote\color{nord3}\raggedright Guess: his most common cadence type, or his most common chord for the soprano's note. No system is significantly closer to Bach's faults than the walk\par}
 \end{frame}
 
-% The closing slide of the section: the verdict, each condition of the claim met or not, and what qualifies it.
-\begin{frame}{Imitation in Short}
-    \darkground
-    \vspace*{22.75pt}  % the block centred between the head and the foot
-    \begin{tikzpicture}[x=1cm,y=1cm,fq/.style={anchor=base west,font=\fsLead,text=nord6,inner sep=0pt},
-        fc/.style={anchor=base west,font=\fsLead,text=nord6,inner sep=0pt}]
-        \path (0,0) (12.98,0);
-        \path[tile] (0.000,0) rectangle ++(1.6,-1.6);
-        \begin{scope}[shift={(0.800,0)},scale=0.8889]
-            \foreach \dx in {-0.6,-0.3} \foreach \y in {-0.45,-0.75,-1.05,-1.35} \fill[nord6] (\dx,\y) circle (0.07);
-            \foreach \dx in {0.3,0.6} \foreach \y in {-0.45,-0.75,-1.05,-1.35} \fill[nord4!60!nord1] (\dx,\y) circle (0.07);
-            \node[text=nord13,font=\fontsize{14}{14}\selectfont\bfseries,inner sep=0pt] at (0,-0.9) {$\approx$};
-        \end{scope}
-        \node[anchor=base west,font=\fsLead\bfseries,text=nord13,inner sep=0pt] at (2.100,-0.600) {Imitation};
-        \node[fq] at (2.100,-1.300) {Partly supported};
-        \node[anchor=base,text=nord14,inner sep=0pt,font=\fsLead] at (2.350,-2.500) {\faCheck};
-        \node[fc] at (2.900,-2.500) {Closer than each model on some measures};
-        \node[anchor=base,text=nord11,inner sep=0pt,font=\fsLead] at (2.350,-3.300) {\faTimes};
-        \node[fc] at (2.900,-3.300) {Equivalent on seven of eight, not on the step};
-    \end{tikzpicture}\par
-    \vspace{24pt}
-    {\fsBody\color{nord4}\raggedright A constant comes closer still, and the test of the mean separates the walk from Bach on four of nine measures.\par
-    The cadences and the chords are weak\par}
-\end{frame}
-
 \section{Pairs}
 
-% IV-B of the report, the third system, slimmed: a window and the clique of its pairs, on two squares of nord1 as in Three Claims,
-% the pairs in the orange that marks them in every figure. The admission by pairs is the premise of Where the Gain Comes From.
-\begin{frame}{The Pairwise Projection}
-    \vspace*{14pt}  % the block centred between the head and the foot
-    \lead{The walk with every window replaced by the pairs of its notes}
-    \vspace{10pt}
-    {\centering
-    \begin{tikzpicture}[x=1cm,y=1cm,scale=1.4]
-        \path[tile] (0,0) rectangle ++(1.6,-1.6);
-        \path[tile] (2.4,0) rectangle ++(1.6,-1.6);
-        \draw[draw=nord6,line width=1pt,fill=nord6,fill opacity=0.15,rounded corners=4.5pt] (0.38,-0.38) rectangle (1.22,-1.22);
-        \foreach \x/\y in {0.55/-0.55,1.05/-0.55,0.55/-1.05,1.05/-1.05} \fill[nord6] (\x,\y) circle (0.075);
-        \draw[-{Stealth[length=6pt]},nord3,line width=1pt] (1.75,-0.8) -- (2.25,-0.8);
-        \foreach \a/\b in {2.95/-0.55,3.45/-0.55,2.95/-1.05,3.45/-1.05} \foreach \c/\d in {2.95/-0.55,3.45/-0.55,2.95/-1.05,3.45/-1.05} \draw[nord12,line width=1pt] (\a,\b) -- (\c,\d);
-        \foreach \x/\y in {2.95/-0.55,3.45/-0.55,2.95/-1.05,3.45/-1.05} \fill[nord6] (\x,\y) circle (0.075);
-        \node[anchor=north,font=\fsBody,text=nord3,inner sep=0pt] at (0.8,-1.75) {a window};
-        \node[anchor=north,font=\fsBody,text=nord3,inner sep=0pt] at (3.2,-1.75) {its six pairs};
-    \end{tikzpicture}\par
-    \vspace{18pt}
-    {\fsCard Same rules and choices as the walk;\par
-    \vspace{2pt}a candidate is admitted when each of its pairs occurs in the counts\par}}
+% Three Claims again, in two steps: the verdict of the claim before, then this claim open (user 2026-12-10).
+\begin{frame}{Three Claims}
+    \darkground
+    \only<1>{\threeclaims{2}{0}{0}{1}}\only<2>{\threeclaims{3}{1}{0}{2}}
 \end{frame}
 
-% V-B of the report (Figure 4) drawn from Table III: the distance of a typical run of the walk and of its projection on each measure.
+% V-B of the report (Figure 4, drawn from Table III): the distance of a typical run of the walk and of its projection on each measure, alone
+% in a box as The Task's so that the plot has the room; the only slide of Pairs (user 2026-12-10), the projection defined in Four Systems.
+% Two notes: the caution from the spread ratios of notebook 09 (of the six measures where the two differ, the closer one varies less on
+% five, not the eighth notes), and VI-B of the report in one line (the two-note walk: the walk's admission, windows of two notes at most;
+% closer than the projection on five of eight, typical run, Holm over 8). Said aloud if asked: the second step of VI-B (the walk closer
+% than the two-note walk on six of ten outcomes, two changes at once), the gaps 0.12 to 0.76, the cadences 37.0% against 55%, and that
+% windows of three notes or more may act mainly as a filter.
 \begin{frame}{Walk Against Projection}
+    \vspace*{-1.5pt}  % the block centred between the head and the foot
     \lead{Closer than its pairwise projection on five of eight measures}
-    \begin{tikzpicture}[x=1cm,y=1cm,lab/.style={anchor=east,font=\fsBody,inner sep=0pt}]
-        \path (0,0) (12.98,0);
+    \vspace{2pt}
+    \newsavebox\wpfig
+    \sbox\wpfig{\begin{tikzpicture}[x=1cm,y=1cm,lab/.style={anchor=east,font=\fsBody,text=nord0,inner sep=0pt}]
         \foreach \x in {0,1,2,3} {
-            \draw[nord4,line width=0.4pt] (4.6+\x*2.4,0.15) -- (4.6+\x*2.4,-4.45);
-            \node[anchor=north,font=\fsBody,text=nord3,inner sep=0pt] at (4.6+\x*2.4,-4.6) {\x};}
+            \draw[nord4,line width=0.4pt] (0.3+\x*2.1,0.25) -- (0.3+\x*2.1,-3.54);
+            \node[anchor=north,font=\fsNote,text=nord3,inner sep=0pt] at (0.3+\x*2.1,-3.64) {\x};}
         \foreach \r/\n/\w/\p/\c in {0/Off-beat dissonance/0.97/1.05/nord3,1/Attacks per cell/0.56/1.47/nord14,2/Direction after a step/1.56/3.00/nord14,
                 3/Direction after a leap/1.03/0.92/nord11,4/Tenor over a tenth/0.59/1.09/nord14,5/Voice crossing/0.71/0.80/nord3,
                 6/Wide spacing/0.73/1.07/nord14,7/Eighth notes/0.82/2.18/nord14} {
-            \node[lab] at (4.2,-\r*0.55-0.1) {\n};
-            \draw[\c,line width=2pt] (4.6+\w*2.4,-\r*0.55-0.1) -- (4.6+\p*2.4,-\r*0.55-0.1);
-            \fill[nord12] (4.6+\p*2.4,-\r*0.55-0.1) circle (0.09);
-            \fill[accent] (4.6+\w*2.4,-\r*0.55-0.1) circle (0.09);}
-    \end{tikzpicture}\par
-    \tablenote{Distance of a typical run from Bach, in his spreads: {\color{accent}walk}, {\color{nord12}projection}. Line: walk {\color{nord14}closer}, {\color{nord11}farther}, or no significant difference (Holm, 5\%)}
+            \node[lab] at (0,-\r*0.47) {\n};
+            \draw[\c,line width=2pt] (0.3+\w*2.1,-\r*0.47) -- (0.3+\p*2.1,-\r*0.47);
+            \fill[nord12] (0.3+\p*2.1,-\r*0.47) circle (0.09);
+            \fill[accent] (0.3+\w*2.1,-\r*0.47) circle (0.09);}
+    \end{tikzpicture}}
+    {\centering
+    \begin{tikzpicture}
+        \colorlet{boxground}{nord6!50!white}
+        \node[tile,fill=boxground,inner sep=7pt,align=center] {\usebox\wpfig\\[3pt]
+            \parbox{\wd\wpfig}{\centering\fsNote\itshape\color{nord3}Distance of a typical run from Bach in spreads, {\color{accent}walk} and {\color{nord12}projection}; walk {\color{nord14}closer}, {\color{nord11}farther}, or no difference (Holm, 5\%)}};
+    \end{tikzpicture}\par}
+    \vspace{6pt}
+    {\fsNote\color{nord3}\raggedright Where the two differ, the closer one also varies less, on five of six measures.\par
+    In part from the admission: a walk with it and windows of two notes is already closer on five of eight\par}
 \end{frame}
 
-% VI-B of the report: the two-note walk sits between the projection and the walk, to see how much of the gain comes from the admission.
-% Said aloud if asked: the gaps (0.12 to 0.76 spreads) and the two-note walk's cadences (37.0% against 55%).
-\begin{frame}{Where the Gain Comes From}
-    \vspace*{30.25pt}  % the block centred between the head and the foot
-    \lead{In part from the admission, which checks four notes at a time}
-    \begin{tikzpicture}[x=1cm,y=1cm,box/.style={draw=none,fill=#1,text=nord6,font=\fsBody,minimum width=2.9cm,minimum height=0.9cm,inner sep=2pt,align=center},
-        st/.style={anchor=north,font=\fsBody,text=nord0,align=center,inner sep=0pt,text width=4.9cm}]
-        \path (0,0) (12.98,0);
-        \node[box=nord12] (p) at (1.45,-0.45) {Pairwise projection};
-        \node[box=nord3] (t) at (6.49,-0.45) {Two-note walk};
-        \node[box=accent] (w) at (11.53,-0.45) {Walk};
-        \draw[-{Stealth[length=5pt]},nord3,line width=0.9pt] (p) -- (t);
-        \draw[-{Stealth[length=5pt]},nord3,line width=0.9pt] (t) -- (w);
-        \node[st] at (3.97,-1.15) {+ the walk's admission\\[2pt]\textcolor{nord3}{closer on 5 of 8 measures,}\\\textcolor{nord3}{farther on none}};
-        \node[st] at (9.01,-1.15) {+ windows of three notes or more\\[2pt]\textcolor{nord3}{closer on 6 of 10 outcomes,}\\\textcolor{nord3}{farther on none}};
-    \end{tikzpicture}\par
-    \vspace{14pt}
-    {\fsBody\color{nord3}\raggedright A caution: two things change at once, as short windows come in and long ones leave\par}
-\end{frame}
-
-% The closing slide of the section, as Imitation in Short.
-\begin{frame}{Pairs in Short}
-    \darkground
-    \vspace*{28pt}  % the block centred between the head and the foot
-    \begin{tikzpicture}[x=1cm,y=1cm,fq/.style={anchor=base west,font=\fsLead,text=nord6,inner sep=0pt}]
-        \path (0,0) (12.98,0);
-        \path[tile] (0.000,0) rectangle ++(1.6,-1.6);
-        \begin{scope}[shift={(0.800,0)},scale=0.8889]
-            \draw[draw=nord6,line width=0.8pt,fill=nord6,fill opacity=0.15,rounded corners=3.5pt] (-0.8,-0.54) rectangle (-0.28,-1.26);
-            \foreach \x/\y in {-0.68/-0.66,-0.4/-0.66,-0.68/-1.14,-0.4/-1.14} \fill[nord6] (\x,\y) circle (0.07);
-            \draw[-{Stealth[length=3.5pt]},nord4,line width=0.7pt] (-0.18,-0.9) -- (0.18,-0.9);
-            \foreach \a/\b in {0.4/-0.66,0.68/-0.66,0.4/-1.14,0.68/-1.14} \foreach \c/\d in {0.4/-0.66,0.68/-0.66,0.4/-1.14,0.68/-1.14} \draw[nord12,line width=0.7pt] (\a,\b) -- (\c,\d);
-            \foreach \x/\y in {0.4/-0.66,0.68/-0.66,0.4/-1.14,0.68/-1.14} \fill[nord6] (\x,\y) circle (0.07);
-        \end{scope}
-        \node[anchor=base west,font=\fsLead\bfseries,text=nord12,inner sep=0pt] at (2.100,-0.600) {Pairs};
-        \node[fq] at (2.100,-1.300) {Supported, for this projection only};
-        \node[anchor=base,text=nord14,inner sep=0pt,font=\fsLead] at (2.350,-2.500) {\faCheck};
-        \node[fq] at (2.900,-2.500) {Closer on five of eight measures, farther on one};
-    \end{tikzpicture}\par
-    \vspace{24pt}
-    {\fsBody\color{nord4}\raggedright Where the walk and its projection differ, the closer one also varies less, on five of six measures.\par
-    Windows of three notes or more may act mainly as a filter; another model on pairs may do better\par}
-\end{frame}

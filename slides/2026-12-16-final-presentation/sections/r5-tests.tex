@@ -157,59 +157,97 @@
     {\fsNote\color{nord3}\raggedright A typical run per system: the mean distance of its runs, fair to a system with one run. 20,000 swaps; Holm over 24 tests (8 measures, 3 systems); the walk can also be farther\par}
 \end{frame}
 
-% IV-C of the report on a dark slide, three claims, three comparisons, the same two tests (user 2026-12-10): one row per claim, a square
-% of nord1 with its diagram; the keyword in its colour and the question in plain words; the comparison, after the icons of the two tests of
-% the slides before (the curve of the swaps of Between Systems, the band of the margin of Against Bach); the rule of the report, unchanged.
-% The note states the low bar as a choice and says that the results count both directions.
+% IV-C of the report on a dark slide, in the grammar of Three Answers, which it becomes step by step (user 2026-12-10): the three claims in
+% columns, a square with the symbol of each, its name under it; the band of nord1 of the title page at the foot presents the claim that
+% opens, as Three Answers' band presents the listening and with its geometry: the question at 18 pt and the rule of the
+% report at 8 pt (no label over them, user 2026-12-10) where Three Answers names the chorale (the comparison is left to the question, user 2026-12-10). \threeclaims{a}{b}{c} takes the
+% state of each claim: 0 absent, 1 open (its name and the border of its square in nord8, the blue of Three Answers' headphones; the band
+% speaks of it), 2 closed (the border of its square in the colour of its verdict, the verdict and its line of what holds as in Three
+% Answers), 3 closed and faded; the fourth argument picks the question in the band (0: none). The squares stay grey with light icons. At the head
+% of Pairs and of Necessity two steps (user 2026-12-10): first the verdict of the claim just tested, its question still in the band;
+% then that claim fades, the next one opens and the band turns to its question. Called at the end of Tests, at the head of Pairs and of
+% Necessity, and in Three Answers (r8); the columns never move. No colour of its own for any claim: the only colour is the verdict's.
+% The note on the low bar is said aloud (user 2026-12-10: too much text under the columns).
+% The colours of a claim's icon, light on its grey square.
+\colorlet{ic}{nord6}\colorlet{icb}{nord4!60!nord1}\colorlet{ica}{nord4}
+\newcommand\threeclaims[4]{%
+    \begin{tikzpicture}[x=1cm,y=1cm,fname/.style={anchor=north,font=\fsLead\bfseries,text=nord6,inner sep=0pt},
+        fv/.style={anchor=north,align=center,text width=4.1cm,font=\large,text=nord6,inner sep=0pt},
+        fa/.style={anchor=north,align=center,text width=4.1cm,font=\fsBody,text=nord4,inner sep=0pt}]
+        \path (0,0) (12.98,0);  % the width of the body, so that the columns sit on its margins
+        \ifnum#1>0
+        \ifnum#1=3 \begin{scope}[transparency group,opacity=0.3]\fi
+        \ifnum#1>1 \colorlet{tb}{nord13}\else\colorlet{tb}{nord8}\fi
+        \path[tile,draw=tb,line width=1pt] (2.163-0.6,0) rectangle ++(1.2,-1.2);
+        \begin{scope}[shift={(2.163,0)},scale=0.6667]
+            \foreach \dx in {-0.6,-0.3} \foreach \y in {-0.45,-0.75,-1.05,-1.35} \fill[ic] (\dx,\y) circle (0.07);
+            \foreach \dx in {0.3,0.6} \foreach \y in {-0.45,-0.75,-1.05,-1.35} \fill[icb] (\dx,\y) circle (0.07);
+            \node[text=ic,font=\fontsize{14}{14}\selectfont\bfseries,inner sep=0pt] at (0,-0.900) {$\approx$};
+        \end{scope}
+        \ifnum#1=1 \colorlet{tn}{nord8}\else\colorlet{tn}{nord6}\fi
+        \node[fname,text=tn] at (2.163,-1.45) {Imitation};
+        \fi
+        \ifnum#1>1
+        \node[fv] at (2.163,-2.0) {{\color{nord13}\faAdjust}\ Partly supported};
+        \node[fa] at (2.163,-2.65) {closer than each model on some measures; a constant, closer still};
+        \fi
+        \ifnum#1=3 \end{scope}\fi
+        \ifnum#2>0
+        \ifnum#2=3 \begin{scope}[transparency group,opacity=0.3]\fi
+        \ifnum#2>1 \colorlet{tb}{nord14}\else\colorlet{tb}{nord8}\fi
+        \path[tile,draw=tb,line width=1pt] (6.49-0.6,0) rectangle ++(1.2,-1.2);
+        \begin{scope}[shift={(6.49,0)},scale=0.6667]
+            \draw[draw=ic,line width=0.8pt,fill=ic,fill opacity=0.15,rounded corners=3.5pt] (-0.8,-0.54) rectangle (-0.28,-1.26);
+            \foreach \x/\y in {-0.68/-0.66,-0.4/-0.66,-0.68/-1.14,-0.4/-1.14} \fill[ic] (\x,\y) circle (0.07);
+            \draw[-{Stealth[length=3.5pt]},ica,line width=0.7pt] (-0.18,-0.9) -- (0.18,-0.9);
+            \foreach \a/\b in {0.4/-0.66,0.68/-0.66,0.4/-1.14,0.68/-1.14} \foreach \c/\d in {0.4/-0.66,0.68/-0.66,0.4/-1.14,0.68/-1.14} \draw[ic,line width=0.7pt] (\a,\b) -- (\c,\d);
+            \foreach \x/\y in {0.4/-0.66,0.68/-0.66,0.4/-1.14,0.68/-1.14} \fill[ic] (\x,\y) circle (0.07);
+        \end{scope}
+        \ifnum#2=1 \colorlet{tn}{nord8}\else\colorlet{tn}{nord6}\fi
+        \node[fname,text=tn] at (6.49,-1.45) {Pairs};
+        \fi
+        \ifnum#2>1
+        \node[fv] at (6.49,-2.0) {{\color{nord14}\faCheck}\ Supported};
+        \node[fa] at (6.49,-2.65) {closer on five of eight, for this projection only};
+        \fi
+        \ifnum#2=3 \end{scope}\fi
+        \ifnum#3>0
+        \ifnum#3=3 \begin{scope}[transparency group,opacity=0.3]\fi
+        \ifnum#3>1 \colorlet{tb}{nord14}\else\colorlet{tb}{nord8}\fi
+        \path[tile,draw=tb,line width=1pt] (10.817-0.6,0) rectangle ++(1.2,-1.2);
+        \begin{scope}[shift={(10.817,0)},scale=0.6667]
+            \foreach \i in {0,1,2} \foreach \j in {0,1,2} {\ifnum\i\j=12 \else \fill[ic,rounded corners=1pt] ({-0.38*(1-\j)-0.13},{-0.52-0.38*\i+0.13}) rectangle ++(0.26,-0.26);\fi}
+            \draw[ic,line width=0.8pt,rounded corners=1pt] ({0.38-0.13},{-0.52-0.38+0.13}) rectangle ++(0.26,-0.26);
+        \end{scope}
+        \ifnum#3=1 \colorlet{tn}{nord8}\else\colorlet{tn}{nord6}\fi
+        \node[fname,text=tn] at (10.817,-1.45) {Necessity};
+        \fi
+        \ifnum#3>1
+        \node[fv] at (10.817,-2.0) {{\color{nord14}\faCheck}\ Supported};
+        \node[fa] at (10.817,-2.65) {for five of ten removals, the admission most};
+        \fi
+        \ifnum#3=3 \end{scope}\fi
+    \end{tikzpicture}%
+    \begin{tikzpicture}[remember picture,overlay,x=1pt,y=1pt]
+        \coordinate (O) at (current page.south west);
+        \fill[nord1] (O) rectangle ++(\paperwidth,90);
+        \fill[black,opacity=0.24,path fading=north] ($(O)+(0,90)$) rectangle ($(O)+(\paperwidth,93)$);  % the shadow of the band
+        \node[anchor=west,inner sep=0] at ($(O)+(45,45)$) {\begin{minipage}{363.5pt}\raggedright
+            \ifnum#4=1
+            {\fontsize{18pt}{22pt}\selectfont\color{nord6}Imitates Bach better than the models?\par}\vskip7pt
+            {\fsNote\color{nord4!70!nord1}closer on one measure and equivalent on all eight; partly, if only closer\par}
+            \fi
+            \ifnum#4=2
+            {\fontsize{18pt}{22pt}\selectfont\color{nord6}Do windows add something to pairs?\par}\vskip7pt
+            {\fsNote\color{nord4!70!nord1}closer on at least one measure; for this projection only\par}
+            \fi
+            \ifnum#4=3
+            {\fontsize{18pt}{22pt}\selectfont\color{nord6}Is each rule needed?\par}\vskip7pt
+            {\fsNote\color{nord4!70!nord1}needed if farther without it on at least one measure\par}
+            \fi
+            \end{minipage}};
+    \end{tikzpicture}}
 \begin{frame}{Three Claims}
     \darkground
-    \colorlet{qa}{nord13}\colorlet{qb}{nord12}\colorlet{qc}{nord7}  % Pairs in the orange that marks the pairs in every figure
-    \vspace*{-3.5pt}  % the block centred between the head and the foot
-    % the icons of the two tests, light on the dark ground, drawn before the picture
-    \newsavebox\tcswap\newsavebox\tcband
-    \sbox\tcswap{\tikz[baseline=0pt]{\fill[nord4!35!nord0] plot[domain=-0.28:0.28,samples=30] (\x,{0.3*exp(-(\x/0.08)^2/2)}) -- cycle; \draw[nord4,line width=0.7pt] plot[domain=-0.28:0.28,samples=30] (\x,{0.3*exp(-(\x/0.08)^2/2)});}}
-    \sbox\tcband{\tikz[baseline=0pt]{\fill[nord4!45!nord0] (0,0) rectangle (0.56,0.3);}}
-    \begin{tikzpicture}[x=1cm,y=1cm,fkey/.style={anchor=base west,font=\fsLead\bfseries,inner sep=0pt},
-        fq/.style={anchor=base west,font=\fsLead,text=nord6,inner sep=0pt},
-        fc/.style={anchor=base west,font=\fsBody,text=nord6,inner sep=0pt},
-        fr/.style={anchor=base west,font=\fsBody,text=nord4!75!nord0,inner sep=0pt}]
-        \path (0,0) (12.98,0);
-\path[tile] (0.000,-0.300) rectangle ++(1.6,-1.6);
-        \begin{scope}[shift={(0.800,-0.300)},scale=0.8889]
-            \foreach \dx in {-0.6,-0.3} \foreach \y in {-0.45,-0.75,-1.05,-1.35} \fill[nord6] (\dx,\y) circle (0.07);
-            \foreach \dx in {0.3,0.6} \foreach \y in {-0.45,-0.75,-1.05,-1.35} \fill[nord4!60!nord1] (\dx,\y) circle (0.07);
-            \node[text=qa,font=\fontsize{14}{14}\selectfont\bfseries,inner sep=0pt] at (0,-0.9) {$\approx$};
-        \end{scope}
-
-
-        \path[tile] (0.000,-2.350) rectangle ++(1.6,-1.6);
-        \begin{scope}[shift={(0.800,-2.350)},scale=0.8889]
-            \draw[draw=nord6,line width=0.8pt,fill=nord6,fill opacity=0.15,rounded corners=3.5pt] (-0.8,-0.54) rectangle (-0.28,-1.26);
-            \foreach \x/\y in {-0.68/-0.66,-0.4/-0.66,-0.68/-1.14,-0.4/-1.14} \fill[nord6] (\x,\y) circle (0.07);
-            \draw[-{Stealth[length=3.5pt]},nord4,line width=0.7pt] (-0.18,-0.9) -- (0.18,-0.9);
-            \foreach \a/\b in {0.4/-0.66,0.68/-0.66,0.4/-1.14,0.68/-1.14} \foreach \c/\d in {0.4/-0.66,0.68/-0.66,0.4/-1.14,0.68/-1.14} \draw[qb,line width=0.7pt] (\a,\b) -- (\c,\d);
-            \foreach \x/\y in {0.4/-0.66,0.68/-0.66,0.4/-1.14,0.68/-1.14} \fill[nord6] (\x,\y) circle (0.07);
-        \end{scope}
-
-
-        \path[tile] (0.000,-4.400) rectangle ++(1.6,-1.6);
-        \begin{scope}[shift={(0.800,-4.400)},scale=0.8889]
-            \foreach \i in {0,1,2} \foreach \j in {0,1,2} {\ifnum\i\j=12 \else \fill[nord6,rounded corners=1pt] ({-0.38*(1-\j)-0.13},{-0.52-0.38*\i+0.13}) rectangle ++(0.26,-0.26);\fi}
-            \draw[qc,line width=0.8pt,rounded corners=1pt] ({0.38-0.13},{-0.52-0.38+0.13}) rectangle ++(0.26,-0.26);
-        \end{scope}
-        \node[fkey,text=qa] (kImitation) at (2.100,-0.720) {Imitation};
-        \node[fq] at ([xshift=8pt]kImitation.base east) {Imitates Bach better than the models?};
-        \node[fc] at (2.100,-1.280) {\usebox\tcswap\ the walk against the two models\quad\usebox\tcband\ against Bach};
-        \node[fr] at (2.100,-1.780) {closer on one measure and equivalent on all eight; partly, if only closer};
-        \node[fkey,text=qb] (kPairs) at (2.100,-2.770) {Pairs};
-        \node[fq] at ([xshift=8pt]kPairs.base east) {Do windows add something to pairs?};
-        \node[fc] at (2.100,-3.330) {\usebox\tcswap\ the walk against its pairwise projection};
-        \node[fr] at (2.100,-3.830) {closer on at least one measure; for this projection only};
-        \node[fkey,text=qc] (kNecessity) at (2.100,-4.820) {Necessity};
-        \node[fq] at ([xshift=8pt]kNecessity.base east) {Is each rule needed?};
-        \node[fc] at (2.100,-5.380) {\usebox\tcswap\ the walk against itself without the rule, ten removals};
-        \node[fr] at (2.100,-5.880) {needed if farther without it on at least one measure};
-    \end{tikzpicture}\par
-    \vspace{8pt}
-    {\fsBody\color{nord4}\raggedright At least one measure is a low bar, which the other systems also clear against the walk: the results count both directions, measure by measure\par}
+    \threeclaims{1}{0}{0}{1}
 \end{frame}

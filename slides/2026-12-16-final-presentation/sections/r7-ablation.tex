@@ -1,8 +1,14 @@
 % !TeX root = ../talk.tex
 
 % Section VI of the report, the ablation, as the third question: the five of ten removals found needed (Figure 5), the rules
-% together (Figure 6), the parallels and the cadences, the hypergraph; a dark slide with the verdict closes it. No rule numbers.
+% together (Figure 6), the parallels and the cadences, the hypergraph. No summary slide closes it (user 2026-12-10). No rule numbers.
 \section{Necessity}
+
+% Three Claims again, in two steps: the verdict of the claim before, then this claim open (user 2026-12-10).
+\begin{frame}{Three Claims}
+    \darkground
+    \only<1>{\threeclaims{3}{2}{0}{2}}\only<2>{\threeclaims{3}{3}{1}{3}}
+\end{frame}
 
 % VI-A of the report: the left half of Figure 5 of the report (13_rules), redrawn in TikZ by figures/rules.py from the tests in
 % data/interim, dots for triangles. Said aloud if asked: the steps of the admission and of rules 6 and 8, rules 1, 2 and 9 kept,
@@ -71,23 +77,3 @@
     {\fsBody\color{nord3}\raggedright Parallels and cadences are a family apart and decide nothing; without the scores, the walk moves far from Bach\par}
 \end{frame}
 
-% The closing slide of the section, as Imitation in Short.
-\begin{frame}{Necessity in Short}
-    \darkground
-    \vspace*{35.25pt}  % the block centred between the head and the foot
-    \begin{tikzpicture}[x=1cm,y=1cm,fq/.style={anchor=base west,font=\fsLead,text=nord6,inner sep=0pt}]
-        \path (0,0) (12.98,0);
-        \path[tile] (0.000,0) rectangle ++(1.6,-1.6);
-        \begin{scope}[shift={(0.800,0)},scale=0.8889]
-            \foreach \i in {0,1,2} \foreach \j in {0,1,2} {\ifnum\i\j=12 \else \fill[nord6,rounded corners=1pt] ({-0.38*(1-\j)-0.13},{-0.52-0.38*\i+0.13}) rectangle ++(0.26,-0.26);\fi}
-            \draw[nord7,line width=0.8pt,rounded corners=1pt] ({0.38-0.13},{-0.52-0.38+0.13}) rectangle ++(0.26,-0.26);
-        \end{scope}
-        \node[anchor=base west,font=\fsLead\bfseries,text=nord7,inner sep=0pt] at (2.100,-0.600) {Necessity};
-        \node[fq] at (2.100,-1.300) {Supported for five of ten removals};
-        \node[anchor=base,text=nord14,inner sep=0pt,font=\fsLead] at (2.350,-2.500) {\faCheck};
-        \node[fq] at (2.900,-2.500) {The admission matters most};
-    \end{tikzpicture}\par
-    \vspace{24pt}
-    {\fsBody\color{nord4}\raggedright The rules weigh far more together than one at a time: much of the result rests on them, not on the hypergraph alone.\par
-    A rule not found needed is not shown to be unneeded\par}
-\end{frame}
