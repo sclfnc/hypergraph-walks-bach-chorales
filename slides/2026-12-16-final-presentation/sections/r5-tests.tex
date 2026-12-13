@@ -61,7 +61,7 @@
     \end{tikzpicture}\par
     \vspace{10pt}
     {\fsBody\color{nord3}\raggedright The hidden Markov model's code does not reproduce its paper's cross-entropies;\par
-    \vspace{2pt}DeepBach probably trained on nearly every tune of the corpus, which may help it\par}
+    \vspace{2pt}DeepBach was probably trained on nearly every tune of the corpus, which may help it\par}
 \end{frame}
 
 % IV-A of the report, against Bach, without formulas: two questions on one axis, the distance in spreads (Bach's standard deviation
@@ -102,7 +102,7 @@
         \node[part,anchor=west] at ($(p1.south west)!0.5!(p3.north west)$) {{\fsHead\color{nord0}\usebox\abmargin\ The margin\par}\vspace{1pt}{\fsBody\hyphenpenalty=10000 One spread on each side: a system whose 90\% interval stays inside is equivalent \cite{schuirmann1987}\par}};
     \end{tikzpicture}\par
     \vspace{10pt}
-    {\fsNote\color{nord3}\raggedright $z$, how far outside in widths of the curve, ranks and is not a probability. The same resampling tests the scatter and the shape; Holm over the measures \cite{holm1979}. The margin is a choice, loose on rare events\par}
+    {\fsNote\color{nord3}\raggedright $z$ (distance outside, in curve widths) ranks; it is not a probability. The same resampling tests the scatter and the shape; Holm over the measures \cite{holm1979}. The margin is a choice, loose on rare events\par}
 \end{frame}
 
 % IV-A of the report, between systems, without the formula, in the form of Against Bach: a box with the figure and its caption, its
@@ -233,7 +233,7 @@
         \fi
         \ifnum#3>1
         \node[fv] at (10.817,-2.0) {{\color{nord14}\faCheck}\ Supported};
-        \node[fa] at (10.817,-2.65) {for five of ten removals, the admission most};
+        \node[fa] at (10.817,-2.65) {for five of ten removals, most of all the admission};
         \fi
         \ifnum#3=3 \end{scope}\fi
     \end{tikzpicture}%
@@ -244,7 +244,7 @@
         \node[anchor=west,inner sep=0] at ($(O)+(45,45)$) {\begin{minipage}{363.5pt}\raggedright
             \ifnum#4=1
             {\fontsize{18pt}{22pt}\selectfont\color{nord6}Imitates Bach better than the models?\par}\vskip7pt
-            {\fsNote\color{nord4!70!nord1}closer on one measure and equivalent on all eight; partly, if only closer\par}
+            {\fsNote\color{nord4!70!nord1}closer on at least one measure and equivalent on all eight; partly, if only closer\par}
             \fi
             \ifnum#4=2
             {\fontsize{18pt}{22pt}\selectfont\color{nord6}Do windows add something to pairs?\par}\vskip7pt
