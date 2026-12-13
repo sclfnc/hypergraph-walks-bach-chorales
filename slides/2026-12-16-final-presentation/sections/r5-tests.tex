@@ -162,11 +162,11 @@
 % opens, as Three Answers' band presents the listening and with its geometry: the question at 18 pt and the rule of the
 % report at 8 pt (no label over them, user 2026-12-10) where Three Answers names the chorale (the comparison is left to the question, user 2026-12-10). \threeclaims{a}{b}{c} takes the
 % state of each claim: 0 absent, 1 open (its name and the border of its square in nord8, the blue of Three Answers' headphones; the band
-% speaks of it), 2 closed (the border of its square in the colour of its verdict, the verdict and its line of what holds as in Three
-% Answers), 3 closed and faded; the fourth argument picks the question in the band (0: none). The squares stay grey with light icons. At the head
+% speaks of it), 2 closed (its square filled with the colour of its verdict, the icon dark on it (user 2026-12-13, instead of a border in that colour), the verdict and its line of what holds as in Three
+% Answers), 3 closed and faded; the fourth argument picks the question in the band (0: none). Only the open square stays grey, with light icons and the blue border. At the head
 % of Pairs and of Necessity two steps (user 2026-12-10): first the verdict of the claim just tested, its question still in the band;
 % then that claim fades, the next one opens and the band turns to its question. Called at the end of Tests, at the head of Pairs and of
-% Necessity, and in Three Answers (r8); the columns never move. No colour of its own for any claim: the only colour is the verdict's.
+% Necessity, and in Three Answers (r8); the columns never move. No colour of its own for any claim: the only colours are the verdicts'.
 % The note on the low bar is said aloud (user 2026-12-10: too much text under the columns).
 % The colours of a claim's icon, light on its grey square.
 \colorlet{ic}{nord6}\colorlet{icb}{nord4!60!nord1}\colorlet{ica}{nord4}
@@ -177,8 +177,11 @@
         \path (0,0) (12.98,0);  % the width of the body, so that the columns sit on its margins
         \ifnum#1>0
         \ifnum#1=3 \begin{scope}[transparency group,opacity=0.3]\fi
-        \ifnum#1>1 \colorlet{tb}{nord13}\else\colorlet{tb}{nord8}\fi
-        \path[tile,draw=tb,line width=1pt] (2.163-0.6,0) rectangle ++(1.2,-1.2);
+        \ifnum#1>1 \colorlet{ic}{nord1}\colorlet{icb}{nord1!55!nord13}\colorlet{ica}{nord1}
+            \path[tile,fill=nord13] (2.163-0.6,0) rectangle ++(1.2,-1.2);
+        \else \colorlet{ic}{nord6}\colorlet{icb}{nord4!60!nord1}\colorlet{ica}{nord4}
+            \path[tile,draw=nord8,line width=1pt] (2.163-0.6,0) rectangle ++(1.2,-1.2);
+        \fi
         \begin{scope}[shift={(2.163,0)},scale=0.6667]
             \foreach \dx in {-0.6,-0.3} \foreach \y in {-0.45,-0.75,-1.05,-1.35} \fill[ic] (\dx,\y) circle (0.07);
             \foreach \dx in {0.3,0.6} \foreach \y in {-0.45,-0.75,-1.05,-1.35} \fill[icb] (\dx,\y) circle (0.07);
@@ -194,9 +197,12 @@
         \ifnum#1=3 \end{scope}\fi
         \ifnum#2>0
         \ifnum#2=3 \begin{scope}[transparency group,opacity=0.3]\fi
-        \ifnum#2>1 \colorlet{tb}{nord14}\else\colorlet{tb}{nord8}\fi
-        \path[tile,draw=tb,line width=1pt] (6.49-0.6,0) rectangle ++(1.2,-1.2);
-        \begin{scope}[shift={(6.49,0)},scale=0.6667]
+        \ifnum#2>1 \colorlet{ic}{nord1}\colorlet{icb}{nord1!55!nord14}\colorlet{ica}{nord1}
+            \path[tile,fill=nord14] (6.49-0.6,0) rectangle ++(1.2,-1.2);
+        \else \colorlet{ic}{nord6}\colorlet{icb}{nord4!60!nord1}\colorlet{ica}{nord4}
+            \path[tile,draw=nord8,line width=1pt] (6.49-0.6,0) rectangle ++(1.2,-1.2);
+        \fi
+        \begin{scope}[shift={(6.504,-0.096)},scale=0.56]  % smaller than the others' 0.6667: the widest icon, centred in its square
             \draw[draw=ic,line width=0.8pt,fill=ic,fill opacity=0.15,rounded corners=3.5pt] (-0.8,-0.54) rectangle (-0.28,-1.26);
             \foreach \x/\y in {-0.68/-0.66,-0.4/-0.66,-0.68/-1.14,-0.4/-1.14} \fill[ic] (\x,\y) circle (0.07);
             \draw[-{Stealth[length=3.5pt]},ica,line width=0.7pt] (-0.18,-0.9) -- (0.18,-0.9);
@@ -213,8 +219,11 @@
         \ifnum#2=3 \end{scope}\fi
         \ifnum#3>0
         \ifnum#3=3 \begin{scope}[transparency group,opacity=0.3]\fi
-        \ifnum#3>1 \colorlet{tb}{nord14}\else\colorlet{tb}{nord8}\fi
-        \path[tile,draw=tb,line width=1pt] (10.817-0.6,0) rectangle ++(1.2,-1.2);
+        \ifnum#3>1 \colorlet{ic}{nord1}\colorlet{icb}{nord1!55!nord14}\colorlet{ica}{nord1}
+            \path[tile,fill=nord14] (10.817-0.6,0) rectangle ++(1.2,-1.2);
+        \else \colorlet{ic}{nord6}\colorlet{icb}{nord4!60!nord1}\colorlet{ica}{nord4}
+            \path[tile,draw=nord8,line width=1pt] (10.817-0.6,0) rectangle ++(1.2,-1.2);
+        \fi
         \begin{scope}[shift={(10.817,0)},scale=0.6667]
             \foreach \i in {0,1,2} \foreach \j in {0,1,2} {\ifnum\i\j=12 \else \fill[ic,rounded corners=1pt] ({-0.38*(1-\j)-0.13},{-0.52-0.38*\i+0.13}) rectangle ++(0.26,-0.26);\fi}
             \draw[ic,line width=0.8pt,rounded corners=1pt] ({0.38-0.13},{-0.52-0.38+0.13}) rectangle ++(0.26,-0.26);
