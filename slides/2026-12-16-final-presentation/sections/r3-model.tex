@@ -62,7 +62,7 @@
 % middle lines of the staves (26.55, 50.45, 74.35, 98.35), the rows of the strip (122.85 to 150.95), the ruler (7.25), the left end of
 % the staves (30). Step 1, the bar as written (panel (a) at 0.8236 of the figure's scale, so that its beats fall on those of the figure)
 % right of x = 57, between its clefs and its first notes; each of its staves, cut between the staves, is moved onto the staff of the
-% figure (the staves of the two figures are spaced differently); left of x = 57, the clefs and the 4/4 of the figure. Step 2, the ruler
+% figure (the staves of the two figures are spaced differently) and scaled by 0.973 in height, to the figure's space between lines (user 2026-12-13: the staff stepped after the 4/4); left of x = 57, the clefs and the 4/4 of the figure. The staff lines are the figure's, stretched to the end; the notes are drawn over them without their own. Step 2, the ruler
 % of the beats. Step 3, the figure down to the gap under the bass (y = 116): the notes split into sixteenths. Step 4, the whole figure:
 % the hyperedges. Coordinates are points of the figure, at 1.13.
 \begin{frame}{The Hypergraph\hspace{0.35em}{\mdseries\color{nord3!60!nord6}\hgStep/4}}  % \hgStep: the head is drawn after the body
@@ -80,10 +80,12 @@
             \useasboundingbox (-\lft,-10/1.13) rectangle ({-\lft+369.84/1.13},{163+10/1.13});
             \only<1-2>{
                 \begin{scope}\clip (0,11.5) rectangle (57,111.7); \node[fig] at (0,0) {\includegraphics[width=283.63pt]{hypergraph_grid}};\end{scope}  % clefs, 4/4
-                \begin{scope}\clip (57,12.508) rectangle (251,38.122); \node[fig] at (43.234,4.354) {\includegraphics[width=234.52pt]{hypergraph_written}};\end{scope}  % S
-                \begin{scope}\clip (57,35.749) rectangle (251,62.021); \node[fig] at (43.234,1.981) {\includegraphics[width=234.52pt]{hypergraph_written}};\end{scope}  % A
-                \begin{scope}\clip (57,59.648) rectangle (251,89.957); \node[fig] at (43.234,-0.392) {\includegraphics[width=234.52pt]{hypergraph_written}};\end{scope}  % T
-                \begin{scope}\clip (57,87.684) rectangle (251,111.815); \node[fig] at (43.234,-2.665) {\includegraphics[width=234.52pt]{hypergraph_written}};\end{scope}  % B
+                % the staff lines, on to the end: a slice of the figure that holds only them (x 54 to 56), stretched; one drawing, no joint
+                \begin{scope}\clip (56,11.5) rectangle (251,111.7); \node[fig] at (56,0) {\includegraphics[trim=54 0 195 0,clip,width=219.85pt,height=184.19pt]{hypergraph_grid}};\end{scope}
+                \begin{scope}\clip (57,12.508) rectangle (251,38.122); \node[fig] at (43.234,4.953) {\includegraphics[width=234.52pt,height=125.87pt]{hypergraph_written}};\end{scope}  % S
+                \begin{scope}\clip (57,35.749) rectangle (251,62.021); \node[fig] at (43.234,3.29) {\includegraphics[width=234.52pt,height=125.87pt]{hypergraph_written}};\end{scope}  % A
+                \begin{scope}\clip (57,59.648) rectangle (251,89.957); \node[fig] at (43.234,1.626) {\includegraphics[width=234.52pt,height=125.87pt]{hypergraph_written}};\end{scope}  % T
+                \begin{scope}\clip (57,87.684) rectangle (251,111.815); \node[fig] at (43.234,0.062) {\includegraphics[width=234.52pt,height=125.87pt]{hypergraph_written}};\end{scope}  % B
             }
             \only<2>{\begin{scope}\clip (0,0) rectangle (251,11.5); \node[fig] at (0,0) {\includegraphics[width=283.63pt]{hypergraph_grid}};\end{scope}}  % the ruler
             \only<3>{\begin{scope}\clip (0,0) rectangle (251,116); \node[fig] at (0,0) {\includegraphics[width=283.63pt]{hypergraph_grid}};\end{scope}}
@@ -158,7 +160,7 @@
             \wrule{2}{Groups}{one or two voices}
             \wrule{3}{Admission}{moves seen in Bach}
             \wrule{4}{Ban on parallels}{no fifths, octaves \cite{fux1725}}
-            \wrule{5}{Windows with the soprano}{alone vote at a beat}
+            \wrule{5}{Windows with the soprano}{sole voters at a beat}
             \wrule{6}{Bar-position level}{at a beat}
             \wrule{}{Fermata level}{at a beat}
             \wrule{7}{Register memory}{back after a leap \cite{vonhippel2000}}
@@ -190,7 +192,7 @@
                 \path[tile,fill=boxground] (0,0 |- top) rectangle (4.2,-1.95-0.9-0.45);
             \end{scope}
         \end{tikzpicture}\par\vspace{10pt}
-        {\fsBody\color{nord3}\raggedright The windows vote, the surer weigh more \cite{pearce2005}; unlike a random walk \cite{carletti2020}, it adds voices to the written notes\par}
+        {\fsBody\color{nord3}\raggedright The windows vote, the surer weigh more \cite{pearce2005}; unlike a random walk \cite{carletti2020}, ours adds voices to the written notes\par}
     \end{minipage}\par
 \end{frame}
 
