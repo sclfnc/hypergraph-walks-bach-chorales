@@ -27,29 +27,49 @@
 % development chorales for every melody, comes closer than every system: the distance favours a system that varies little, and the
 % walk varies less than Bach. Beside it, what still separates the walk from Bach, and Bach's own other settings (39 melodies, 110
 % settings: 0.835 spreads from the test harmonisation, the walk 0.836 on the same melodies). The calibration of the tests against Bach has no
-% slide and no note (user 2026-12-10): said aloud, with the tune groups and the distribution test, if asked.
+% slide and no note (user 2026-12-10): said aloud, with the tune groups and the distribution test, if asked. The ranking in a box, three
+% notes beside it, outside (user 2026-12-14); the values are those of Table III and of V-A.
+\newsavebox\wsbars
+\newcommand\wsNote[3]{{\color{nord10}\fontsize{17pt}{19pt}\selectfont\bfseries#1}\hspace{5pt}{\color{nord0}\fsBody\bfseries#2}\par\vspace{2pt}#3\par}
 \begin{frame}{What Still Differs}
-    \vspace*{12.5pt}  % the block centred between the head and the foot
+    \vspace*{-0.15pt}  % the block centred between the head and the foot
     \lead{Closer partly by varying less: a constant comes closer still}
     \vspace{2pt}
-    \begin{tikzpicture}[x=1cm,y=1cm,lab/.style={anchor=east,font=\fsBody,inner sep=0pt},val/.style={anchor=west,font=\fsBody,inner sep=2pt},
-        part/.style={text width=6.38cm,align=left,inner sep=0pt}]
-        \colorlet{boxground}{white}
-        \path (0,0) (12.98,0);  % the width of the body
-        \foreach \r/\n/\v/\c in {0/Constant/0.67/nord3!40,1/Walk/0.87/accent,2/Hidden Markov/0.97/nord3,3/DeepBach/1.22/nord3} {
-            \node[lab] at (2.3,-\r*1.06-0.3) {\n};
-            \fill[\c] (2.45,-\r*1.06) rectangle ++(\v*2.0,-0.6);
-            \node[val] at (2.45+\v*2.0,-\r*1.06-0.3) {\v};}
-        \node[anchor=north,font=\fsNote\itshape,text=nord3,inner sep=0pt,text width=5.5cm,align=center] (cap) at (3.05,-4.05) {Distance of a typical run from Bach, averaged over the measures, in his spreads};
-        \coordinate (box top) at (0,0.4);
-        \coordinate (box bottom) at ([yshift=-8pt]cap.south);
-        \begin{scope}[on background layer]
-            \path[tile,fill=boxground] (box top) rectangle (6.1,0 |- box bottom);
-        \end{scope}
-        \node[part,anchor=north west] (p1) at (6.6,0 |- box top) {{\fsHead\color{nord0}Varies less\par}\vspace{1pt}{\fsBody\hyphenpenalty=10000 The walk varies less than Bach on five of eight measures, by a test read as indicative\par}};
-        \node[part,anchor=south west] (p3) at (6.6,0 |- box bottom) {{\fsHead\color{nord0}Bach's other settings\par}\vspace{1pt}{\fsBody\hyphenpenalty=10000 On 39 melodies they lie as far from him as the walk: 0.835 against 0.836\par}};
-        \node[part,anchor=west] at ($(p1.south west)!0.5!(p3.north west)$) {{\fsHead\color{nord0}Still different\par}\vspace{1pt}{\fsBody\hyphenpenalty=10000 The test of the mean separates the walk from Bach on four of nine measures\par}};
-    \end{tikzpicture}\par
+    \sbox\wsbars{\begin{tikzpicture}[x=1pt,y=-1pt,lab/.style={anchor=east,font=\scriptsize,text=nord0,inner sep=0pt},
+        sub/.style={anchor=east,font=\fsNote,text=nord3,inner sep=0pt},val/.style={anchor=west,font=\scriptsize,text=nord0,inner sep=0pt}]
+        \path (0,0) (200,0);
+        \node[anchor=west,font=\fsNote,text=nord3,inner sep=0pt] at (84,4) {Bach};
+        \node[anchor=east,font=\fsNote,text=nord3,inner sep=0pt] at (200,4) {farther $\rightarrow$};
+        \fill[nord10!12,rounded corners=3pt] (0,45) rectangle (200,71);
+        \draw[nord3,line width=1pt] (80,11) -- (80,128);
+        \foreach \y/\v/\c in {30/0.67/nord3!45,58/0.87/nord10,86/0.97/nord3,114/1.22/nord3} {
+            \draw[\c,line width=3pt] (80,\y) -- ++(\v*78,0);
+            \fill[\c] (80+\v*78,\y) circle (5);
+            \node[val] at (88+\v*78,\y) {\v};}
+        \node[lab] at (72,26) {Constant}; \node[sub] at (72,35) {Bach's median};
+        \node[lab] at (72,58) {\bfseries Walk};
+        \node[lab] at (72,86) {Hidden Markov};
+        \node[lab] at (72,114) {DeepBach};
+        \node[anchor=north,font=\fsNote\itshape,text=nord3,inner sep=0pt,text width=196pt,align=center] at (100,138)
+            {\hyphenpenalty=10000 Distance of a typical run from Bach, averaged over the measures, in his spreads\par};
+    \end{tikzpicture}}%
+    \noindent\makebox[\linewidth]{\hbox to 12.98cm{%
+        $\vcenter{\hbox{\begin{tikzpicture}
+            \colorlet{boxground}{white}
+            \node[tile,fill=boxground,inner sep=7pt,align=center,text width=200pt] {%
+                \begin{minipage}[c][167.5pt][c]{\linewidth}\centering
+                    \usebox\wsbars
+                \end{minipage}};
+        \end{tikzpicture}}}$\hfil
+        $\vcenter{\hbox{\begin{minipage}[c][181.5pt][s]{142pt}\raggedright\fsNote\color{nord3}
+            \vspace*{5pt}
+            \wsNote{5 of 8}{Varies less}{The walk varies less than Bach, by a test read as indicative. Not the cadence type: one value in all}\vfill
+            {\color{nord4}\hrule height 0.6pt}\vfill
+            \wsNote{4 of 9}{Still different}{All nine, cadence type included: the test of the mean separates the walk from Bach}\vfill
+            {\color{nord4}\hrule height 0.6pt}\vfill
+            \wsNote{0.835}{His other settings}{Their distance from him on 39 melodies; the walk's on the same: 0.836}
+            \vspace*{5pt}
+        \end{minipage}}}$}}\par
 \end{frame}
 
 \section{Pairs}
