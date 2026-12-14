@@ -5,7 +5,7 @@
 \section{Introduction}
 
 % The first phrase of BWV 316 as written (figures/make_task_score.py): the soprano on a band of the accent colour, the names of the voices in the ink of the text,
-% all in a box of nord6 halfway to white, from margin to margin. Two steps on one frame: first the task and the score, then the band. The positions
+% all in a box of white, from margin to margin. Two steps on one frame: first the task and the score, then the band. The positions
 % of the staves are fractions of the height of the figure, printed by the script.
 \begin{frame}{The Task}
     \relax  % a group right after the title would be read as the subtitle
@@ -20,11 +20,11 @@
         \node[anchor=south west,inner sep=0pt] (score) at ({10pt+\wd0+8pt},0) {\phantom{\includegraphics[width=\dimexpr\linewidth-\wd0-28pt\relax]{task_score}}};
         \coordinate (sop top) at ($(score.north west)!0.0724!(score.south west)$);
         \coordinate (sop bottom) at ($(score.north west)!0.1776!(score.south west)$);
-        % the box of the figure, nord6 halfway to white, 6 pt above the band and under the source; rounded and shadowed as the tiles; drawn last,
+        % the box of the figure, white, 6 pt above the band and under the source; rounded and edged as the tiles; drawn last,
         % on the background layer
-        \colorlet{boxground}{nord6!50!white}
+        \colorlet{boxground}{white}
         \coordinate (box nw) at ([yshift=17pt]sop top -| 0,0);
-        % the band of the soprano: the blue of the walk at 22%, rounded as the tiles, without shadow, 6 pt inside the box on every side but
+        % the band of the soprano: the blue of the walk at 22%, rounded as the tiles, without edge, 6 pt inside the box on every side but
         % the bottom
         \coordinate (band nw) at ([xshift=6pt,yshift=11pt]sop top -| 0,0);          % above the fermatas
         \coordinate (band se) at ([xshift=-6pt,yshift=-9pt]sop bottom -| \linewidth,0);  % half the gap to the alto

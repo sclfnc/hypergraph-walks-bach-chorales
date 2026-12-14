@@ -56,7 +56,7 @@
     \sbox\rrfig{\input{figures/rules_removed}\unskip}  % unskip: the end of the file would add a space on the right
     {\centering
     \begin{tikzpicture}
-        \colorlet{boxground}{nord6!50!white}
+        \colorlet{boxground}{white}
         \node[tile,fill=boxground,inner sep=7pt,align=center] {\usebox\rrfig\\[3pt]
             \parbox{\wd\rrfig}{\centering\fsNote\itshape\color{nord3}Bold: needed. Red: farther from Bach without the rule; green: closer}};
     \end{tikzpicture}\par}
@@ -72,7 +72,7 @@
     \sbox\rafig{\input{figures/rules_added}\unskip}
     {\centering
     \begin{tikzpicture}
-        \colorlet{boxground}{nord6!50!white}
+        \colorlet{boxground}{white}
         \node[tile,fill=boxground,inner sep=7pt,align=center] {\usebox\rafig\\[3pt]
             \parbox{\wd\rafig}{\centering\fsNote\itshape\color{nord3}Each rule added alone to the counts. Green: closer to Bach; red: farther}};
     \end{tikzpicture}\par}
@@ -94,7 +94,7 @@
     \sbox\rtfig{\input{figures/rules_together}\unskip}  % unskip: the end of the file would add a space on the right
     {\centering
     \begin{tikzpicture}
-        \colorlet{boxground}{nord6!50!white}
+        \colorlet{boxground}{white}
         \node[tile,fill=boxground,inner sep=7pt,align=center] {\usebox\rtfig\\[3pt]
             \parbox{\wd\rtfig}{\centering\fsNote\itshape\color{nord3}Mean minus Bach's in spreads, 95\% interval; band: one spread}};
     \end{tikzpicture}\par}

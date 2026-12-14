@@ -74,7 +74,7 @@
     \begin{tikzpicture}[x=1.13pt,y=-1.13pt,fig/.style={anchor=north west,inner sep=0pt},
         word/.style={inner sep=0pt,text=nord0,font=\fontsize{8pt}{9pt}\selectfont\addfontfeature{LetterSpace=10}},
         voice/.style={word,anchor=east},beat/.style={word,anchor=base},edge/.style={word,anchor=base}]
-        \colorlet{boxground}{nord6!50!white}
+        \colorlet{boxground}{white}
         \pgfmathsetmacro\lft{(369.84-(221*1.13+8+\wd0/1pt))/2/1.13-(30-(8+\wd0/1pt)/1.13)}  % the content centred in the box
         \begin{scope}[shift={(\lft,0)}]
             \path[tile,fill=boxground] (-\lft,-10/1.13) rectangle ({-\lft+369.84/1.13},{163+10/1.13});
@@ -120,7 +120,7 @@
         cname/.style={anchor=base west,font=\large\bfseries,text=nord0,inner sep=0pt},
         vname/.style={anchor=base west,font=\fsBody,text=nord3,inner sep=0pt},
         pct/.style={anchor=base east,font=\large\bfseries,text=accent,inner sep=0pt}]
-        \colorlet{boxground}{nord6!50!white}
+        \colorlet{boxground}{white}
         \path (0,0) (12.98,0);  % the width of the body
         % left: a window
         \node[head] at (0,0) {A window};
@@ -172,7 +172,7 @@
     \end{minipage}\hfill
     \begin{minipage}[t]{4.2cm}
         \begin{tikzpicture}[x=1cm,y=1cm,baseline=(cap)]  % the top of the box on the top of the capitals of rule 1
-            \colorlet{boxground}{nord6!50!white}
+            \colorlet{boxground}{white}
             \foreach \p/\y/\t in {1/0/Pass 1: the beats,2/-1.95/Pass 2: the spans} {
                 \node[anchor=south west,font=\fsBody,text=nord0,inner sep=0pt] (pass\p) at (0.387,\y+0.25) {\t};
                 \foreach \v/\n in {0/S,1/A,2/T,3/B} \node[anchor=east,font=\fsNote,text=nord3,inner sep=0pt] at (0.517,\y-\v*0.3) {\n};

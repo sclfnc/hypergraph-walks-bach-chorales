@@ -17,7 +17,7 @@
     \sbox\imfig{\input{figures/against_bach}\unskip}  % unskip: the end of the file would add a space on the right
     {\centering
     \begin{tikzpicture}
-        \colorlet{boxground}{nord6!50!white}
+        \colorlet{boxground}{white}
         \node[tile,fill=boxground,inner sep=7pt,align=center,text width=12.98cm-14pt] {\makebox[\linewidth]{\usebox\imfig}\\[3pt]
             {\fsNote\itshape\color{nord3}Mean minus Bach's in spreads, 90\% interval; dashed: half a spread\par {\color{nord14!75!black}\faCheck} walk closer, {\color{nord11}\faTimes} farther, {\color{nord4!60!nord3}\faMinus} no difference\par}};
     \end{tikzpicture}\par}
@@ -34,7 +34,7 @@
     \vspace{2pt}
     \begin{tikzpicture}[x=1cm,y=1cm,lab/.style={anchor=east,font=\fsBody,inner sep=0pt},val/.style={anchor=west,font=\fsBody,inner sep=2pt},
         part/.style={text width=6.38cm,align=left,inner sep=0pt}]
-        \colorlet{boxground}{nord6!50!white}
+        \colorlet{boxground}{white}
         \path (0,0) (12.98,0);  % the width of the body
         \foreach \r/\n/\v/\c in {0/Constant/0.67/nord3!40,1/Walk/0.87/accent,2/Hidden Markov/0.97/nord3,3/DeepBach/1.22/nord3} {
             \node[lab] at (2.3,-\r*1.06-0.3) {\n};
@@ -86,7 +86,7 @@
     \end{tikzpicture}}
     {\centering
     \begin{tikzpicture}
-        \colorlet{boxground}{nord6!50!white}
+        \colorlet{boxground}{white}
         \node[tile,fill=boxground,inner sep=7pt,align=center] {\usebox\wpfig\\[3pt]
             \parbox{\wd\wpfig}{\centering\fsNote\itshape\color{nord3}Distance of a typical run from Bach in spreads, {\color{accent}walk} and {\color{nord12}projection}; walk {\color{nord14}closer}, {\color{nord11}farther}, or no difference (Holm, 5\%)}};
     \end{tikzpicture}\par}
