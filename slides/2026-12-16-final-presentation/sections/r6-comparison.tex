@@ -60,38 +60,44 @@
     \only<1>{\threeclaims{2}{0}{0}{1}}\only<2>{\threeclaims{3}{1}{0}{2}}
 \end{frame}
 
-% V-B of the report (Figure 4, drawn from Table III): the distance of a typical run of the walk and of its projection on each measure, alone
-% in a box as The Task's so that the plot has the room; the only slide of Pairs (user 2026-12-10), the projection defined in Four Systems.
-% Two notes: the caution from the spread ratios of notebook 09 (of the six measures where the two differ, the closer one varies less on
-% five, not the eighth notes), and VI-B of the report in one line (the two-note walk: the walk's admission, windows of two notes at most;
-% closer than the projection on five of eight, typical run, Holm over 8). Said aloud if asked: the second step of VI-B (the walk closer
-% than the two-note walk on six of ten outcomes, two changes at once), the gaps 0.12 to 0.76, the cadences 37.0% against 55%, and that
-% windows of three notes or more may act mainly as a filter.
-\begin{frame}{Walk Against Projection}
-    \vspace*{-1.5pt}  % the block centred between the head and the foot
+% V-B of the report, the only slide of Pairs (user 2026-12-10), the projection defined in Four Systems; two steps (user 2026-12-14).
+% Step 1: the distributions of Figure 4 of the report on three measures, one for each verdict, and beside the box three notes: how to read
+% the curves; the caution from the spread ratios of notebook 09 (of the six measures where the two differ, the closer one varies less on
+% five, not the eighth notes); VI-B of the report in one line (the two-note walk: the walk's admission, windows of two notes at most;
+% closer than the projection on five of eight, typical run, Holm over 8). Step 2: the eight measures, drawn as the Imitation figure.
+% Said aloud if asked: the second step of VI-B (the walk closer than the two-note walk on six of ten outcomes, two changes at once),
+% the gaps 0.12 to 0.76, the cadences 37.0% against 55%, and that windows of three notes or more may act mainly as a filter.
+\newsavebox\wpdots
+\begin{frame}{Walk Against Projection\hspace{0.35em}{\mdseries\color{nord3!60!nord6}\wpStep/2}}  % \wpStep: the head is drawn after the body
+    \relax  % a group right after the title would be read as the subtitle
+    \only<1>{\gdef\wpStep{1}}\only<2>{\gdef\wpStep{2}}%
+    \vspace*{0.45pt}  % the block centred between the head and the foot
     \lead{Closer than its pairwise projection on five of eight measures}
     \vspace{2pt}
-    \newsavebox\wpfig
-    \sbox\wpfig{\begin{tikzpicture}[x=1cm,y=1cm,lab/.style={anchor=east,font=\fsBody,text=nord0,inner sep=0pt}]
-        \foreach \x in {0,1,2,3} {
-            \draw[nord4,line width=0.4pt] (0.3+\x*2.1,0.25) -- (0.3+\x*2.1,-3.54);
-            \node[anchor=north,font=\fsNote,text=nord3,inner sep=0pt] at (0.3+\x*2.1,-3.64) {\x};}
-        \foreach \r/\n/\w/\p/\c in {0/Off-beat dissonance/0.97/1.05/nord3,1/Attacks per cell/0.56/1.47/nord14,2/Direction after a step/1.56/3.00/nord14,
-                3/Direction after a leap/1.03/0.92/nord11,4/Tenor over a tenth/0.59/1.09/nord14,5/Voice crossing/0.71/0.80/nord3,
-                6/Wide spacing/0.73/1.07/nord14,7/Eighth notes/0.82/2.18/nord14} {
-            \node[lab] at (0,-\r*0.47) {\n};
-            \draw[\c,line width=2pt] (0.3+\w*2.1,-\r*0.47) -- (0.3+\p*2.1,-\r*0.47);
-            \fill[nord12] (0.3+\p*2.1,-\r*0.47) circle (0.09);
-            \fill[accent] (0.3+\w*2.1,-\r*0.47) circle (0.09);}
-    \end{tikzpicture}}
-    {\centering
+    \sbox\wpdots{\begin{minipage}{\dimexpr12.98cm-14pt\relax}\centering
+        \makebox[\linewidth]{\input{figures/projection_dots}\unskip}\\[3pt]
+        {\fsNote\itshape\color{nord3}Mean minus Bach's in spreads, 90\% interval; dashed: half a spread\par {\color{nord14!75!black}\faCheck} walk closer, {\color{nord11}\faTimes} farther, {\color{nord4!60!nord3}\faMinus} no difference\par}
+    \end{minipage}}
+    \only<1>{\noindent\makebox[\linewidth]{\hbox to 12.98cm{%
+        $\vcenter{\hbox{\begin{tikzpicture}
+            \colorlet{boxground}{white}
+            \node[tile,fill=boxground,inner sep=7pt,align=center,text width=222pt] {%
+                \begin{minipage}[c][\dimexpr\ht\wpdots+\dp\wpdots\relax][c]{\linewidth}\centering
+                    \makebox[\linewidth]{\input{figures/projection_curves}\unskip}
+                \end{minipage}};
+        \end{tikzpicture}}}$\hfil
+        $\vcenter{\hbox{\begin{minipage}[c][\dimexpr\ht\wpdots+\dp\wpdots+14pt\relax][s]{120pt}\raggedright\fsNote\color{nord3}
+            \vspace*{8pt}
+            \textit{Share on each melody, smoothed, all melodies together; the verdicts compare melody by melody}\par\vfill
+            {\color{nord4}\hrule height 0.6pt}\vfill
+            Where the two differ, the closer one also varies less, on \mbox{five of six} measures\par\vfill
+            {\color{nord4}\hrule height 0.6pt}\vfill
+            In part from the admission: a walk with it and windows of two notes is already closer on \mbox{five of eight}\par
+            \vspace*{8pt}
+        \end{minipage}}}$}}\par}%
+    \only<2>{\centering
     \begin{tikzpicture}
         \colorlet{boxground}{white}
-        \node[tile,fill=boxground,inner sep=7pt,align=center] {\usebox\wpfig\\[3pt]
-            \parbox{\wd\wpfig}{\centering\fsNote\itshape\color{nord3}Distance of a typical run from Bach in spreads, {\color{accent}walk} and {\color{nord12}projection}; walk {\color{nord14}closer}, {\color{nord11}farther}, or no difference (Holm, 5\%)}};
+        \node[tile,fill=boxground,inner sep=7pt,align=center,text width=12.98cm-14pt] {\usebox\wpdots};
     \end{tikzpicture}\par}
-    \vspace{6pt}
-    {\fsNote\color{nord3}\raggedright Where the two differ, the closer one also varies less, on five of six measures.\par
-    In part from the admission: a walk with it and windows of two notes is already closer on five of eight\par}
 \end{frame}
-
